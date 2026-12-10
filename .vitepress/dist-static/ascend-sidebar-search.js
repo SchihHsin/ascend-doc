@@ -308,7 +308,9 @@
   if (collapsed) root.classList.add('ascend-sb-collapsed');
 
   function sbOffset() {
-    return Math.max(32, (window.innerWidth - (1440 - 64)) / 2);
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--ascend-sb-offset');
+    var n = parseFloat(v);
+    return isNaN(n) ? 0 : n;
   }
 
   function attachDrag(el) {
