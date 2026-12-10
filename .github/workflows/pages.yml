@@ -24,6 +24,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Prepare static site for /ascend-doc/
+        env:
+          SITE_VERSION: ${{ github.sha }}
         run: |
           python3 - <<'EOF'
           import os, shutil
@@ -33,9 +35,10 @@ jobs:
           shutil.copytree(src, dst)
           open(os.path.join(dst, ".nojekyll"), "w").close()
 
+          ver = os.environ.get("SITE_VERSION", "")[:8]
           head_inject = (
-            '<link rel="stylesheet" href="/ascend-doc/ascend-theme.css">'
-            '<script defer src="/ascend-doc/ascend-sidebar-search.js"></script>'
+            f'<link rel="stylesheet" href="/ascend-doc/ascend-theme.css?v={ver}">'
+            f'<script defer src="/ascend-doc/ascend-sidebar-search.js?v={ver}"></script>'
           )
 
           for root, _, files in os.walk(dst):

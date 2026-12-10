@@ -16,10 +16,14 @@ const MIME = {
   '.ico': 'image/x-icon',
 }
 
-// Injected into every HTML <head>
-const HEAD_INJECT =
-  '<link rel="stylesheet" href="/ascend-theme.css">' +
-  '<script defer src="/ascend-sidebar-search.js"></script>'
+// Injected into every HTML <head>（带版本号，避免浏览器缓存旧 CSS/JS）
+function headInject() {
+  const cssM = fs.statSync(path.join(ROOT, 'ascend-theme.css')).mtimeMs
+  const jsM = fs.statSync(path.join(ROOT, 'ascend-sidebar-search.js')).mtimeMs
+  const v = Math.max(cssM, jsM).toString(36)
+  return '<link rel="stylesheet" href="/ascend-theme.css?v=' + v + '">' +
+    '<script defer src="/ascend-sidebar-search.js?v=' + v + '"></script>'
+}
 
 // Patch VP_SITE_DATA to add logo
 function patchSiteData(html) {
@@ -32,7 +36,7 @@ function patchSiteData(html) {
 function serveHtml(filePath, res) {
   let html = fs.readFileSync(filePath, 'utf-8')
   // inject into <head>
-  html = html.replace('</head>', HEAD_INJECT + '</head>')
+  html = html.replace('</head>', headInject() + '</head>')
   // patch logo into VP_SITE_DATA
   html = patchSiteData(html)
   res.setHeader('Content-Type', MIME['.html'])
