@@ -35,6 +35,13 @@ function patchSiteData(html) {
 
 function serveHtml(filePath, res) {
   let html = fs.readFileSync(filePath, 'utf-8')
+  // 独立设计说明页：不注入站点主题，保持自包含样式
+  if (path.basename(filePath) === 'docs-layout-spec.html') {
+    res.setHeader('Content-Type', MIME['.html'])
+    res.setHeader('Cache-Control', 'no-store')
+    res.end(html)
+    return
+  }
   // inject into <head>
   html = html.replace('</head>', headInject() + '</head>')
   // patch logo into VP_SITE_DATA

@@ -416,33 +416,6 @@
       "query": "故障"
     }
   ],
-  "rows": [
-    [
-      [
-        "languages"
-      ],
-      [
-        "api-ref"
-      ]
-    ],
-    [
-      [
-        "comm"
-      ],
-      [
-        "tools"
-      ],
-      [
-        "compiler",
-        "more"
-      ]
-    ],
-    [
-      [
-        "reference"
-      ]
-    ]
-  ],
   "categories": [
     {
       "id": "languages",
@@ -450,7 +423,6 @@
       "tier": "featured",
       "icon": "code",
       "accent": "blue",
-      "itemColumns": 2,
       "items": [
         {
           "title": "Ascend C算子开发",
@@ -475,7 +447,6 @@
       "tier": "featured",
       "icon": "database",
       "accent": "indigo",
-      "itemColumns": 2,
       "items": [
         {
           "title": "Ascend C API",
@@ -510,7 +481,6 @@
       "tier": "standard",
       "icon": "wifi",
       "accent": "sky",
-      "itemColumns": 1,
       "items": [
         {
           "title": "HCCL集合通信库",
@@ -535,7 +505,6 @@
       "tier": "standard",
       "icon": "tool",
       "accent": "emerald",
-      "itemColumns": 1,
       "items": [
         {
           "title": "算子编译工具",
@@ -565,7 +534,6 @@
       "tier": "standard",
       "icon": "chip",
       "accent": "purple",
-      "itemColumns": 1,
       "items": [
         {
           "title": "PTO虚拟指令集",
@@ -580,7 +548,6 @@
       "tier": "standard",
       "icon": "dots",
       "accent": "slate",
-      "itemColumns": 1,
       "items": [
         {
           "title": "应用开发",
@@ -602,10 +569,9 @@
     {
       "id": "reference",
       "title": "参考",
-      "tier": "standard",
+      "tier": "strip",
       "icon": "doc",
       "accent": "amber",
-      "itemColumns": 5,
       "items": [
         {
           "title": "故障处理",
@@ -680,13 +646,13 @@
     return '<svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">' + (ICON_MAP[name] || ICON_MAP.cube) + '</svg>';
   }
 
-  function renderTile(it, fallbackAccent) {
+  function renderTile(it, fallbackAccent, isExtra) {
     var tagAcc = ACCENT[it.tagAccent] || fallbackAccent;
     var tag = it.tag
       ? '<span class="abh-tile-tag" style="color:' + tagAcc.softFg + '">' + esc(it.tag) + '</span>'
       : '';
     var kw = ((it.keywords || '') + ' ' + (it.title || '')).toLowerCase();
-    return '<a class="abh-tile' + (it.tag ? ' has-tag' : '') + '" href="' + esc(withBase(it.href || '#')) + '" data-kw="' + esc(kw) + '">' +
+    return '<a class="abh-tile' + (it.tag ? ' has-tag' : '') + (isExtra ? ' abh-extra abh-hidden' : '') + '" href="' + esc(withBase(it.href || '#')) + '" data-kw="' + esc(kw) + '">' +
       tag +
       '<span class="abh-tile-title">' + esc(it.title) + '</span>' +
     '</a>';
@@ -695,6 +661,8 @@
   function renderCard(cat) {
     var acc = ACCENT[cat.accent] || ACCENT.slate;
     var items = cat.items || [];
+    var limit = cat.tier === 'standard' ? 5 : Infinity;
+    var overflow = items.length > limit;
     var right = cat.badge
       ? '<span class="abh-badge">' + esc(cat.badge) + '</span>'
       : (cat.showCount ? '<span class="abh-badge">' + items.length + ' Modules</span>' : '');
@@ -710,8 +678,30 @@
         right +
       '</div>' +
       flow +
-      '<div class="abh-subgrid cols-' + (cat.itemColumns || (items.length === 1 ? 1 : 2)) + '">' + items.map(function (it) { return renderTile(it, acc); }).join('') + '</div>' +
+      '<div class="abh-subgrid cols-' + (cat.itemColumns || (cat.tier === 'strip' ? 5 : (cat.tier === 'featured' ? 2 : 1))) + '">' + items.map(function (it, idx) { return renderTile(it, acc, overflow && idx >= limit); }).join('') + '</div>' +
+      (overflow ? '<button type="button" class="abh-expand-btn" data-total="' + items.length + '">展开全部（共 ' + items.length + ' 项）</button>' : '') +
     '</section>';
+  }
+
+  function buildStandardSlots(categories) {
+    var slots = [];
+    for (var i = 0; i < categories.length; i++) {
+      var cur = categories[i];
+      var next = categories[i + 1];
+      var curLen = (cur.items || []).length;
+      var nextLen = next ? (next.items || []).length : Infinity;
+      var isVerySparsePair = next && (
+        (Math.min(curLen, nextLen) === 1 && (curLen + nextLen) <= 4) ||
+        (curLen <= 2 && nextLen <= 2)
+      );
+      if (isVerySparsePair) {
+        slots.push({ type: 'pair', items: [cur, next] });
+        i++;
+      } else {
+        slots.push({ type: 'single', items: [cur] });
+      }
+    }
+    return slots;
   }
 
   function renderBentoRoot(config) {
@@ -723,17 +713,31 @@
     var catMap = {};
     cats.forEach(function (c) { catMap[c.id] = c; });
 
-    var rows = config.rows;
-    if (!Array.isArray(rows) || !rows.length) {
-      rows = [cats.map(function (c) { return [c.id]; })];
+    var featured = cats.filter(function (c) { return c.tier === 'featured'; });
+    var standard = cats.filter(function (c) { return c.tier !== 'featured' && c.tier !== 'strip'; });
+    var strips = cats.filter(function (c) { return c.tier === 'strip'; });
+
+    var layoutHtml = '';
+    if (featured.length) {
+      layoutHtml += '<div class="abh-grid-featured' + (featured.length > 1 ? ' cols-2' : '') + '">' +
+        featured.map(function (c) { return renderCard(c); }).join('') + '</div>';
     }
-    var rowsHtml = rows.map(function (row) {
-      return '<div class="abh-row cols-' + row.length + '">' + row.map(function (ids) {
-        return '<div class="abh-column">' + ids.map(function (id) {
-          return catMap[id] ? renderCard(catMap[id]) : '';
+    if (standard.length) {
+      var slots = buildStandardSlots(standard);
+      var n = slots.length;
+      layoutHtml += '<div class="abh-grid-standard">' + slots.map(function (slot, idx) {
+        var sp = 'abh-span-2';
+        if (n === 1) sp = 'abh-span-6';
+        else if (n % 3 === 2 && idx >= n - 2) sp = 'abh-span-3';
+        else if (n % 3 === 1 && idx >= n - 4) sp = 'abh-span-3';
+        return '<div class="abh-slot ' + sp + '">' + slot.items.map(function (c) {
+          return renderCard(c);
         }).join('') + '</div>';
       }).join('') + '</div>';
-    }).join('');
+    }
+    strips.forEach(function (c) {
+      layoutHtml += '<div class="abh-grid-strip">' + renderCard(c) + '</div>';
+    });
 
     var tagsHtml = (config.quickTags || []).map(function (t) {
       return '<button type="button" class="abh-quick-pill" data-query="' + esc(t.query || t.label) + '">' + esc(t.label) + '</button>';
@@ -756,7 +760,7 @@
       '<div class="abh-container">' +
         '<p class="abh-notice"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>' + (hero.noticeHtml || esc(hero.notice || '')) + '</span></p>' +
         '<div class="abh-main">' +
-          '<div class="abh-rows">' + rowsHtml + '</div>' +
+          '<div class="abh-rows">' + layoutHtml + '</div>' +
           '<div id="abh-empty" class="abh-empty abh-hidden">未找到与 “<b></b>” 匹配的文档模块 <button type="button" id="abh-empty-reset">重置筛选</button></div>' +
         '</div>' +
       '</div>';
@@ -770,20 +774,31 @@
     function applyFilter(raw) {
       var q = String(raw || '').trim().toLowerCase();
       var any = false;
-      root.querySelectorAll('.abh-column').forEach(function (col) {
-        var colHits = 0;
-        col.querySelectorAll('.abh-card').forEach(function (card) {
-          var hits = 0;
-          card.querySelectorAll('.abh-tile').forEach(function (tile) {
-            var ok = !q || (tile.getAttribute('data-kw') || '').indexOf(q) >= 0;
-            tile.classList.toggle('abh-hidden', !ok);
-            if (ok) hits++;
-          });
-          card.classList.toggle('abh-hidden', !!q && hits === 0);
-          colHits += hits;
+      root.querySelectorAll('.abh-card').forEach(function (card) {
+        var hits = 0;
+        var expandBtn = card.querySelector('.abh-expand-btn');
+        var expanded = !!(expandBtn && expandBtn.getAttribute('data-expanded') === '1');
+        card.querySelectorAll('.abh-tile').forEach(function (tile) {
+          var match = !q || (tile.getAttribute('data-kw') || '').indexOf(q) >= 0;
+          var isExtra = tile.classList.contains('abh-extra');
+          var show = q ? match : (!isExtra || expanded);
+          tile.classList.toggle('abh-hidden', !show);
+          if (match) hits++;
         });
-        col.classList.toggle('abh-hidden', !!q && colHits === 0);
-        if (colHits) any = true;
+        card.classList.toggle('abh-hidden', !!q && hits === 0);
+        if (hits) any = true;
+      });
+      root.querySelectorAll('.abh-slot').forEach(function (slot) {
+        var has = Array.prototype.some.call(slot.querySelectorAll('.abh-card'), function (c) {
+          return !c.classList.contains('abh-hidden');
+        });
+        slot.classList.toggle('abh-hidden', !!q && !has);
+      });
+      root.querySelectorAll('.abh-grid-featured, .abh-grid-standard, .abh-grid-strip').forEach(function (grid) {
+        var has = Array.prototype.some.call(grid.querySelectorAll('.abh-card'), function (c) {
+          return !c.classList.contains('abh-hidden');
+        });
+        grid.classList.toggle('abh-hidden', !!q && !has);
       });
       if (q) empty.querySelector('b').textContent = raw.trim();
       empty.classList.toggle('abh-hidden', !q || any);
@@ -799,6 +814,19 @@
       btn.addEventListener('click', function () {
         var q = btn.getAttribute('data-query') || btn.textContent;
         if (input) { input.value = q; applyFilter(q); input.focus(); }
+      });
+    });
+    root.querySelectorAll('.abh-expand-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.abh-card');
+        var expanded = btn.getAttribute('data-expanded') === '1';
+        if (card) {
+          card.querySelectorAll('.abh-tile.abh-extra').forEach(function (tile) {
+            tile.classList.toggle('abh-hidden', expanded);
+          });
+        }
+        btn.setAttribute('data-expanded', expanded ? '0' : '1');
+        btn.textContent = expanded ? ('展开全部（共 ' + btn.getAttribute('data-total') + ' 项）') : '收起部分';
       });
     });
     var reset = root.querySelector('#abh-empty-reset');

@@ -27,33 +27,6 @@
       "query": "故障"
     }
   ],
-  "rows": [
-    [
-      [
-        "languages"
-      ],
-      [
-        "api-ref"
-      ]
-    ],
-    [
-      [
-        "comm"
-      ],
-      [
-        "tools"
-      ],
-      [
-        "compiler",
-        "more"
-      ]
-    ],
-    [
-      [
-        "reference"
-      ]
-    ]
-  ],
   "categories": [
     {
       "id": "languages",
@@ -61,7 +34,6 @@
       "tier": "featured",
       "icon": "code",
       "accent": "blue",
-      "itemColumns": 2,
       "items": [
         {
           "title": "Ascend C算子开发",
@@ -86,7 +58,6 @@
       "tier": "featured",
       "icon": "database",
       "accent": "indigo",
-      "itemColumns": 2,
       "items": [
         {
           "title": "Ascend C API",
@@ -121,7 +92,6 @@
       "tier": "standard",
       "icon": "wifi",
       "accent": "sky",
-      "itemColumns": 1,
       "items": [
         {
           "title": "HCCL集合通信库",
@@ -146,7 +116,6 @@
       "tier": "standard",
       "icon": "tool",
       "accent": "emerald",
-      "itemColumns": 1,
       "items": [
         {
           "title": "算子编译工具",
@@ -176,7 +145,6 @@
       "tier": "standard",
       "icon": "chip",
       "accent": "purple",
-      "itemColumns": 1,
       "items": [
         {
           "title": "PTO虚拟指令集",
@@ -191,7 +159,6 @@
       "tier": "standard",
       "icon": "dots",
       "accent": "slate",
-      "itemColumns": 1,
       "items": [
         {
           "title": "应用开发",
@@ -213,10 +180,9 @@
     {
       "id": "reference",
       "title": "参考",
-      "tier": "standard",
+      "tier": "strip",
       "icon": "doc",
       "accent": "amber",
-      "itemColumns": 5,
       "items": [
         {
           "title": "故障处理",

@@ -45,6 +45,8 @@ jobs:
             for name in files:
               p = os.path.join(root, name)
               if name.endswith(".html"):
+                if name == "docs-layout-spec.html":
+                  continue
                 with open(p, "r", encoding="utf-8") as f:
                   html = f.read()
                 html = html.replace('\\"base\\":\\"/\\"', '\\"base\\":\\"/ascend-doc/\\"')
