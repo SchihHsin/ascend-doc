@@ -416,19 +416,31 @@
       "query": "故障"
     }
   ],
-  "columns": [
+  "rows": [
     [
-      "languages",
-      "tools"
+      [
+        "languages"
+      ],
+      [
+        "api-ref"
+      ]
     ],
     [
-      "api-ref",
-      "reference"
+      [
+        "comm"
+      ],
+      [
+        "tools"
+      ],
+      [
+        "compiler",
+        "more"
+      ]
     ],
     [
-      "comm",
-      "compiler",
-      "more"
+      [
+        "reference"
+      ]
     ]
   ],
   "categories": [
@@ -436,34 +448,24 @@
       "id": "languages",
       "title": "编程语言",
       "tier": "featured",
-      "badge": "核心开发入口",
       "icon": "code",
       "accent": "blue",
-      "flowSteps": [
-        "Kernel 核函数 (Ascend C / PyPTO)",
-        "Graph 计算图 (图开发)"
-      ],
+      "itemColumns": 2,
       "items": [
         {
           "title": "Ascend C算子开发",
-          "tag": "C++ / Kernel",
-          "tagAccent": "purple",
           "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
-          "keywords": "Ascend C算子开发 编程语言"
+          "keywords": "Ascend C算子开发 编程语言 Ascend C算子开发"
         },
         {
           "title": "PyPTO算子开发",
-          "tag": "Python",
-          "tagAccent": "blue",
           "href": "#pypto",
-          "keywords": "PyPTO算子开发 编程语言 Python"
+          "keywords": "PyPTO算子开发 编程语言 Python PyPTO算子开发"
         },
         {
           "title": "图开发",
-          "tag": "Graph",
-          "tagAccent": "amber",
           "href": "#graph-dev",
-          "keywords": "图开发 编程语言 Graph"
+          "keywords": "图开发 编程语言 Graph 图开发"
         }
       ]
     },
@@ -471,34 +473,34 @@
       "id": "api-ref",
       "title": "API参考",
       "tier": "featured",
-      "showCount": true,
       "icon": "database",
       "accent": "indigo",
+      "itemColumns": 2,
       "items": [
         {
           "title": "Ascend C API",
           "href": "/api/Ascend-C-API列表.html",
-          "keywords": "Ascend C API参考"
+          "keywords": "Ascend C API参考 Ascend C API"
         },
         {
           "title": "PyPTO API",
           "href": "#api-pypto",
-          "keywords": "PyPTO API参考"
+          "keywords": "PyPTO API参考 PyPTO API"
         },
         {
           "title": "算子库",
           "href": "#api-ops",
-          "keywords": "算子库 API参考"
-        },
-        {
-          "title": "GE图引擎API",
-          "href": "#api-ge",
-          "keywords": "GE图引擎API API参考"
+          "keywords": "算子库 API参考 算子库"
         },
         {
           "title": "Runtime运行时API",
           "href": "#api-runtime",
-          "keywords": "Runtime运行时API API参考"
+          "keywords": "Runtime运行时API API参考 Runtime运行时API"
+        },
+        {
+          "title": "GE图引擎API",
+          "href": "#api-ge",
+          "keywords": "GE图引擎API API参考 GE图引擎API"
         }
       ]
     },
@@ -508,55 +510,22 @@
       "tier": "standard",
       "icon": "wifi",
       "accent": "sky",
+      "itemColumns": 1,
       "items": [
         {
-          "title": "HCCL集合通信开发",
+          "title": "HCCL集合通信库",
           "href": "#hccl",
-          "keywords": "HCCL集合通信开发 通信库"
+          "keywords": "HCCL集合通信库 通信库 HCCL集合通信库"
         },
         {
-          "title": "SHMEM共享内存通信开发",
-          "href": "#shmem",
-          "keywords": "SHMEM共享内存通信开发 通信库"
-        }
-      ]
-    },
-    {
-      "id": "compiler",
-      "title": "编译器",
-      "tier": "standard",
-      "icon": "chip",
-      "accent": "rose",
-      "items": [
-        {
-          "title": "毕昇编译器开发与指令集参考",
-          "href": "#bisheng",
-          "keywords": "毕昇编译器开发与指令集参考 编译器"
-        }
-      ]
-    },
-    {
-      "id": "more",
-      "title": "更多",
-      "tier": "standard",
-      "badge": "场景扩展",
-      "icon": "dots",
-      "accent": "slate",
-      "items": [
-        {
-          "title": "应用开发",
-          "href": "#app-dev",
-          "keywords": "应用开发"
+          "title": "HIXL单边通信库",
+          "href": "#hixl",
+          "keywords": "HIXL单边通信库 通信库 HIXL单边通信库"
         },
         {
-          "title": "LLM DataDist开发",
-          "href": "#llm-datadist",
-          "keywords": "LLM DataDist开发"
-        },
-        {
-          "title": "DataFlow开发",
-          "href": "#dataflow",
-          "keywords": "DataFlow开发"
+          "title": "通信算子开发",
+          "href": "#comm-op",
+          "keywords": "通信算子开发 通信库 通信算子开发"
         }
       ]
     },
@@ -565,27 +534,68 @@
       "title": "调试与分析工具",
       "tier": "standard",
       "icon": "tool",
-      "accent": "amber",
+      "accent": "emerald",
+      "itemColumns": 1,
       "items": [
         {
-          "title": "ATC模型转换工具",
-          "href": "#atc",
-          "keywords": "ATC模型转换工具 调试与分析工具"
+          "title": "算子编译工具",
+          "href": "#op-compile",
+          "keywords": "算子编译工具 调试与分析工具 算子编译工具"
         },
         {
           "title": "性能调优工具",
           "href": "#profiling",
-          "keywords": "性能调优工具 调试与分析工具 调优"
+          "keywords": "性能调优工具 调优 性能调优工具"
         },
         {
-          "title": "精度调试工具",
-          "href": "#precision",
-          "keywords": "精度调试工具 调试与分析工具"
+          "title": "ATC离线模型编译工具",
+          "href": "#atc",
+          "keywords": "ATC离线模型编译工具 ATC离线模型编译工具"
         },
         {
-          "title": "算子调试工具",
-          "href": "#op-debug",
-          "keywords": "算子调试工具 调试与分析工具"
+          "title": "HCCL性能测试工具",
+          "href": "#hccl-perf",
+          "keywords": "HCCL性能测试工具 HCCL性能测试工具"
+        }
+      ]
+    },
+    {
+      "id": "compiler",
+      "title": "编译器",
+      "tier": "standard",
+      "icon": "chip",
+      "accent": "purple",
+      "itemColumns": 1,
+      "items": [
+        {
+          "title": "PTO虚拟指令集",
+          "href": "#pto",
+          "keywords": "PTO虚拟指令集 编译器 PTO虚拟指令集"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "更多",
+      "tier": "standard",
+      "icon": "dots",
+      "accent": "slate",
+      "itemColumns": 1,
+      "items": [
+        {
+          "title": "应用开发",
+          "href": "#app-dev",
+          "keywords": "应用开发 应用开发"
+        },
+        {
+          "title": "LLM DataDist开发",
+          "href": "#llm-datadist",
+          "keywords": "LLM DataDist开发 LLM DataDist开发"
+        },
+        {
+          "title": "DataFlow开发",
+          "href": "#dataflow",
+          "keywords": "DataFlow开发 DataFlow开发"
         }
       ]
     },
@@ -594,32 +604,33 @@
       "title": "参考",
       "tier": "standard",
       "icon": "doc",
-      "accent": "emerald",
+      "accent": "amber",
+      "itemColumns": 5,
       "items": [
         {
           "title": "故障处理",
           "href": "#troubleshooting",
-          "keywords": "故障处理 参考"
+          "keywords": "故障处理 参考 故障处理"
         },
         {
           "title": "日志参考",
           "href": "#log-ref",
-          "keywords": "日志参考 参考"
+          "keywords": "日志参考 参考 日志参考"
         },
         {
           "title": "环境变量参考",
           "href": "#env-ref",
-          "keywords": "环境变量参考 参考"
+          "keywords": "环境变量参考 参考 环境变量参考"
         },
         {
           "title": "图融合和UB融合规则参考",
           "href": "#fusion-ref",
-          "keywords": "图融合和UB融合规则参考 参考"
+          "keywords": "图融合和UB融合规则参考 参考 图融合和UB融合规则参考"
         },
         {
           "title": "基础数据结构和接口",
           "href": "#data-struct",
-          "keywords": "基础数据结构和接口 参考"
+          "keywords": "基础数据结构和接口 参考 基础数据结构和接口"
         }
       ]
     }
@@ -699,7 +710,7 @@
         right +
       '</div>' +
       flow +
-      '<div class="abh-subgrid' + (items.length === 1 ? ' single' : '') + '">' + items.map(function (it) { return renderTile(it, acc); }).join('') + '</div>' +
+      '<div class="abh-subgrid cols-' + (cat.itemColumns || (items.length === 1 ? 1 : 2)) + '">' + items.map(function (it) { return renderTile(it, acc); }).join('') + '</div>' +
     '</section>';
   }
 
@@ -712,14 +723,15 @@
     var catMap = {};
     cats.forEach(function (c) { catMap[c.id] = c; });
 
-    var columns = config.columns;
-    if (!Array.isArray(columns) || !columns.length) {
-      columns = [[], [], []];
-      cats.forEach(function (c, i) { columns[i % 3].push(c.id); });
+    var rows = config.rows;
+    if (!Array.isArray(rows) || !rows.length) {
+      rows = [cats.map(function (c) { return [c.id]; })];
     }
-    var colsHtml = columns.map(function (ids) {
-      return '<div class="abh-column">' + ids.map(function (id) {
-        return catMap[id] ? renderCard(catMap[id]) : '';
+    var rowsHtml = rows.map(function (row) {
+      return '<div class="abh-row cols-' + row.length + '">' + row.map(function (ids) {
+        return '<div class="abh-column">' + ids.map(function (id) {
+          return catMap[id] ? renderCard(catMap[id]) : '';
+        }).join('') + '</div>';
       }).join('') + '</div>';
     }).join('');
 
@@ -744,7 +756,7 @@
       '<div class="abh-container">' +
         '<p class="abh-notice"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>' + (hero.noticeHtml || esc(hero.notice || '')) + '</span></p>' +
         '<div class="abh-main">' +
-          '<div class="abh-columns">' + colsHtml + '</div>' +
+          '<div class="abh-rows">' + rowsHtml + '</div>' +
           '<div id="abh-empty" class="abh-empty abh-hidden">未找到与 “<b></b>” 匹配的文档模块 <button type="button" id="abh-empty-reset">重置筛选</button></div>' +
         '</div>' +
       '</div>';
