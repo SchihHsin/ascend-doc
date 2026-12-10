@@ -382,86 +382,250 @@
 })();
 
 
-/* ── Ascend Bento Home (3D 光晕 Hero + 配置驱动分层 Bento 首页) ── */
+/* ── CANN Home (配置驱动 3 列卡片首页：Hero 检索 + 白卡文档入口) ── */
 (function () {
   var BASE = (location.pathname === '/ascend-doc' || location.pathname.indexOf('/ascend-doc/') === 0)
     ? '/ascend-doc'
     : '';
   var FALLBACK_CONFIG = {
-    hero: {
-      title: 'Ascend C 开源文档',
-      subtitle: '汇聚 Ascend C 算子开发指南、SIMD/SIMT 编程模型、API 参考与跨代迁移指南，为昇腾开发者提供一站式参考。',
-      noticeHtml: '本站内容基于<a href="https://gitee.com/ascend/CANN" target="_blank" rel="noopener">CANN开源社区</a>master分支的文档自动编译生成，属于持续开发版本，可能存在缺陷，仅供预览与参考。如需稳定发布文档，请查阅<a href="https://support.huawei.com/enterprise/zh/cann" target="_blank" rel="noopener">昇腾社区-CANN产品文档</a>。',
-      searchPlaceholder: '搜索全站文档、API 接口、算子指南或关键字...'
+  "hero": {
+    "title": "CANN 开源文档",
+    "subtitle": "CANN开源文档中心，汇聚编程指南、API参考、通信库等各类技术文档，为开发者提供一站式参考。",
+    "noticeHtml": "本站内容基于<a href=\"https://gitee.com/ascend/CANN\" target=\"_blank\" rel=\"noopener\">CANN开源社区</a>master分支的文档自动编译生成，属于持续开发版本，可能存在缺陷，仅供预览与参考。如需稳定发布文档，请查阅<a href=\"https://support.huawei.com/enterprise/zh/cann\" target=\"_blank\" rel=\"noopener\">昇腾社区-CANN产品文档</a>。",
+    "searchPlaceholder": "按下 / 快速定位文档模块或接口（如：Ascend C、PyPTO、HCCL...）"
+  },
+  "quickTags": [
+    {
+      "label": "Ascend C",
+      "query": "Ascend C"
     },
-    quickTags: [
-      { label: '入门教程', href: '/guide/入门教程/Ascend-C概述与学习路径.html' },
-      { label: 'SIMD API', href: '/api/SIMD-API/SIMD-API.html' },
-      { label: 'SIMT API', href: '/api/SIMT-API/SIMT-API.html' },
-      { label: '算子实践', href: '/guide/算子实践参考/本文档组织结构.html' },
-      { label: '跨代迁移', href: '/guide/跨代迁移兼容性指南/概述.html' }
+    {
+      "label": "PyPTO",
+      "query": "PyPTO"
+    },
+    {
+      "label": "HCCL通信",
+      "query": "HCCL"
+    },
+    {
+      "label": "性能调优",
+      "query": "调优"
+    },
+    {
+      "label": "故障处理",
+      "query": "故障"
+    }
+  ],
+  "columns": [
+    [
+      "languages",
+      "tools"
     ],
-    categories: [
-      {
-        id: 'guide', title: '开发指南',
-        tier: 'featured', badge: '核心开发入口', icon: 'code', accent: 'blue',
-        flowSteps: ['入门教程 (HelloWorld)', '编程指南 (SIMD / SIMT)', '算子实践 (调试与调优)'],
-        items: [
-          { title: '入门教程', tag: 'Quick Start', tagAccent: 'blue', href: '/guide/入门教程/Ascend-C概述与学习路径.html' },
-          { title: '编程指南', tag: 'SIMD / SIMT', tagAccent: 'indigo', href: '/guide/编程指南/本文档组织结构.html' },
-          { title: '算子实践参考', tag: 'Best Practice', tagAccent: 'slate', href: '/guide/算子实践参考/本文档组织结构.html' }
-        ]
-      },
-      {
-        id: 'api-ref', title: 'Ascend C API',
-        tier: 'featured', showCount: true, icon: 'database', accent: 'indigo',
-        items: [
-          { title: 'SIMD API', href: '/api/SIMD-API/SIMD-API.html' },
-          { title: 'SIMT API', href: '/api/SIMT-API/SIMT-API.html' },
-          { title: 'Utils API', href: '/api/Utils-API/Utils-API.html' },
-          { title: 'AI CPU API', href: '/api/AI-CPU-API/AI-CPU-API.html' },
-          { title: 'Ascend C API 总览', href: '/api/Ascend-C-API列表.html', spanFullIfOdd: true }
-        ]
-      },
-      {
-        id: 'migration', title: '跨代迁移指南', tier: 'standard', badge: '2201 → 3510', icon: 'network', accent: 'sky',
-        items: [
-          { title: '跨代迁移兼容性概述', href: '/guide/跨代迁移兼容性指南/概述.html' },
-          { title: 'C++ 标准支持概述', href: '/guide/技术附录/CPP标准支持/概述.html' }
-        ]
-      },
-      {
-        id: 'appendix', title: '概念原理与技术附录', tier: 'standard', icon: 'pulse', accent: 'emerald',
-        items: [
-          { title: '异构计算原理', href: '/guide/技术附录/异构计算.html' },
-          { title: '概念原理与术语表', href: '/guide/技术附录/概念原理和术语/术语表.html' },
-          { title: 'Ascend C 开发指南总目录', href: '/guide/index.html' }
-        ]
-      },
-      {
-        id: 'api-entry', title: '接口索引与附录', tier: 'standard', badge: 'Reference', icon: 'beaker', accent: 'purple',
-        items: [
-          { title: 'Ascend C API 文档首页', href: '/api/README.html' },
-          { title: 'API 接口附录', href: '/api/附录/附录.html' }
-        ]
-      },
-      {
-        id: 'more', title: '更多文档资源', tier: 'standard', icon: 'grid', accent: 'slate',
-        items: [{ title: '相关文档索引', href: '/guide/相关文档.html' }]
-      },
-      {
-        id: 'quick-strip', title: '高频直达',
-        tier: 'strip', badge: 'Quick Reference', icon: 'book', accent: 'amber',
-        items: [
-          { title: '学习路径与概述', href: '/guide/入门教程/Ascend-C概述与学习路径.html' },
-          { title: '编程指南结构', href: '/guide/编程指南/本文档组织结构.html' },
-          { title: 'API 列表总览', href: '/api/Ascend-C-API列表.html' },
-          { title: '术语表', href: '/guide/技术附录/概念原理和术语/术语表.html' },
-          { title: '跨代迁移指南', href: '/guide/跨代迁移兼容性指南/概述.html' }
-        ]
-      }
+    [
+      "api-ref",
+      "reference"
+    ],
+    [
+      "comm",
+      "compiler",
+      "more"
     ]
-  };
+  ],
+  "categories": [
+    {
+      "id": "languages",
+      "title": "编程语言",
+      "tier": "featured",
+      "badge": "核心开发入口",
+      "icon": "code",
+      "accent": "blue",
+      "flowSteps": [
+        "Kernel 核函数 (Ascend C / PyPTO)",
+        "Graph 计算图 (图开发)"
+      ],
+      "items": [
+        {
+          "title": "Ascend C算子开发",
+          "tag": "C++ / Kernel",
+          "tagAccent": "purple",
+          "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
+          "keywords": "Ascend C算子开发 编程语言"
+        },
+        {
+          "title": "PyPTO算子开发",
+          "tag": "Python",
+          "tagAccent": "blue",
+          "href": "#pypto",
+          "keywords": "PyPTO算子开发 编程语言 Python"
+        },
+        {
+          "title": "图开发",
+          "tag": "Graph",
+          "tagAccent": "amber",
+          "href": "#graph-dev",
+          "keywords": "图开发 编程语言 Graph"
+        }
+      ]
+    },
+    {
+      "id": "api-ref",
+      "title": "API参考",
+      "tier": "featured",
+      "showCount": true,
+      "icon": "database",
+      "accent": "indigo",
+      "items": [
+        {
+          "title": "Ascend C API",
+          "href": "/api/Ascend-C-API列表.html",
+          "keywords": "Ascend C API参考"
+        },
+        {
+          "title": "PyPTO API",
+          "href": "#api-pypto",
+          "keywords": "PyPTO API参考"
+        },
+        {
+          "title": "算子库",
+          "href": "#api-ops",
+          "keywords": "算子库 API参考"
+        },
+        {
+          "title": "GE图引擎API",
+          "href": "#api-ge",
+          "keywords": "GE图引擎API API参考"
+        },
+        {
+          "title": "Runtime运行时API",
+          "href": "#api-runtime",
+          "keywords": "Runtime运行时API API参考"
+        }
+      ]
+    },
+    {
+      "id": "comm",
+      "title": "通信库",
+      "tier": "standard",
+      "icon": "wifi",
+      "accent": "sky",
+      "items": [
+        {
+          "title": "HCCL集合通信开发",
+          "href": "#hccl",
+          "keywords": "HCCL集合通信开发 通信库"
+        },
+        {
+          "title": "SHMEM共享内存通信开发",
+          "href": "#shmem",
+          "keywords": "SHMEM共享内存通信开发 通信库"
+        }
+      ]
+    },
+    {
+      "id": "compiler",
+      "title": "编译器",
+      "tier": "standard",
+      "icon": "chip",
+      "accent": "rose",
+      "items": [
+        {
+          "title": "毕昇编译器开发与指令集参考",
+          "href": "#bisheng",
+          "keywords": "毕昇编译器开发与指令集参考 编译器"
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "更多",
+      "tier": "standard",
+      "badge": "场景扩展",
+      "icon": "dots",
+      "accent": "slate",
+      "items": [
+        {
+          "title": "应用开发",
+          "href": "#app-dev",
+          "keywords": "应用开发"
+        },
+        {
+          "title": "LLM DataDist开发",
+          "href": "#llm-datadist",
+          "keywords": "LLM DataDist开发"
+        },
+        {
+          "title": "DataFlow开发",
+          "href": "#dataflow",
+          "keywords": "DataFlow开发"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "调试与分析工具",
+      "tier": "standard",
+      "icon": "tool",
+      "accent": "amber",
+      "items": [
+        {
+          "title": "ATC模型转换工具",
+          "href": "#atc",
+          "keywords": "ATC模型转换工具 调试与分析工具"
+        },
+        {
+          "title": "性能调优工具",
+          "href": "#profiling",
+          "keywords": "性能调优工具 调试与分析工具 调优"
+        },
+        {
+          "title": "精度调试工具",
+          "href": "#precision",
+          "keywords": "精度调试工具 调试与分析工具"
+        },
+        {
+          "title": "算子调试工具",
+          "href": "#op-debug",
+          "keywords": "算子调试工具 调试与分析工具"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "参考",
+      "tier": "standard",
+      "icon": "doc",
+      "accent": "emerald",
+      "items": [
+        {
+          "title": "故障处理",
+          "href": "#troubleshooting",
+          "keywords": "故障处理 参考"
+        },
+        {
+          "title": "日志参考",
+          "href": "#log-ref",
+          "keywords": "日志参考 参考"
+        },
+        {
+          "title": "环境变量参考",
+          "href": "#env-ref",
+          "keywords": "环境变量参考 参考"
+        },
+        {
+          "title": "图融合和UB融合规则参考",
+          "href": "#fusion-ref",
+          "keywords": "图融合和UB融合规则参考 参考"
+        },
+        {
+          "title": "基础数据结构和接口",
+          "href": "#data-struct",
+          "keywords": "基础数据结构和接口 参考"
+        }
+      ]
+    }
+  ]
+};
+
   var cachedConfig = null;
   var loadingConfig = false;
 
@@ -472,163 +636,70 @@
   }
 
   var ICON_MAP = {
-    code: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>',
-    database: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>',
-    network: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>',
-    pulse: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>',
-    beaker: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>',
-    grid: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>',
-    book: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
-    cube: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>'
+    code: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',
+    database: '<path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>',
+    wifi: '<path d="M5 12.55a10 10 0 0 1 14 0"/><path d="M8.5 16.03a5.5 5.5 0 0 1 7 0"/><path d="M12 19.5h.01"/>',
+    chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2"/>',
+    dots: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
+    tool: '<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    grid: '<path d="M4 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zM14 6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6zM4 16a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2zM14 16a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-2z"/>',
+    book: '<path d="M12 6.25v13m0-13C10.83 5.48 9.25 5 7.5 5S4.17 5.48 3 6.25v13C4.17 18.48 5.75 18 7.5 18s3.33.48 4.5 1.25m0-13C13.17 5.48 14.75 5 16.5 5s3.33.48 4.5 1.25v13C19.83 18.48 18.25 18 16.5 18s-3.33.48-4.5 1.25"/>',
+    cube: '<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>'
   };
 
   var ACCENT = {
-    blue:    { solidBg: '#0052D9', solidFg: '#FFFFFF', softBg: '#EFF6FF', softFg: '#0052D9', grad: 'linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 60%, rgba(239,246,255,0.65) 100%)' },
-    indigo:  { solidBg: '#4F46E5', solidFg: '#FFFFFF', softBg: '#EEF2FF', softFg: '#4F46E5', grad: 'linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 60%, rgba(238,242,255,0.65) 100%)' },
-    sky:     { solidBg: '#0284C7', solidFg: '#FFFFFF', softBg: '#F0F9FF', softFg: '#0284C7', grad: '#FFFFFF' },
-    emerald: { solidBg: '#059669', solidFg: '#FFFFFF', softBg: '#ECFDF5', softFg: '#059669', grad: '#FFFFFF' },
-    purple:  { solidBg: '#7C3AED', solidFg: '#FFFFFF', softBg: '#F5F3FF', softFg: '#7C3AED', grad: '#FFFFFF' },
-    amber:   { solidBg: '#D97706', solidFg: '#FFFFFF', softBg: '#FFFBEB', softFg: '#B45309', grad: '#FFFFFF' },
-    rose:    { solidBg: '#E11D48', solidFg: '#FFFFFF', softBg: '#FFF1F2', softFg: '#E11D48', grad: '#FFFFFF' },
-    slate:   { solidBg: '#334155', solidFg: '#FFFFFF', softBg: '#F1F5F9', softFg: '#475569', grad: '#FFFFFF' }
+    blue:    { softBg: '#DDF2FB', softFg: '#2EA7DE' },
+    indigo:  { softBg: '#ECE9FE', softFg: '#8B5CF6' },
+    sky:     { softBg: '#DCEBFE', softFg: '#2563EB' },
+    emerald: { softBg: '#D6F5E7', softFg: '#10B981' },
+    purple:  { softBg: '#F3E8FF', softFg: '#9333EA' },
+    amber:   { softBg: '#FEF0DC', softFg: '#F59E0B' },
+    rose:    { softBg: '#FCE4F1', softFg: '#EC4899' },
+    slate:   { softBg: '#F1F3F5', softFg: '#6B7280' }
   };
 
   function esc(s) {
-    return String(s || '').replace(/[&<>"']/g, function (c) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
 
   function svgIcon(name) {
-    return '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">' + (ICON_MAP[name] || ICON_MAP.cube) + '</svg>';
+    return '<svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">' + (ICON_MAP[name] || ICON_MAP.cube) + '</svg>';
   }
 
-  function openVitePressSearch() {
-    var btn = document.querySelector('.VPNavBarSearch button')
-           || document.querySelector('button[aria-label*="Search"]')
-           || document.querySelector('button[aria-label*="搜索"]');
-    if (btn) btn.click();
-  }
-
-  function buildStandardSlots(categories) {
-    var slots = [];
-    for (var i = 0; i < categories.length; i++) {
-      var cur = categories[i];
-      var next = categories[i + 1];
-      var curLen = (cur.items || []).length;
-      var nextLen = next ? (next.items || []).length : 999;
-      var isSparse = next && (
-        (Math.min(curLen, nextLen) === 1 && (curLen + nextLen) <= 4) ||
-        (curLen <= 2 && nextLen <= 2)
-      );
-      if (isSparse) {
-        slots.push({ type: 'pair', items: [cur, next] });
-        i++;
-      } else {
-        slots.push({ type: 'single', items: [cur] });
-      }
-    }
-    return slots;
-  }
-
-  function renderFeaturedCard(cat) {
-    var acc = ACCENT[cat.accent] || ACCENT.blue;
-    var items = cat.items || [];
-    var hasTags = items.some(function (it) { return !!it.tag; });
-    var rightHtml = cat.badge
-      ? '<span class="abh-badge" style="background:' + acc.softBg + ';color:' + acc.softFg + '">' + esc(cat.badge) + '</span>'
-      : (cat.showCount ? '<span style="font-size:12px;color:#94A3B8;font-family:JetBrains Mono,monospace">' + items.length + ' Modules</span>' : '');
-
-    var flowHtml = (cat.flowSteps && cat.flowSteps.length >= 2)
-      ? '<div class="abh-flow">' + cat.flowSteps.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<span class="abh-flow-arrow">──▶</span>') + '</div>'
+  function renderTile(it, fallbackAccent) {
+    var tagAcc = ACCENT[it.tagAccent] || fallbackAccent;
+    var tag = it.tag
+      ? '<span class="abh-tile-tag" style="color:' + tagAcc.softFg + '">' + esc(it.tag) + '</span>'
       : '';
-
-    var itemsHtml = '';
-    if (hasTags) {
-      var cols = items.length === 2 ? 'cols-2' : 'cols-3';
-      itemsHtml = '<div class="abh-subgrid ' + cols + '">' + items.map(function (it) {
-        var tagAcc = ACCENT[it.tagAccent] || acc;
-        return '<a class="abh-subtile" href="' + esc(withBase(it.href || '#')) + '">' +
-          '<div class="abh-subtile-top">' +
-            '<span class="abh-subtile-tag" style="color:' + tagAcc.softFg + '">' + esc(it.tag || '') + '</span>' +
-            '<span class="abh-link-arrow">→</span>' +
-          '</div>' +
-          '<div class="abh-subtile-title">' + esc(it.title) + '</div>' +
-        '</a>';
-      }).join('') + '</div>';
-    } else {
-      itemsHtml = '<div class="abh-subgrid cols-2">' + items.map(function (it, idx) {
-        var spanFull = (it.spanFullIfOdd && items.length % 2 === 1 && idx === items.length - 1) ? ' abh-span-full-2' : '';
-        return '<a class="abh-link-row filled' + spanFull + '" href="' + esc(withBase(it.href || '#')) + '">' +
-          '<span>' + esc(it.title) + '</span><span class="abh-link-arrow">→</span>' +
-        '</a>';
-      }).join('') + '</div>';
-    }
-
-    return '<section class="abh-card" style="background:' + acc.grad + '">' +
-      '<div>' +
-        '<div class="abh-card-head">' +
-          '<div class="abh-card-title-wrap">' +
-            '<span class="abh-icon-box" style="background:' + acc.solidBg + ';color:' + acc.solidFg + '">' + svgIcon(cat.icon) + '</span>' +
-            '<div><h2 class="abh-card-title">' + esc(cat.title) + '</h2>' + (cat.subtitle ? '<p class="abh-card-sub">' + esc(cat.subtitle) + '</p>' : '') + '</div>' +
-          '</div>' +
-          rightHtml +
-        '</div>' +
-        flowHtml +
-      '</div>' +
-      itemsHtml +
-    '</section>';
+    var kw = ((it.keywords || '') + ' ' + (it.title || '')).toLowerCase();
+    return '<a class="abh-tile' + (it.tag ? ' has-tag' : '') + '" href="' + esc(withBase(it.href || '#')) + '" data-kw="' + esc(kw) + '">' +
+      tag +
+      '<span class="abh-tile-title">' + esc(it.title) + '</span>' +
+    '</a>';
   }
 
-  function renderStandardCard(cat, spanClass, isWide, extraClass) {
+  function renderCard(cat) {
     var acc = ACCENT[cat.accent] || ACCENT.slate;
     var items = cat.items || [];
-    var limit = isWide ? 6 : 5;
-    var overflow = items.length > limit;
-    var rightHtml = cat.badge
-      ? '<span class="abh-badge" style="background:' + acc.softBg + ';color:' + acc.softFg + ';font-family:JetBrains Mono,monospace">' + esc(cat.badge) + '</span>'
-      : (cat.subtitle ? '<span style="font-size:12px;color:#94A3B8">' + esc(cat.subtitle) + '</span>' : '');
-
-    var listCls = isWide ? 'abh-subgrid cols-3' : 'abh-list';
-    var listHtml = items.map(function (it, idx) {
-      var hiddenCls = (overflow && idx >= limit) ? ' abh-extra abh-hidden' : '';
-      return '<li class="' + hiddenCls + '"><a class="abh-link-row' + (isWide ? ' filled' : '') + '" href="' + esc(withBase(it.href || '#')) + '">' +
-        '<span>' + esc(it.title) + '</span><span class="abh-link-arrow">→</span></a></li>';
-    }).join('');
-
-    var expandBtn = overflow
-      ? '<button type="button" class="abh-expand-btn" data-total="' + items.length + '">展开全部（共 ' + items.length + ' 项）</button>'
+    var right = cat.badge
+      ? '<span class="abh-badge">' + esc(cat.badge) + '</span>'
+      : (cat.showCount ? '<span class="abh-badge">' + items.length + ' Modules</span>' : '');
+    var flow = (cat.flowSteps && cat.flowSteps.length >= 2)
+      ? '<div class="abh-flow">' + cat.flowSteps.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<span class="abh-flow-arrow"><svg width="34" height="8" viewBox="0 0 34 8" fill="none" aria-hidden="true"><path d="M0 4h30M27 1l4 3-4 3" stroke="currentColor" stroke-width="1"/></svg></span>') + '</div>'
       : '';
-
-    return '<section class="abh-card ' + (spanClass || '') + ' ' + (extraClass || '') + '">' +
-      '<div>' +
-        '<div class="abh-card-head">' +
-          '<div class="abh-card-title-wrap">' +
-            '<span class="abh-icon-box" style="background:' + acc.softBg + ';color:' + acc.softFg + '">' + svgIcon(cat.icon) + '</span>' +
-            '<h2 class="abh-card-title">' + esc(cat.title) + '</h2>' +
-          '</div>' +
-          rightHtml +
-        '</div>' +
-        '<ul class="' + listCls + '">' + listHtml + '</ul>' +
-        expandBtn +
-      '</div>' +
-    '</section>';
-  }
-
-  function renderStripCard(cat) {
-    var acc = ACCENT[cat.accent] || ACCENT.amber;
-    var items = cat.items || [];
-    return '<section class="abh-card">' +
+    return '<section class="abh-card" data-cat="' + esc(cat.id) + '">' +
       '<div class="abh-card-head">' +
         '<div class="abh-card-title-wrap">' +
           '<span class="abh-icon-box" style="background:' + acc.softBg + ';color:' + acc.softFg + '">' + svgIcon(cat.icon) + '</span>' +
-          '<div><h2 class="abh-card-title">' + esc(cat.title) + '</h2>' + (cat.subtitle ? '<p class="abh-card-sub">' + esc(cat.subtitle) + '</p>' : '') + '</div>' +
+          '<h2 class="abh-card-title">' + esc(cat.title) + '</h2>' +
         '</div>' +
-        (cat.badge ? '<span style="font-size:12px;color:#94A3B8;font-family:JetBrains Mono,monospace">' + esc(cat.badge) + '</span>' : '') +
+        right +
       '</div>' +
-      '<div class="abh-subgrid cols-5">' + items.map(function (it) {
-        return '<a class="abh-link-row filled" href="' + esc(withBase(it.href || '#')) + '"><span>' + esc(it.title) + '</span><span class="abh-link-arrow">→</span></a>';
-      }).join('') + '</div>' +
+      flow +
+      '<div class="abh-subgrid' + (items.length === 1 ? ' single' : '') + '">' + items.map(function (it) { return renderTile(it, acc); }).join('') + '</div>' +
     '</section>';
   }
 
@@ -637,100 +708,91 @@
     if (!vpHome || document.getElementById('ascend-bento-root')) return;
 
     var hero = config.hero || {};
-    var quickTags = (config.quickTags || []).map(function (t) {
-      return '<a class="abh-quick-pill" href="' + esc(withBase(t.href || '#')) + '">' + esc(t.label) + '</a>';
+    var cats = config.categories || [];
+    var catMap = {};
+    cats.forEach(function (c) { catMap[c.id] = c; });
+
+    var columns = config.columns;
+    if (!Array.isArray(columns) || !columns.length) {
+      columns = [[], [], []];
+      cats.forEach(function (c, i) { columns[i % 3].push(c.id); });
+    }
+    var colsHtml = columns.map(function (ids) {
+      return '<div class="abh-column">' + ids.map(function (id) {
+        return catMap[id] ? renderCard(catMap[id]) : '';
+      }).join('') + '</div>';
     }).join('');
 
-    var cats = config.categories || [];
-    var featured = cats.filter(function (c) { return c.tier === 'featured'; });
-    var standard = cats.filter(function (c) { return c.tier !== 'featured' && c.tier !== 'strip'; });
-    var strips = cats.filter(function (c) { return c.tier === 'strip'; });
-
-    var bodyHtml = '';
-    if (featured.length > 0) {
-      bodyHtml += '<div class="abh-grid-featured' + (featured.length > 1 ? ' cols-2' : '') + '">' +
-        featured.map(renderFeaturedCard).join('') + '</div>';
-    }
-    if (standard.length > 0) {
-      var slots = buildStandardSlots(standard);
-      var n = slots.length;
-      bodyHtml += '<div class="abh-grid-standard">' + slots.map(function (slot, idx) {
-        var sp = 'abh-span-2';
-        if (n === 1) sp = 'abh-span-6';
-        else if (n % 3 === 2 && idx >= n - 2) sp = 'abh-span-3';
-        else if (n % 3 === 1 && idx >= n - 4) sp = 'abh-span-3';
-
-        if (slot.type === 'pair') {
-          return '<div class="abh-slot ' + sp + '">' +
-            renderStandardCard(slot.items[0], '', false, '') +
-            renderStandardCard(slot.items[1], '', false, 'flex-1') +
-          '</div>';
-        }
-        return renderStandardCard(slot.items[0], sp, n === 1, '');
-      }).join('') + '</div>';
-    }
-    strips.forEach(function (c) { bodyHtml += renderStripCard(c); });
+    var tagsHtml = (config.quickTags || []).map(function (t) {
+      return '<button type="button" class="abh-quick-pill" data-query="' + esc(t.query || t.label) + '">' + esc(t.label) + '</button>';
+    }).join('');
 
     var root = document.createElement('div');
     root.id = 'ascend-bento-root';
     root.innerHTML =
       '<section class="abh-hero">' +
         '<div class="abh-container"><div class="abh-hero-inner">' +
-          '<div class="abh-hero-copy">' +
-            '<h1 class="abh-hero-title">' + esc(hero.title || 'Ascend C 开源文档') + '</h1>' +
-            '<p class="abh-hero-sub">' + esc(hero.subtitle || '') + '</p>' +
-            ((hero.noticeHtml || hero.notice) ? '<p class="abh-hero-notice"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>' + (hero.noticeHtml || esc(hero.notice)) + '</span></p>' : '') +
-            '<button type="button" id="abh-search-trigger" class="abh-search-btn">' +
-              '<span class="abh-search-left">' +
-                '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>' +
-                '<span class="abh-search-placeholder">' + esc(hero.searchPlaceholder || '搜索全站文档、API 或关键字...') + '</span>' +
-              '</span>' +
-              '<kbd class="abh-search-kbd">/</kbd>' +
-            '</button>' +
-            '<div class="abh-quick-tags"><span class="abh-quick-label">高频直达：</span>' + quickTags + '</div>' +
+          '<h1 class="abh-hero-title">' + esc(hero.title || 'CANN 开源文档') + '</h1>' +
+          '<p class="abh-hero-sub">' + esc(hero.subtitle || '') + '</p>' +
+          '<div class="abh-search">' +
+            '<input id="abh-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="搜索文档模块或接口" placeholder="' + esc(hero.searchPlaceholder || '快速定位文档模块或接口...') + '" />' +
+            '<span class="abh-search-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg></span>' +
           '</div>' +
-          '<div class="abh-hero-visual" aria-hidden="true">' +
-            '<svg class="abh-orbit-svg" viewBox="0 0 340 260" fill="none">' +
-              '<ellipse cx="170" cy="132" rx="152" ry="62" transform="rotate(-16 170 132)" stroke="url(#abhOrbitBlue)" stroke-width="1.15" stroke-dasharray="4 4"/>' +
-              '<ellipse cx="170" cy="132" rx="138" ry="52" transform="rotate(14 170 132)" stroke="url(#abhOrbitPurple)" stroke-width="1"/>' +
-              '<defs>' +
-                '<linearGradient id="abhOrbitBlue" x1="18" y1="70" x2="322" y2="194" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6" stop-opacity="0.28"/><stop offset="0.5" stop-color="#6366F1" stop-opacity="0.10"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0.28"/></linearGradient>' +
-                '<linearGradient id="abhOrbitPurple" x1="32" y1="184" x2="308" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#8B5CF6" stop-opacity="0.22"/><stop offset="0.5" stop-color="#F43F5E" stop-opacity="0.12"/><stop offset="1" stop-color="#6366F1" stop-opacity="0.24"/></linearGradient>' +
-              '</defs>' +
-            '</svg>' +
-            '<svg class="abh-cube-tl" viewBox="0 0 32 32" fill="none">' +
-              '<path d="M16 3L27 9.5L16 16L5 9.5L16 3Z" fill="#FFFFFF"/><path d="M5 9.5L16 16V29L5 22.5V9.5Z" fill="#E0E7FF"/><path d="M27 9.5L16 16V29L27 22.5V9.5Z" fill="#A5B4FC"/><path d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z" stroke="white" stroke-opacity="0.75" stroke-width="0.8"/>' +
-            '</svg>' +
-            '<span class="abh-orb abh-orb-blue"></span>' +
-            '<span class="abh-tile-glass"></span>' +
-            '<span class="abh-orb abh-orb-coral"></span>' +
-            '<span class="abh-orb abh-orb-lavender"></span>' +
-            '<svg class="abh-cube-br" viewBox="0 0 32 32" fill="none">' +
-              '<path d="M16 3L27 9.5L16 16L5 9.5L16 3Z" fill="#FFFFFF"/><path d="M5 9.5L16 16V29L5 22.5V9.5Z" fill="#DCE7FE"/><path d="M27 9.5L16 16V29L27 22.5V9.5Z" fill="#B4C6FC"/><path d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z" stroke="white" stroke-opacity="0.85" stroke-width="0.8"/>' +
-            '</svg>' +
-            '<img class="abh-hero-img" src="' + esc(withBase('/cann-docs-hero-layers.png')) + '" alt="Ascend C 开源文档 3D 架构插画" />' +
-          '</div>' +
+          '<div class="abh-quick-tags"><span class="abh-quick-label">高频直达：</span>' + tagsHtml + '</div>' +
         '</div></div>' +
       '</section>' +
-      '<div class="abh-container"><div class="abh-main">' + bodyHtml + '</div></div>';
+      '<div class="abh-container">' +
+        '<p class="abh-notice"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>' + (hero.noticeHtml || esc(hero.notice || '')) + '</span></p>' +
+        '<div class="abh-main">' +
+          '<div class="abh-columns">' + colsHtml + '</div>' +
+          '<div id="abh-empty" class="abh-empty abh-hidden">未找到与 “<b></b>” 匹配的文档模块 <button type="button" id="abh-empty-reset">重置筛选</button></div>' +
+        '</div>' +
+      '</div>';
 
     vpHome.classList.add('abh-replaced');
     vpHome.parentNode.insertBefore(root, vpHome.nextSibling);
 
-    var searchTrigger = document.getElementById('abh-search-trigger');
-    if (searchTrigger) {
-      searchTrigger.addEventListener('click', openVitePressSearch);
-    }
-    root.querySelectorAll('.abh-expand-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var card = btn.closest('.abh-card');
-        var expanded = btn.dataset.expanded === '1';
-        card.querySelectorAll('.abh-extra').forEach(function (el) {
-          el.classList.toggle('abh-hidden', expanded);
+    var input = root.querySelector('#abh-search-input');
+    var empty = root.querySelector('#abh-empty');
+
+    function applyFilter(raw) {
+      var q = String(raw || '').trim().toLowerCase();
+      var any = false;
+      root.querySelectorAll('.abh-column').forEach(function (col) {
+        var colHits = 0;
+        col.querySelectorAll('.abh-card').forEach(function (card) {
+          var hits = 0;
+          card.querySelectorAll('.abh-tile').forEach(function (tile) {
+            var ok = !q || (tile.getAttribute('data-kw') || '').indexOf(q) >= 0;
+            tile.classList.toggle('abh-hidden', !ok);
+            if (ok) hits++;
+          });
+          card.classList.toggle('abh-hidden', !!q && hits === 0);
+          colHits += hits;
         });
-        btn.dataset.expanded = expanded ? '0' : '1';
-        btn.textContent = expanded ? ('展开全部（共 ' + btn.dataset.total + ' 项）') : '收起部分';
+        col.classList.toggle('abh-hidden', !!q && colHits === 0);
+        if (colHits) any = true;
       });
+      if (q) empty.querySelector('b').textContent = raw.trim();
+      empty.classList.toggle('abh-hidden', !q || any);
+    }
+
+    if (input) {
+      input.addEventListener('input', function () { applyFilter(input.value); });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { input.value = ''; applyFilter(''); input.blur(); }
+      });
+    }
+    root.querySelectorAll('.abh-quick-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var q = btn.getAttribute('data-query') || btn.textContent;
+        if (input) { input.value = q; applyFilter(q); input.focus(); }
+      });
+    });
+    var reset = root.querySelector('#abh-empty-reset');
+    if (reset) reset.addEventListener('click', function () {
+      if (input) { input.value = ''; input.focus(); }
+      applyFilter('');
     });
   }
 
@@ -741,9 +803,7 @@
       if (existing) existing.remove();
       return;
     }
-    if (!existing) {
-      renderBentoRoot(cachedConfig || FALLBACK_CONFIG);
-    }
+    if (!existing) renderBentoRoot(cachedConfig || FALLBACK_CONFIG);
     if (cachedConfig || loadingConfig) return;
     loadingConfig = true;
     fetch(withBase('/docs-config.json'), { cache: 'no-store' })
@@ -762,22 +822,17 @@
       .catch(function () { loadingConfig = false; });
   }
 
-  document.addEventListener('click', function (e) {
-    if (!BASE) return;
-    var a = e.target && e.target.closest ? e.target.closest('.VPLocalSearchBox a[href^="/"]') : null;
-    if (!a) return;
-    var h = a.getAttribute('href');
-    if (h && h.indexOf(BASE + '/') !== 0) {
-      a.setAttribute('href', BASE + h);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/') return;
+    if (!document.getElementById('ascend-bento-root')) return;
+    if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) return;
+    var input = document.getElementById('abh-search-input');
+    if (input) {
+      e.preventDefault();
+      e.stopPropagation();
+      input.focus();
     }
   }, true);
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && document.querySelector('.VPHome') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) {
-      e.preventDefault();
-      openVitePressSearch();
-    }
-  });
 
   function startObserver() {
     requestAnimationFrame(ensureHomeBento);

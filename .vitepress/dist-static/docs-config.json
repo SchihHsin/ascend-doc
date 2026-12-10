@@ -1,110 +1,237 @@
 {
   "hero": {
-    "title": "Ascend C 开源文档",
-    "subtitle": "汇聚 Ascend C 算子开发指南、SIMD/SIMT 编程模型、API 参考与跨代迁移指南，为昇腾开发者提供一站式参考。",
+    "title": "CANN 开源文档",
+    "subtitle": "CANN开源文档中心，汇聚编程指南、API参考、通信库等各类技术文档，为开发者提供一站式参考。",
     "noticeHtml": "本站内容基于<a href=\"https://gitee.com/ascend/CANN\" target=\"_blank\" rel=\"noopener\">CANN开源社区</a>master分支的文档自动编译生成，属于持续开发版本，可能存在缺陷，仅供预览与参考。如需稳定发布文档，请查阅<a href=\"https://support.huawei.com/enterprise/zh/cann\" target=\"_blank\" rel=\"noopener\">昇腾社区-CANN产品文档</a>。",
-    "searchPlaceholder": "搜索全站文档、API 接口、算子指南或关键字..."
+    "searchPlaceholder": "按下 / 快速定位文档模块或接口（如：Ascend C、PyPTO、HCCL...）"
   },
   "quickTags": [
-    { "label": "入门教程", "href": "/guide/入门教程/Ascend-C概述与学习路径.html" },
-    { "label": "SIMD API", "href": "/api/SIMD-API/SIMD-API.html" },
-    { "label": "SIMT API", "href": "/api/SIMT-API/SIMT-API.html" },
-    { "label": "算子实践", "href": "/guide/算子实践参考/本文档组织结构.html" },
-    { "label": "跨代迁移", "href": "/guide/跨代迁移兼容性指南/概述.html" }
+    {
+      "label": "Ascend C",
+      "query": "Ascend C"
+    },
+    {
+      "label": "PyPTO",
+      "query": "PyPTO"
+    },
+    {
+      "label": "HCCL通信",
+      "query": "HCCL"
+    },
+    {
+      "label": "性能调优",
+      "query": "调优"
+    },
+    {
+      "label": "故障处理",
+      "query": "故障"
+    }
+  ],
+  "columns": [
+    [
+      "languages",
+      "tools"
+    ],
+    [
+      "api-ref",
+      "reference"
+    ],
+    [
+      "comm",
+      "compiler",
+      "more"
+    ]
   ],
   "categories": [
     {
-      "id": "guide",
-      "title": "开发指南",
+      "id": "languages",
+      "title": "编程语言",
       "tier": "featured",
       "badge": "核心开发入口",
       "icon": "code",
       "accent": "blue",
       "flowSteps": [
-        "入门教程 (HelloWorld)",
-        "编程指南 (SIMD / SIMT)",
-        "算子实践 (调试与调优)"
+        "Kernel 核函数 (Ascend C / PyPTO)",
+        "Graph 计算图 (图开发)"
       ],
       "items": [
-        { "title": "入门教程", "tag": "Quick Start", "tagAccent": "blue", "href": "/guide/入门教程/Ascend-C概述与学习路径.html" },
-        { "title": "编程指南", "tag": "SIMD / SIMT", "tagAccent": "indigo", "href": "/guide/编程指南/本文档组织结构.html" },
-        { "title": "算子实践参考", "tag": "Best Practice", "tagAccent": "slate", "href": "/guide/算子实践参考/本文档组织结构.html" }
+        {
+          "title": "Ascend C算子开发",
+          "tag": "C++ / Kernel",
+          "tagAccent": "purple",
+          "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
+          "keywords": "Ascend C算子开发 编程语言"
+        },
+        {
+          "title": "PyPTO算子开发",
+          "tag": "Python",
+          "tagAccent": "blue",
+          "href": "#pypto",
+          "keywords": "PyPTO算子开发 编程语言 Python"
+        },
+        {
+          "title": "图开发",
+          "tag": "Graph",
+          "tagAccent": "amber",
+          "href": "#graph-dev",
+          "keywords": "图开发 编程语言 Graph"
+        }
       ]
     },
     {
       "id": "api-ref",
-      "title": "Ascend C API",
+      "title": "API参考",
       "tier": "featured",
       "showCount": true,
       "icon": "database",
       "accent": "indigo",
       "items": [
-        { "title": "SIMD API", "href": "/api/SIMD-API/SIMD-API.html" },
-        { "title": "SIMT API", "href": "/api/SIMT-API/SIMT-API.html" },
-        { "title": "Utils API", "href": "/api/Utils-API/Utils-API.html" },
-        { "title": "AI CPU API", "href": "/api/AI-CPU-API/AI-CPU-API.html" },
-        { "title": "Ascend C API 总览", "href": "/api/Ascend-C-API列表.html", "spanFullIfOdd": true }
+        {
+          "title": "Ascend C API",
+          "href": "/api/Ascend-C-API列表.html",
+          "keywords": "Ascend C API参考"
+        },
+        {
+          "title": "PyPTO API",
+          "href": "#api-pypto",
+          "keywords": "PyPTO API参考"
+        },
+        {
+          "title": "算子库",
+          "href": "#api-ops",
+          "keywords": "算子库 API参考"
+        },
+        {
+          "title": "GE图引擎API",
+          "href": "#api-ge",
+          "keywords": "GE图引擎API API参考"
+        },
+        {
+          "title": "Runtime运行时API",
+          "href": "#api-runtime",
+          "keywords": "Runtime运行时API API参考"
+        }
       ]
     },
     {
-      "id": "migration",
-      "title": "跨代迁移指南",
+      "id": "comm",
+      "title": "通信库",
       "tier": "standard",
-      "badge": "2201 → 3510",
-      "icon": "network",
+      "icon": "wifi",
       "accent": "sky",
       "items": [
-        { "title": "跨代迁移兼容性概述", "href": "/guide/跨代迁移兼容性指南/概述.html" },
-        { "title": "C++ 标准支持概述", "href": "/guide/技术附录/CPP标准支持/概述.html" }
+        {
+          "title": "HCCL集合通信开发",
+          "href": "#hccl",
+          "keywords": "HCCL集合通信开发 通信库"
+        },
+        {
+          "title": "SHMEM共享内存通信开发",
+          "href": "#shmem",
+          "keywords": "SHMEM共享内存通信开发 通信库"
+        }
       ]
     },
     {
-      "id": "appendix",
-      "title": "概念原理与技术附录",
+      "id": "compiler",
+      "title": "编译器",
       "tier": "standard",
-      "icon": "pulse",
-      "accent": "emerald",
+      "icon": "chip",
+      "accent": "rose",
       "items": [
-        { "title": "异构计算原理", "href": "/guide/技术附录/异构计算.html" },
-        { "title": "概念原理与术语表", "href": "/guide/技术附录/概念原理和术语/术语表.html" },
-        { "title": "Ascend C 开发指南总目录", "href": "/guide/index.html" }
-      ]
-    },
-    {
-      "id": "api-entry",
-      "title": "接口索引与附录",
-      "tier": "standard",
-      "badge": "Reference",
-      "icon": "beaker",
-      "accent": "purple",
-      "items": [
-        { "title": "Ascend C API 文档首页", "href": "/api/README.html" },
-        { "title": "API 接口附录", "href": "/api/附录/附录.html" }
+        {
+          "title": "毕昇编译器开发与指令集参考",
+          "href": "#bisheng",
+          "keywords": "毕昇编译器开发与指令集参考 编译器"
+        }
       ]
     },
     {
       "id": "more",
-      "title": "更多文档资源",
+      "title": "更多",
       "tier": "standard",
-      "icon": "grid",
+      "badge": "场景扩展",
+      "icon": "dots",
       "accent": "slate",
       "items": [
-        { "title": "相关文档索引", "href": "/guide/相关文档.html" }
+        {
+          "title": "应用开发",
+          "href": "#app-dev",
+          "keywords": "应用开发"
+        },
+        {
+          "title": "LLM DataDist开发",
+          "href": "#llm-datadist",
+          "keywords": "LLM DataDist开发"
+        },
+        {
+          "title": "DataFlow开发",
+          "href": "#dataflow",
+          "keywords": "DataFlow开发"
+        }
       ]
     },
     {
-      "id": "quick-strip",
-      "title": "高频直达",
-      "tier": "strip",
-      "badge": "Quick Reference",
-      "icon": "book",
+      "id": "tools",
+      "title": "调试与分析工具",
+      "tier": "standard",
+      "icon": "tool",
       "accent": "amber",
       "items": [
-        { "title": "学习路径与概述", "href": "/guide/入门教程/Ascend-C概述与学习路径.html" },
-        { "title": "编程指南结构", "href": "/guide/编程指南/本文档组织结构.html" },
-        { "title": "API 列表总览", "href": "/api/Ascend-C-API列表.html" },
-        { "title": "术语表", "href": "/guide/技术附录/概念原理和术语/术语表.html" },
-        { "title": "跨代迁移指南", "href": "/guide/跨代迁移兼容性指南/概述.html" }
+        {
+          "title": "ATC模型转换工具",
+          "href": "#atc",
+          "keywords": "ATC模型转换工具 调试与分析工具"
+        },
+        {
+          "title": "性能调优工具",
+          "href": "#profiling",
+          "keywords": "性能调优工具 调试与分析工具 调优"
+        },
+        {
+          "title": "精度调试工具",
+          "href": "#precision",
+          "keywords": "精度调试工具 调试与分析工具"
+        },
+        {
+          "title": "算子调试工具",
+          "href": "#op-debug",
+          "keywords": "算子调试工具 调试与分析工具"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "参考",
+      "tier": "standard",
+      "icon": "doc",
+      "accent": "emerald",
+      "items": [
+        {
+          "title": "故障处理",
+          "href": "#troubleshooting",
+          "keywords": "故障处理 参考"
+        },
+        {
+          "title": "日志参考",
+          "href": "#log-ref",
+          "keywords": "日志参考 参考"
+        },
+        {
+          "title": "环境变量参考",
+          "href": "#env-ref",
+          "keywords": "环境变量参考 参考"
+        },
+        {
+          "title": "图融合和UB融合规则参考",
+          "href": "#fusion-ref",
+          "keywords": "图融合和UB融合规则参考 参考"
+        },
+        {
+          "title": "基础数据结构和接口",
+          "href": "#data-struct",
+          "keywords": "基础数据结构和接口 参考"
+        }
       ]
     }
   ]
