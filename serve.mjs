@@ -25,6 +25,31 @@ function headInject() {
     '<script defer src="/ascend-sidebar-search.js?v=' + v + '"></script>'
 }
 
+// 顶部导航：按首页卡片分类（链接到首页对应卡片的锚点）
+const NAV_OLD_ITEMS = [
+  { text: '首页', link: '/' },
+  { text: 'AscendC算子开发指南', link: '/guide/入门教程/Ascend-C概述与学习路径' },
+  { text: 'Ascend C API', link: '/api/README' },
+]
+const NAV_NEW_ITEMS = [
+  { text: '首页', link: '/' },
+  { text: '编程语言', link: '/#cat-languages' },
+  { text: 'API参考', link: '/#cat-api-ref' },
+  { text: '通信库', link: '/#cat-comm' },
+  { text: '调试与分析工具', link: '/#cat-tools' },
+  { text: '编译器', link: '/#cat-compiler' },
+  { text: '参考', link: '/#cat-reference' },
+  { text: '更多', link: '/#cat-more' },
+]
+function escapeForSiteData(obj) {
+  return JSON.stringify(obj).replace(/"/g, '\\"')
+}
+const OLD_NAV = escapeForSiteData(NAV_OLD_ITEMS)
+const NEW_NAV = escapeForSiteData(NAV_NEW_ITEMS)
+function patchNav(html) {
+  return html.replace(OLD_NAV, NEW_NAV)
+}
+
 // Patch VP_SITE_DATA to add logo
 function patchSiteData(html) {
   return html.replace(
@@ -42,6 +67,8 @@ function serveHtml(filePath, res) {
     res.end(html)
     return
   }
+  // 顶部导航分类
+  html = patchNav(html)
   // inject into <head>
   html = html.replace('</head>', headInject() + '</head>')
   // patch logo into VP_SITE_DATA

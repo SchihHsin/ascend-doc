@@ -1534,6 +1534,7 @@ html.ascend-sb-animating #ascend-sb-tab {
   .abh-span-6 { grid-column: span 6 / span 6; }
 }
 .abh-card {
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
   background: #F9FBFC;
   border: 1px solid #EDF1F6;
   border-radius: 16px;

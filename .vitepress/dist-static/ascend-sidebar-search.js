@@ -16,6 +16,46 @@
     a.insertBefore(img, a.firstChild);
   }
 
+  /* ── 顶部导航：按首页卡片分类 ── */
+  var CATEGORY_NAV = [
+    ['首页', '/'],
+    ['编程语言', '/#cat-languages'],
+    ['API参考', '/#cat-api-ref'],
+    ['通信库', '/#cat-comm'],
+    ['调试与分析工具', '/#cat-tools'],
+    ['编译器', '/#cat-compiler'],
+    ['参考', '/#cat-reference'],
+    ['更多', '/#cat-more']
+  ];
+  function ensureCategoryNav() {
+    var menus = document.querySelectorAll('.VPNavBarMenu, .VPNavScreenMenu');
+    for (var m = 0; m < menus.length; m++) {
+      var menu = menus[m];
+      var links = menu.querySelectorAll('a');
+      if (!links.length) continue;
+      while (links.length < CATEGORY_NAV.length) {
+        menu.appendChild(links[0].cloneNode(true));
+        links = menu.querySelectorAll('a');
+      }
+      while (links.length > CATEGORY_NAV.length) {
+        var last = links[links.length - 1];
+        last.parentNode.removeChild(last);
+        links = menu.querySelectorAll('a');
+      }
+      for (var i = 0; i < CATEGORY_NAV.length; i++) {
+        var a = links[i];
+        var href = CATEGORY_NAV[i][1];
+        a.setAttribute('href', href.charAt(0) === '/' ? BASE + href : href);
+        a.classList.remove('active');
+        var label = a.querySelector('span') || a;
+        label.textContent = CATEGORY_NAV[i][0];
+      }
+      if (location.pathname === BASE + '/' || location.pathname === BASE || location.pathname === '/') {
+        links[0].classList.add('active');
+      }
+    }
+  }
+
   /* ── Search box ── */
   function makeSearchEl(id) {
     var el = document.createElement('div');
@@ -49,15 +89,9 @@
         document.body.appendChild(makeSearchEl('ascend-sidebar-search'));
       }
     } else {
-      // Homepage / no-sidebar: search in nav bar before menu tabs
+      // 首页 banner 内已有搜索框，导航栏不再重复放
       if (sidebarBox) sidebarBox.remove();
-      if (!navBox) {
-        var contentBody = document.querySelector('.VPNavBar .content-body');
-        var menu = contentBody && contentBody.querySelector('.menu');
-        if (contentBody) {
-          contentBody.appendChild(makeSearchEl('ascend-nav-search'));
-        }
-      }
+      if (navBox) navBox.remove();
     }
   }
 
@@ -112,7 +146,7 @@
     }
   }
 
-  function tryAll() { insertLogo(); insertSearch(); absolutizeNav(); classifyBlockquotes(); }
+  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); absolutizeNav(); classifyBlockquotes(); }
 
   [0, 100, 300, 600, 1000, 1500, 2000].forEach(function (ms) {
     setTimeout(tryAll, ms);
@@ -669,7 +703,7 @@
     var flow = (cat.flowSteps && cat.flowSteps.length >= 2)
       ? '<div class="abh-flow">' + cat.flowSteps.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<span class="abh-flow-arrow"><svg width="34" height="8" viewBox="0 0 34 8" fill="none" aria-hidden="true"><path d="M0 4h30M27 1l4 3-4 3" stroke="currentColor" stroke-width="1"/></svg></span>') + '</div>'
       : '';
-    return '<section class="abh-card" data-cat="' + esc(cat.id) + '">' +
+    return '<section class="abh-card" id="cat-' + esc(cat.id) + '" data-cat="' + esc(cat.id) + '">' +
       '<div class="abh-card-head">' +
         '<div class="abh-card-title-wrap">' +
           '<span class="abh-icon-box" style="background:' + acc.softBg + ';color:' + acc.softFg + '">' + svgIcon(cat.icon) + '</span>' +
@@ -703,6 +737,21 @@
     }
     return slots;
   }
+
+  function scrollToCategoryHash() {
+    var tries = 0;
+    var timer = setInterval(function () {
+      var h = location.hash || '';
+      if (h.indexOf('#cat-') === 0) {
+        var el = document.getElementById(h.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+      if (++tries >= 15) clearInterval(timer);
+    }, 100);
+  }
+  window.addEventListener('hashchange', function () {
+    setTimeout(scrollToCategoryHash, 60);
+  });
 
   function renderBentoRoot(config) {
     var vpHome = document.querySelector('.VPHome');
@@ -767,6 +816,7 @@
 
     vpHome.classList.add('abh-replaced');
     vpHome.parentNode.insertBefore(root, vpHome.nextSibling);
+    setTimeout(scrollToCategoryHash, 60);
 
     var input = root.querySelector('#abh-search-input');
     var empty = root.querySelector('#abh-empty');

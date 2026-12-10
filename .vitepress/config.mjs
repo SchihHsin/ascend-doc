@@ -89,8 +89,13 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: 'AscendC算子开发指南', link: '/guide/入门教程/Ascend-C概述与学习路径' },
-      { text: 'Ascend C API', link: '/api/README' },
+      { text: '编程语言', link: '/#cat-languages' },
+      { text: 'API参考', link: '/#cat-api-ref' },
+      { text: '通信库', link: '/#cat-comm' },
+      { text: '调试与分析工具', link: '/#cat-tools' },
+      { text: '编译器', link: '/#cat-compiler' },
+      { text: '参考', link: '/#cat-reference' },
+      { text: '更多', link: '/#cat-more' },
     ],
 
     sidebar: sidebars,
