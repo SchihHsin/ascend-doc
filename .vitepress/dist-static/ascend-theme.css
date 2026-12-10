@@ -1366,6 +1366,54 @@ html.ascend-sb-animating #ascend-sb-tab {
 }
 
 
+
+/* ── 分类导航下拉（挂在 body，避免被 Vue 重渲染清掉） ── */
+.VPNavBarMenu a.asc-has-dropdown::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: .5;
+}
+.asc-nav-dropdown {
+  position: fixed;
+  z-index: 90;
+  min-width: 196px;
+  max-width: 300px;
+  padding: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E5EAF2;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -16px rgba(15, 23, 42, .22);
+}
+.asc-dd-item {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #334155;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.asc-dd-item:hover {
+  background: #F3F7FE;
+  color: #1D4ED8;
+}
+.asc-dd-all {
+  margin-top: 4px;
+  border-top: 1px solid #EEF2F8;
+  border-radius: 0 0 8px 8px;
+  color: #64748B;
+  font-size: 12px;
+}
+@media (max-width: 767px) {
+  .asc-nav-dropdown { display: none !important; }
+}
 /* ==========================================================================
    CANN Home (Hero 检索 + 三列白卡文档入口)
    ========================================================================== */

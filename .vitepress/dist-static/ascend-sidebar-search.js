@@ -56,6 +56,116 @@
     }
   }
 
+  /* ── 分类导航下拉：只列有真实正文地址的条目 ── */
+  var NAV_CATS = null;
+  var NAV_DD = null;
+  var NAV_DD_HIDE = null;
+
+  function navEsc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function navHref(href) {
+    if (!href || href.charAt(0) === '#' || /^[a-z]+:/i.test(href)) return href;
+    if (BASE && href.indexOf(BASE + '/') === 0) return href;
+    return BASE + (href.charAt(0) === '/' ? href : '/' + href);
+  }
+
+  function hideNavDropdown() {
+    NAV_DD_HIDE = setTimeout(function () {
+      if (NAV_DD) NAV_DD.style.display = 'none';
+    }, 120);
+  }
+
+  function navPanel() {
+    if (!NAV_DD) {
+      NAV_DD = document.createElement('div');
+      NAV_DD.id = 'ascend-nav-dropdown';
+      NAV_DD.className = 'asc-nav-dropdown';
+      NAV_DD.style.display = 'none';
+      NAV_DD.addEventListener('mouseenter', function () { clearTimeout(NAV_DD_HIDE); });
+      NAV_DD.addEventListener('mouseleave', hideNavDropdown);
+      NAV_DD.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (a) hideNavDropdown();
+      });
+      document.body.appendChild(NAV_DD);
+    }
+    return NAV_DD;
+  }
+
+  function showNavDropdown(anchor, cat) {
+    var items = (cat.items || []).filter(function (it) {
+      return it.href && it.href.charAt(0) !== '#';
+    });
+    if (!items.length) return;
+    var panel = navPanel();
+    panel.innerHTML = items.map(function (it) {
+      return '<a class="asc-dd-item" href="' + navEsc(navHref(it.href)) + '">' + navEsc(it.title) + '</a>';
+    }).join('') +
+      '<a class="asc-dd-item asc-dd-all" href="' + BASE + '/#cat-' + cat.id + '">查看该分类 ›</a>';
+    panel.style.display = 'block';
+    panel.style.visibility = 'hidden';
+    var r = anchor.getBoundingClientRect();
+    var w = panel.offsetWidth;
+    var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+    panel.style.left = left + 'px';
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.visibility = 'visible';
+    clearTimeout(NAV_DD_HIDE);
+  }
+
+  function bindNavDropdowns() {
+    if (!NAV_CATS) return;
+    var menu = document.querySelector('.VPNavBarMenu');
+    if (!menu) return;
+    var byTitle = {};
+    NAV_CATS.forEach(function (c) { byTitle[c.title] = c; });
+    var links = menu.querySelectorAll('a');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var cat = byTitle[(a.textContent || '').trim()];
+      var hasItems = cat && (cat.items || []).some(function (it) {
+        return it.href && it.href.charAt(0) !== '#';
+      });
+      if (!cat || !hasItems) {
+        a.classList.remove('asc-has-dropdown');
+        continue;
+      }
+      if (a.getAttribute('data-asc-dd-bound') === '1') continue;
+      a.setAttribute('data-asc-dd-bound', '1');
+      a.classList.add('asc-has-dropdown');
+      (function (anchor, category) {
+        anchor.addEventListener('mouseenter', function () { showNavDropdown(anchor, category); });
+        anchor.addEventListener('mouseleave', hideNavDropdown);
+        anchor.addEventListener('focus', function () { showNavDropdown(anchor, category); });
+        anchor.addEventListener('blur', hideNavDropdown);
+      })(a, cat);
+    }
+  }
+
+  function loadNavConfig() {
+    fetch(BASE + '/docs-config.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) {
+        if (cfg && Array.isArray(cfg.categories)) {
+          NAV_CATS = cfg.categories;
+          bindNavDropdowns();
+        }
+      })
+      .catch(function () {});
+  }
+  loadNavConfig();
+  window.addEventListener('scroll', hideNavDropdown, true);
+  window.addEventListener('resize', hideNavDropdown);
+  document.addEventListener('click', function (e) {
+    if (NAV_DD && NAV_DD.style.display !== 'none') {
+      if (!NAV_DD.contains(e.target)) hideNavDropdown();
+    }
+  });
+
   /* ── Search box ── */
   function makeSearchEl(id) {
     var el = document.createElement('div');
@@ -146,7 +256,7 @@
     }
   }
 
-  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); absolutizeNav(); classifyBlockquotes(); }
+  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); absolutizeNav(); classifyBlockquotes(); }
 
   [0, 100, 300, 600, 1000, 1500, 2000].forEach(function (ms) {
     setTimeout(tryAll, ms);
