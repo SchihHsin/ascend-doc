@@ -821,6 +821,11 @@ details.custom-block[open] summary {
 }
 
 /* ── 13. CONTENT OUTLINE (右侧本页内容) ── */
+
+/* 正文宽度：VitePress 默认 688px 偏窄，参考 hiascend 文档放宽 */
+.VPDoc.has-aside .content-container {
+  max-width: 860px !important;
+}
 .VPDocAside {
   padding: 0;
 }
