@@ -558,7 +558,6 @@
       "query": "故障"
     }
   ],
-  "pairSparse": false,
   "categories": [
     {
       "id": "ops",
@@ -679,8 +678,7 @@
           "href": "#pto",
           "keywords": "PTO 虚拟指令集 PTO虚拟指令集"
         }
-      ],
-      "collapse": false
+      ]
     },
     {
       "id": "runtime",
