@@ -1195,7 +1195,7 @@ details.custom-block[open] summary {
 #ascend-sb-resizer {
   position: fixed;
   top: var(--vp-nav-height, 64px);
-  left: calc(var(--ascend-sb-offset) + var(--vp-sidebar-width, 256px) - 32px);
+  left: calc(var(--ascend-page-pad, 32px) + var(--vp-sidebar-width, 256px));
   width: 8px;
   margin-left: -4px;
   height: calc(100vh - var(--vp-nav-height, 64px));
@@ -1220,7 +1220,7 @@ details.custom-block[open] summary {
 #ascend-sb-tab {
   position: fixed;
   top: 50%;
-  left: calc(var(--ascend-sb-offset) + var(--vp-sidebar-width, 256px) - 32px);
+  left: calc(var(--ascend-page-pad, 32px) + var(--vp-sidebar-width, 256px));
   transform: translate(-50%, -50%);
   width: 16px;
   height: 46px;

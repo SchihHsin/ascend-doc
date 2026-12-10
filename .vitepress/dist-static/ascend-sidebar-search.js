@@ -321,7 +321,7 @@
       document.body.style.userSelect = 'none';
       function move(ev) {
         // 宽屏时侧边栏右移了 sbOffset，换算回 --vp-sidebar-width
-        var w = Math.min(MAX, Math.max(MIN, ev.clientX - sbOffset() + 32));
+        var w = Math.min(MAX, Math.max(MIN, ev.clientX - sbOffset()));
         expandedWidth = w;
         applyWidth(w);
       }
