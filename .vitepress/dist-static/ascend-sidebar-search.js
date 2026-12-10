@@ -403,7 +403,7 @@
     ],
     categories: [
       {
-        id: 'guide', title: '开发指南', subtitle: '从环境准备、编程模型到算子调试与调优',
+        id: 'guide', title: '开发指南',
         tier: 'featured', badge: '核心开发入口', icon: 'code', accent: 'blue',
         flowSteps: ['入门教程 (HelloWorld)', '编程指南 (SIMD / SIMT)', '算子实践 (调试与调优)'],
         items: [
@@ -413,7 +413,7 @@
         ]
       },
       {
-        id: 'api-ref', title: 'Ascend C API', subtitle: 'SIMD、SIMT、Utils 与 AI CPU 全栈接口参考',
+        id: 'api-ref', title: 'Ascend C API',
         tier: 'featured', showCount: true, icon: 'database', accent: 'indigo',
         items: [
           { title: 'SIMD API', href: '/api/SIMD-API/SIMD-API.html' },
@@ -446,11 +446,11 @@
         ]
       },
       {
-        id: 'more', title: '更多文档资源', tier: 'standard', subtitle: '扩展阅读', icon: 'grid', accent: 'slate',
+        id: 'more', title: '更多文档资源', tier: 'standard', icon: 'grid', accent: 'slate',
         items: [{ title: '相关文档索引', href: '/guide/相关文档.html' }]
       },
       {
-        id: 'quick-strip', title: '高频直达', subtitle: '常用概念、接口总表与迁移入口速查',
+        id: 'quick-strip', title: '高频直达',
         tier: 'strip', badge: 'Quick Reference', icon: 'book', accent: 'amber',
         items: [
           { title: '学习路径与概述', href: '/guide/入门教程/Ascend-C概述与学习路径.html' },

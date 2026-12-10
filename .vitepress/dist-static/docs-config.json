@@ -16,7 +16,6 @@
     {
       "id": "guide",
       "title": "开发指南",
-      "subtitle": "从环境准备、编程模型到算子调试与调优",
       "tier": "featured",
       "badge": "核心开发入口",
       "icon": "code",
@@ -35,7 +34,6 @@
     {
       "id": "api-ref",
       "title": "Ascend C API",
-      "subtitle": "SIMD、SIMT、Utils 与 AI CPU 全栈接口参考",
       "tier": "featured",
       "showCount": true,
       "icon": "database",
@@ -88,7 +86,6 @@
       "id": "more",
       "title": "更多文档资源",
       "tier": "standard",
-      "subtitle": "扩展阅读",
       "icon": "grid",
       "accent": "slate",
       "items": [
@@ -98,7 +95,6 @@
     {
       "id": "quick-strip",
       "title": "高频直达",
-      "subtitle": "常用概念、接口总表与迁移入口速查",
       "tier": "strip",
       "badge": "Quick Reference",
       "icon": "book",
