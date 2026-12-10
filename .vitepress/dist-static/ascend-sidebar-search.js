@@ -69,7 +69,7 @@
       ? '/ascend-doc'
       : '';
     var root = location.origin + basePrefix + '/';
-    var links = document.querySelectorAll('.VPNavBarMenu a, .VPNavScreenMenu a, .VPLocalSearchBox a');
+    var links = document.querySelectorAll('.VPNavBarMenu a, .VPNavScreenMenu a, .VPNavBarTitle .title, .VPLocalSearchBox a');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var h = a.getAttribute('href');
