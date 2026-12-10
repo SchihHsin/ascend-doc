@@ -19,15 +19,14 @@
   /* ── 顶部导航：按首页卡片分类 ── */
   var CATEGORY_NAV = [
     ['首页', '/'],
-    ['编程语言', '/#cat-languages'],
-    ['API参考', '/#cat-api-ref'],
+    ['算子库', '/#cat-ops'],
     ['通信库', '/#cat-comm'],
+    ['图引擎', '/#cat-graph'],
+    ['算子编程', '/#cat-programming'],
+    ['运行时', '/#cat-runtime'],
     ['调试与分析工具', '/#cat-tools'],
-    ['编译器', '/#cat-compiler'],
-    ['参考', '/#cat-reference'],
-    ['更多', '/#cat-more']
-  ];
-  function ensureCategoryNav() {
+    ['参考', '/#cat-reference']
+  ];  function ensureCategoryNav() {
     var menus = document.querySelectorAll('.VPNavBarMenu, .VPNavScreenMenu');
     for (var m = 0; m < menus.length; m++) {
       var menu = menus[m];
@@ -97,13 +96,14 @@
   }
 
   function showNavDropdown(anchor, cat) {
-    var items = (cat.items || []).filter(function (it) {
-      return it.href && it.href.charAt(0) !== '#';
-    });
+    var items = cat.items || [];
     if (!items.length) return;
     var panel = navPanel();
     panel.innerHTML = items.map(function (it) {
-      return '<a class="asc-dd-item" href="' + navEsc(navHref(it.href)) + '">' + navEsc(it.title) + '</a>';
+      if (it.href && it.href.charAt(0) !== '#') {
+        return '<a class="asc-dd-item" href="' + navEsc(navHref(it.href)) + '">' + navEsc(it.title) + '</a>';
+      }
+      return '<span class="asc-dd-item is-disabled"><span>' + navEsc(it.title) + '</span><em>待补充</em></span>';
     }).join('') +
       '<a class="asc-dd-item asc-dd-all" href="' + BASE + '/#cat-' + cat.id + '">查看该分类 ›</a>';
     panel.style.display = 'block';
@@ -127,9 +127,7 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var cat = byTitle[(a.textContent || '').trim()];
-      var hasItems = cat && (cat.items || []).some(function (it) {
-        return it.href && it.href.charAt(0) !== '#';
-      });
+      var hasItems = cat && (cat.items || []).length > 0;
       if (!cat || !hasItems) {
         a.classList.remove('asc-has-dropdown');
         continue;
@@ -560,62 +558,19 @@
       "query": "故障"
     }
   ],
+  "pairSparse": false,
   "categories": [
     {
-      "id": "languages",
-      "title": "编程语言",
-      "tier": "featured",
-      "icon": "code",
-      "accent": "blue",
-      "items": [
-        {
-          "title": "Ascend C算子开发",
-          "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
-          "keywords": "Ascend C算子开发 编程语言 Ascend C算子开发"
-        },
-        {
-          "title": "PyPTO算子开发",
-          "href": "#pypto",
-          "keywords": "PyPTO算子开发 编程语言 Python PyPTO算子开发"
-        },
-        {
-          "title": "图开发",
-          "href": "#graph-dev",
-          "keywords": "图开发 编程语言 Graph 图开发"
-        }
-      ]
-    },
-    {
-      "id": "api-ref",
-      "title": "API参考",
-      "tier": "featured",
-      "icon": "database",
+      "id": "ops",
+      "title": "算子库",
+      "tier": "standard",
+      "icon": "cube",
       "accent": "indigo",
       "items": [
         {
-          "title": "Ascend C API",
-          "href": "/api/Ascend-C-API列表.html",
-          "keywords": "Ascend C API参考 Ascend C API"
-        },
-        {
-          "title": "PyPTO API",
-          "href": "#api-pypto",
-          "keywords": "PyPTO API参考 PyPTO API"
-        },
-        {
-          "title": "算子库",
-          "href": "#api-ops",
-          "keywords": "算子库 API参考 算子库"
-        },
-        {
-          "title": "Runtime运行时API",
-          "href": "#api-runtime",
-          "keywords": "Runtime运行时API API参考 Runtime运行时API"
-        },
-        {
-          "title": "GE图引擎API",
-          "href": "#api-ge",
-          "keywords": "GE图引擎API API参考 GE图引擎API"
+          "title": "算子库API",
+          "href": "#ops-api",
+          "keywords": "算子库 算子库API"
         }
       ]
     },
@@ -628,18 +583,121 @@
       "items": [
         {
           "title": "HCCL集合通信库",
-          "href": "#hccl",
-          "keywords": "HCCL集合通信库 通信库 HCCL集合通信库"
+          "href": "/api/SIMD-API/高阶API/HCCL通信类/HCCL通信类.html",
+          "keywords": "HCCL 通信库 HCCL集合通信库"
         },
         {
           "title": "HIXL单边通信库",
           "href": "#hixl",
-          "keywords": "HIXL单边通信库 通信库 HIXL单边通信库"
+          "keywords": "HIXL 通信库 HIXL单边通信库"
         },
         {
           "title": "通信算子开发",
           "href": "#comm-op",
-          "keywords": "通信算子开发 通信库 通信算子开发"
+          "keywords": "通信算子 通信算子开发"
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "title": "图引擎",
+      "tier": "standard",
+      "icon": "network",
+      "accent": "purple",
+      "items": [
+        {
+          "title": "图开发",
+          "href": "#graph-dev",
+          "keywords": "图开发 图开发"
+        },
+        {
+          "title": "GE图引擎API",
+          "href": "#ge",
+          "keywords": "GE 图引擎 GE图引擎API"
+        },
+        {
+          "title": "LLM DataDist开发",
+          "href": "#llm-datadist",
+          "keywords": "LLM DataDist LLM DataDist开发"
+        },
+        {
+          "title": "DataFlow开发",
+          "href": "#dataflow",
+          "keywords": "DataFlow DataFlow开发"
+        }
+      ]
+    },
+    {
+      "id": "programming",
+      "title": "算子编程",
+      "tier": "standard",
+      "icon": "code",
+      "accent": "blue",
+      "items": [
+        {
+          "title": "Ascend C算子开发（计算类）",
+          "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
+          "keywords": "Ascend C 算子开发 计算类 Ascend C算子开发（计算类）"
+        },
+        {
+          "title": "Ascend C API（计算类）",
+          "href": "/api/Ascend-C-API列表.html",
+          "keywords": "Ascend C API 计算类 Ascend C API（计算类）"
+        },
+        {
+          "title": "Ascend C算子开发（通算融合类）",
+          "href": "/guide/算子实践参考/SIMD算子实现/融合算子编程/通算融合/基础知识.html",
+          "keywords": "Ascend C 通算融合 Ascend C算子开发（通算融合类）"
+        },
+        {
+          "title": "Ascend C API（通算融合类）",
+          "href": "#api-fusion",
+          "keywords": "Ascend C API 通算融合 Ascend C API（通算融合类）"
+        },
+        {
+          "title": "PyPTO算子开发",
+          "href": "#pypto",
+          "keywords": "PyPTO 算子开发 PyPTO算子开发"
+        },
+        {
+          "title": "PyPTO API",
+          "href": "#pypto-api",
+          "keywords": "PyPTO API PyPTO API"
+        },
+        {
+          "title": "CANNBot-DSL算子开发",
+          "href": "#cannbot-dsl",
+          "keywords": "CANNBot DSL 算子开发 CANNBot-DSL算子开发"
+        },
+        {
+          "title": "CANNBot-DSL API",
+          "href": "#cannbot-dsl-api",
+          "keywords": "CANNBot DSL API CANNBot-DSL API"
+        },
+        {
+          "title": "PTO虚拟指令集",
+          "href": "#pto",
+          "keywords": "PTO 虚拟指令集 PTO虚拟指令集"
+        }
+      ],
+      "collapse": false
+    },
+    {
+      "id": "runtime",
+      "title": "运行时",
+      "tier": "standard",
+      "icon": "pulse",
+      "accent": "emerald",
+      "items": [
+        {
+          "title": "应用开发",
+          "href": "#app-dev",
+          "keywords": "应用开发 应用开发"
+        },
+        {
+          "title": "Runtime运行时API",
+          "href": "#runtime-api",
+          "keywords": "Runtime 运行时 API Runtime运行时API"
         }
       ]
     },
@@ -648,99 +706,61 @@
       "title": "调试与分析工具",
       "tier": "standard",
       "icon": "tool",
-      "accent": "emerald",
+      "accent": "amber",
       "items": [
         {
           "title": "算子编译工具",
           "href": "#op-compile",
-          "keywords": "算子编译工具 调试与分析工具 算子编译工具"
+          "keywords": "算子编译工具 算子编译工具"
         },
         {
           "title": "性能调优工具",
-          "href": "#profiling",
-          "keywords": "性能调优工具 调优 性能调优工具"
+          "href": "/guide/编程指南/调试调优/性能调优.html",
+          "keywords": "性能调优工具 性能调优工具"
         },
         {
           "title": "ATC离线模型编译工具",
           "href": "#atc",
-          "keywords": "ATC离线模型编译工具 ATC离线模型编译工具"
+          "keywords": "ATC 离线模型编译 ATC离线模型编译工具"
         },
         {
           "title": "HCCL性能测试工具",
           "href": "#hccl-perf",
-          "keywords": "HCCL性能测试工具 HCCL性能测试工具"
-        }
-      ]
-    },
-    {
-      "id": "compiler",
-      "title": "编译器",
-      "tier": "standard",
-      "icon": "chip",
-      "accent": "purple",
-      "items": [
-        {
-          "title": "PTO虚拟指令集",
-          "href": "#pto",
-          "keywords": "PTO虚拟指令集 编译器 PTO虚拟指令集"
-        }
-      ]
-    },
-    {
-      "id": "more",
-      "title": "更多",
-      "tier": "standard",
-      "icon": "dots",
-      "accent": "slate",
-      "items": [
-        {
-          "title": "应用开发",
-          "href": "#app-dev",
-          "keywords": "应用开发 应用开发"
-        },
-        {
-          "title": "LLM DataDist开发",
-          "href": "#llm-datadist",
-          "keywords": "LLM DataDist开发 LLM DataDist开发"
-        },
-        {
-          "title": "DataFlow开发",
-          "href": "#dataflow",
-          "keywords": "DataFlow开发 DataFlow开发"
+          "keywords": "HCCL 性能测试 HCCL性能测试工具"
         }
       ]
     },
     {
       "id": "reference",
       "title": "参考",
-      "tier": "strip",
+      "tier": "standard",
       "icon": "doc",
-      "accent": "amber",
+      "accent": "slate",
       "items": [
         {
           "title": "故障处理",
           "href": "#troubleshooting",
-          "keywords": "故障处理 参考 故障处理"
+          "keywords": "故障处理 故障处理"
         },
         {
           "title": "日志参考",
           "href": "#log-ref",
-          "keywords": "日志参考 参考 日志参考"
+          "keywords": "日志参考 日志参考"
         },
         {
           "title": "环境变量参考",
           "href": "#env-ref",
-          "keywords": "环境变量参考 参考 环境变量参考"
+          "keywords": "环境变量参考 环境变量参考"
         },
         {
           "title": "图融合和UB融合规则参考",
           "href": "#fusion-ref",
-          "keywords": "图融合和UB融合规则参考 参考 图融合和UB融合规则参考"
+          "keywords": "图融合 UB融合 图融合和UB融合规则参考"
         },
         {
           "title": "基础数据结构和接口",
-          "href": "#data-struct",
-          "keywords": "基础数据结构和接口 参考 基础数据结构和接口"
+          "href": "/api/SIMD-API/基础数据结构/Layout/Layout简介.html",
+          "keywords": "基础数据结构 Layout 基础数据结构和接口"
         }
       ]
     }
@@ -805,7 +825,7 @@
   function renderCard(cat) {
     var acc = ACCENT[cat.accent] || ACCENT.slate;
     var items = cat.items || [];
-    var limit = cat.tier === 'standard' ? 5 : Infinity;
+    var limit = cat.collapse === false ? Infinity : (cat.tier === 'standard' ? 5 : Infinity);
     var overflow = items.length > limit;
     var right = cat.badge
       ? '<span class="abh-badge">' + esc(cat.badge) + '</span>'
@@ -827,14 +847,14 @@
     '</section>';
   }
 
-  function buildStandardSlots(categories) {
+  function buildStandardSlots(categories, allowPair) {
     var slots = [];
     for (var i = 0; i < categories.length; i++) {
       var cur = categories[i];
       var next = categories[i + 1];
       var curLen = (cur.items || []).length;
       var nextLen = next ? (next.items || []).length : Infinity;
-      var isVerySparsePair = next && (
+      var isVerySparsePair = allowPair !== false && next && (
         (Math.min(curLen, nextLen) === 1 && (curLen + nextLen) <= 4) ||
         (curLen <= 2 && nextLen <= 2)
       );
@@ -882,7 +902,7 @@
         featured.map(function (c) { return renderCard(c); }).join('') + '</div>';
     }
     if (standard.length) {
-      var slots = buildStandardSlots(standard);
+      var slots = buildStandardSlots(standard, config.pairSparse !== false);
       var n = slots.length;
       layoutHtml += '<div class="abh-grid-standard">' + slots.map(function (slot, idx) {
         var sp = 'abh-span-2';

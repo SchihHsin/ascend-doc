@@ -89,13 +89,13 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '编程语言', link: '/#cat-languages' },
-      { text: 'API参考', link: '/#cat-api-ref' },
+      { text: '算子库', link: '/#cat-ops' },
       { text: '通信库', link: '/#cat-comm' },
+      { text: '图引擎', link: '/#cat-graph' },
+      { text: '算子编程', link: '/#cat-programming' },
+      { text: '运行时', link: '/#cat-runtime' },
       { text: '调试与分析工具', link: '/#cat-tools' },
-      { text: '编译器', link: '/#cat-compiler' },
       { text: '参考', link: '/#cat-reference' },
-      { text: '更多', link: '/#cat-more' },
     ],
 
     sidebar: sidebars,
