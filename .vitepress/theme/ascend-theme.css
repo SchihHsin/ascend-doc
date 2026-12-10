@@ -1580,7 +1580,7 @@ html.ascend-sb-animating #ascend-sb-tab {
 .abh-main { padding: 32px 0 56px; }
 .abh-rows { display: flex; flex-direction: column; gap: 24px; }
 .abh-grid-featured { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: stretch; }
-.abh-grid-standard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.abh-grid-standard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: stretch; }
 .abh-grid-strip { display: block; }
 .abh-slot {
   display: flex;
@@ -1588,6 +1588,7 @@ html.ascend-sb-animating #ascend-sb-tab {
   gap: 24px;
   min-width: 0;
 }
+.abh-slot > .abh-card:only-child { height: 100%; }
 @media (min-width: 768px) {
   .abh-grid-standard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
