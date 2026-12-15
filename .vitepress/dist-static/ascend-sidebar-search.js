@@ -19,13 +19,13 @@
   /* ── 顶部导航：按首页卡片分类 ── */
   var CATEGORY_NAV = [
     ['首页', '/'],
+    ['算子编程', '/#cat-programming'],
     ['算子库', '/#cat-ops'],
     ['通信库', '/#cat-comm'],
     ['图引擎', '/#cat-graph'],
-    ['算子编程', '/#cat-programming'],
     ['运行时', '/#cat-runtime'],
     ['调试与分析工具', '/#cat-tools'],
-    ['参考', '/#cat-reference']
+    ['参考', '/#cat-reference'],
   ];  function ensureCategoryNav() {
     var menus = document.querySelectorAll('.VPNavBarMenu, .VPNavScreenMenu');
     for (var m = 0; m < menus.length; m++) {

@@ -33,10 +33,10 @@ const NAV_OLD_ITEMS = [
 ]
 const NAV_NEW_ITEMS = [
   { text: '首页', link: '/' },
+  { text: '算子编程', link: '/#cat-programming' },
   { text: '算子库', link: '/#cat-ops' },
   { text: '通信库', link: '/#cat-comm' },
   { text: '图引擎', link: '/#cat-graph' },
-  { text: '算子编程', link: '/#cat-programming' },
   { text: '运行时', link: '/#cat-runtime' },
   { text: '调试与分析工具', link: '/#cat-tools' },
   { text: '参考', link: '/#cat-reference' },
