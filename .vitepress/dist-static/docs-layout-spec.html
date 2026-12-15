@@ -53,7 +53,7 @@
     <section class="spec-card rounded-2xl p-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
         <div>
-          <h1 class="text-xl font-bold text-slate-900">后台只改 JSON，首页自动排版的 4 条核心规则</h1>
+          <h1 class="text-xl font-bold text-slate-900">后台只改 JSON，首页自动排版的 5 条核心规则</h1>
           <p class="text-sm text-slate-500 mt-1">页面视觉与业务逻辑解耦：配置文件只描述「分类、层级、条目」，渲染引擎自动完成合列、补齐与折叠。</p>
         </div>
         <span class="self-start md:self-auto text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-blue-50 text-[#0052D9] font-medium">零代码变更 · 无限扩充</span>
@@ -219,13 +219,38 @@ activeContainer.querySelectorAll('.doc-slot').forEach(slot =&gt; {
     "title": "模型压缩与量化",
     "tier": "standard",        // featured | standard | strip
     "badge": "New",            // 可选右上角徽章
-    "icon": "cube",            // code|database|network|pulse|beaker|grid|book|cube|shield
+    "icon": "cube",            // code|database|network|pulse|wifi|chip|dots|tool|doc|grid|book|cube
     "accent": "indigo",        // blue|indigo|sky|emerald|purple|amber|rose|slate
     "items": [
       { "title": "AMCT量化指南", "href": "#amct", "keywords": "AMCT 量化" }
     ]
   }]
 }</code></pre>
+      </div>
+
+      <!-- 规则 5：重要卡 important -->
+      <div class="spec-card rounded-2xl p-6 flex flex-col justify-between lg:col-span-2">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base font-bold text-slate-900">规则 5：重要卡（important）</h2>
+            <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-amber-50 text-amber-600">important: true</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed mb-4">
+            给分类加 <code class="font-mono-code bg-slate-100 px-1 rounded">"important": true</code> 后：该卡<strong>按配置顺序</strong>单独占满整行（6/6），不参与短卡合列与 <code class="font-mono-code bg-slate-100 px-1 rounded">n%3</code> 槽位计算；卡内条目排 <strong>3 列</strong>（小屏 2 列 / 手机 1 列），且<strong>不折叠</strong>、全部显示。位置仍由 <code class="font-mono-code bg-slate-100 px-1 rounded">categories</code> 的数组顺序决定，不会自动置顶。
+          </p>
+        </div>
+        <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11.5px] leading-relaxed overflow-x-auto font-mono-code"><code>{
+  "categories": [{
+    "id": "programming",
+    "title": "算子编程",
+    "tier": "standard",
+    "important": true,        // 重要卡：整行 + 3 列 + 不折叠
+    "items": [ /* 9 项全部显示 */ ]
+  }]
+}
+
+// 渲染顺序 = categories 数组顺序；important 卡在当前位置
+// 单独成整行，其余 standard 卡继续按规则 1/2 排布</code></pre>
       </div>
 
     </section>

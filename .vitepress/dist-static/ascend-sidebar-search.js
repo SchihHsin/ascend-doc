@@ -562,6 +562,61 @@
   ],
   "categories": [
     {
+      "id": "programming",
+      "title": "算子编程",
+      "tier": "standard",
+      "icon": "code",
+      "accent": "blue",
+      "items": [
+        {
+          "title": "Ascend C算子开发（计算类）",
+          "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
+          "keywords": "Ascend C 算子开发 计算类 Ascend C算子开发（计算类）"
+        },
+        {
+          "title": "Ascend C API（计算类）",
+          "href": "/api/Ascend-C-API列表.html",
+          "keywords": "Ascend C API 计算类 Ascend C API（计算类）"
+        },
+        {
+          "title": "Ascend C算子开发（通算融合类）",
+          "href": "/guide/算子实践参考/SIMD算子实现/融合算子编程/通算融合/基础知识.html",
+          "keywords": "Ascend C 通算融合 Ascend C算子开发（通算融合类）"
+        },
+        {
+          "title": "Ascend C API（通算融合类）",
+          "href": "#api-fusion",
+          "keywords": "Ascend C API 通算融合 Ascend C API（通算融合类）"
+        },
+        {
+          "title": "PyPTO算子开发",
+          "href": "#pypto",
+          "keywords": "PyPTO 算子开发 PyPTO算子开发"
+        },
+        {
+          "title": "PyPTO API",
+          "href": "#pypto-api",
+          "keywords": "PyPTO API PyPTO API"
+        },
+        {
+          "title": "CANNBot-DSL算子开发",
+          "href": "#cannbot-dsl",
+          "keywords": "CANNBot DSL 算子开发 CANNBot-DSL算子开发"
+        },
+        {
+          "title": "CANNBot-DSL API",
+          "href": "#cannbot-dsl-api",
+          "keywords": "CANNBot DSL API CANNBot-DSL API"
+        },
+        {
+          "title": "PTO虚拟指令集",
+          "href": "#pto",
+          "keywords": "PTO 虚拟指令集 PTO虚拟指令集"
+        }
+      ],
+      "important": true
+    },
+    {
       "id": "ops",
       "title": "算子库",
       "tier": "standard",
@@ -625,60 +680,6 @@
           "title": "DataFlow开发",
           "href": "#dataflow",
           "keywords": "DataFlow DataFlow开发"
-        }
-      ]
-    },
-    {
-      "id": "programming",
-      "title": "算子编程",
-      "tier": "standard",
-      "icon": "code",
-      "accent": "blue",
-      "items": [
-        {
-          "title": "Ascend C算子开发（计算类）",
-          "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
-          "keywords": "Ascend C 算子开发 计算类 Ascend C算子开发（计算类）"
-        },
-        {
-          "title": "Ascend C API（计算类）",
-          "href": "/api/Ascend-C-API列表.html",
-          "keywords": "Ascend C API 计算类 Ascend C API（计算类）"
-        },
-        {
-          "title": "Ascend C算子开发（通算融合类）",
-          "href": "/guide/算子实践参考/SIMD算子实现/融合算子编程/通算融合/基础知识.html",
-          "keywords": "Ascend C 通算融合 Ascend C算子开发（通算融合类）"
-        },
-        {
-          "title": "Ascend C API（通算融合类）",
-          "href": "#api-fusion",
-          "keywords": "Ascend C API 通算融合 Ascend C API（通算融合类）"
-        },
-        {
-          "title": "PyPTO算子开发",
-          "href": "#pypto",
-          "keywords": "PyPTO 算子开发 PyPTO算子开发"
-        },
-        {
-          "title": "PyPTO API",
-          "href": "#pypto-api",
-          "keywords": "PyPTO API PyPTO API"
-        },
-        {
-          "title": "CANNBot-DSL算子开发",
-          "href": "#cannbot-dsl",
-          "keywords": "CANNBot DSL 算子开发 CANNBot-DSL算子开发"
-        },
-        {
-          "title": "CANNBot-DSL API",
-          "href": "#cannbot-dsl-api",
-          "keywords": "CANNBot DSL API CANNBot-DSL API"
-        },
-        {
-          "title": "PTO虚拟指令集",
-          "href": "#pto",
-          "keywords": "PTO 虚拟指令集 PTO虚拟指令集"
         }
       ]
     },
@@ -778,6 +779,8 @@
 
   var ICON_MAP = {
     code: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',
+    network: '<path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>',
+    pulse: '<path d="M9 19v-6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2zm0 0V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10m-6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m0 0V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>',
     database: '<path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>',
     wifi: '<path d="M5 12.55a10 10 0 0 1 14 0"/><path d="M8.5 16.03a5.5 5.5 0 0 1 7 0"/><path d="M12 19.5h.01"/>',
     chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2"/>',
@@ -825,7 +828,8 @@
   function renderCard(cat) {
     var acc = ACCENT[cat.accent] || ACCENT.slate;
     var items = cat.items || [];
-    var limit = cat.collapse === false ? Infinity : (cat.tier === 'standard' ? 5 : Infinity);
+    var isImportant = cat.important === true;
+    var limit = isImportant ? Infinity : (cat.collapse === false ? Infinity : (cat.tier === 'standard' ? 5 : Infinity));
     var overflow = items.length > limit;
     var right = cat.badge
       ? '<span class="abh-badge">' + esc(cat.badge) + '</span>'
@@ -833,7 +837,7 @@
     var flow = (cat.flowSteps && cat.flowSteps.length >= 2)
       ? '<div class="abh-flow">' + cat.flowSteps.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<span class="abh-flow-arrow"><svg width="34" height="8" viewBox="0 0 34 8" fill="none" aria-hidden="true"><path d="M0 4h30M27 1l4 3-4 3" stroke="currentColor" stroke-width="1"/></svg></span>') + '</div>'
       : '';
-    return '<section class="abh-card" id="cat-' + esc(cat.id) + '" data-cat="' + esc(cat.id) + '">' +
+    return '<section class="abh-card' + (isImportant ? ' abh-card-important' : '') + '" id="cat-' + esc(cat.id) + '" data-cat="' + esc(cat.id) + '">' +
       '<div class="abh-card-head">' +
         '<div class="abh-card-title-wrap">' +
           '<span class="abh-icon-box" style="background:' + acc.softBg + ';color:' + acc.softFg + '">' + svgIcon(cat.icon) + '</span>' +
@@ -842,7 +846,7 @@
         right +
       '</div>' +
       flow +
-      '<div class="abh-subgrid cols-' + (cat.itemColumns || (cat.tier === 'strip' ? 5 : (cat.tier === 'featured' ? 2 : 1))) + '">' + items.map(function (it, idx) { return renderTile(it, acc, overflow && idx >= limit); }).join('') + '</div>' +
+      '<div class="abh-subgrid cols-' + (cat.itemColumns || (isImportant ? 3 : (cat.tier === 'strip' ? 5 : (cat.tier === 'featured' ? 2 : 1)))) + '">' + items.map(function (it, idx) { return renderTile(it, acc, overflow && idx >= limit); }).join('') + '</div>' +
       (overflow ? '<button type="button" class="abh-expand-btn" data-total="' + items.length + '">展开全部（共 ' + items.length + ' 项）</button>' : '') +
     '</section>';
   }
@@ -866,6 +870,21 @@
       }
     }
     return slots;
+  }
+
+  function renderStandardRun(run, config) {
+    if (!run.length) return '';
+    var slots = buildStandardSlots(run, config.pairSparse !== false);
+    var n = slots.length;
+    return '<div class="abh-grid-standard">' + slots.map(function (slot, idx) {
+      var sp = 'abh-span-2';
+      if (n === 1) sp = 'abh-span-6';
+      else if (n % 3 === 2 && idx >= n - 2) sp = 'abh-span-3';
+      else if (n % 3 === 1 && idx >= n - 4) sp = 'abh-span-3';
+      return '<div class="abh-slot ' + sp + '">' + slot.items.map(function (c) {
+        return renderCard(c);
+      }).join('') + '</div>';
+    }).join('') + '</div>';
   }
 
   function scrollToCategoryHash() {
@@ -892,31 +911,38 @@
     var catMap = {};
     cats.forEach(function (c) { catMap[c.id] = c; });
 
-    var featured = cats.filter(function (c) { return c.tier === 'featured'; });
-    var standard = cats.filter(function (c) { return c.tier !== 'featured' && c.tier !== 'strip'; });
-    var strips = cats.filter(function (c) { return c.tier === 'strip'; });
-
     var layoutHtml = '';
-    if (featured.length) {
-      layoutHtml += '<div class="abh-grid-featured' + (featured.length > 1 ? ' cols-2' : '') + '">' +
-        featured.map(function (c) { return renderCard(c); }).join('') + '</div>';
+    var ci = 0;
+    while (ci < cats.length) {
+      var cat = cats[ci];
+      if (cat.important === true) {
+        layoutHtml += '<div class="abh-grid-important">' + renderCard(cat) + '</div>';
+        ci++;
+        continue;
+      }
+      if (cat.tier === 'featured') {
+        var featuredRun = [];
+        while (ci < cats.length && cats[ci].important !== true && cats[ci].tier === 'featured') {
+          featuredRun.push(cats[ci]); ci++;
+        }
+        layoutHtml += '<div class="abh-grid-featured' + (featuredRun.length > 1 ? ' cols-2' : '') + '">' +
+          featuredRun.map(function (c) { return renderCard(c); }).join('') + '</div>';
+        continue;
+      }
+      if (cat.tier === 'strip') {
+        var stripRun = [];
+        while (ci < cats.length && cats[ci].important !== true && cats[ci].tier === 'strip') {
+          stripRun.push(cats[ci]); ci++;
+        }
+        layoutHtml += '<div class="abh-grid-strip">' + stripRun.map(function (c) { return renderCard(c); }).join('') + '</div>';
+        continue;
+      }
+      var standardRun = [];
+      while (ci < cats.length && cats[ci].important !== true && cats[ci].tier !== 'featured' && cats[ci].tier !== 'strip') {
+        standardRun.push(cats[ci]); ci++;
+      }
+      layoutHtml += renderStandardRun(standardRun, config);
     }
-    if (standard.length) {
-      var slots = buildStandardSlots(standard, config.pairSparse !== false);
-      var n = slots.length;
-      layoutHtml += '<div class="abh-grid-standard">' + slots.map(function (slot, idx) {
-        var sp = 'abh-span-2';
-        if (n === 1) sp = 'abh-span-6';
-        else if (n % 3 === 2 && idx >= n - 2) sp = 'abh-span-3';
-        else if (n % 3 === 1 && idx >= n - 4) sp = 'abh-span-3';
-        return '<div class="abh-slot ' + sp + '">' + slot.items.map(function (c) {
-          return renderCard(c);
-        }).join('') + '</div>';
-      }).join('') + '</div>';
-    }
-    strips.forEach(function (c) {
-      layoutHtml += '<div class="abh-grid-strip">' + renderCard(c) + '</div>';
-    });
 
     var tagsHtml = (config.quickTags || []).map(function (t) {
       return '<button type="button" class="abh-quick-pill" data-query="' + esc(t.query || t.label) + '">' + esc(t.label) + '</button>';

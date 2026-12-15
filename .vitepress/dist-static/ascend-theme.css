@@ -1586,6 +1586,7 @@ html.ascend-sb-animating #ascend-sb-tab {
 .abh-rows { display: flex; flex-direction: column; gap: 24px; }
 .abh-grid-featured { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: stretch; }
 .abh-grid-standard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.abh-grid-important { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .abh-grid-strip { display: block; }
 .abh-slot {
   display: flex;
@@ -1680,9 +1681,11 @@ html.ascend-sb-animating #ascend-sb-tab {
 .abh-subgrid.cols-1 { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 640px) {
   .abh-subgrid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abh-subgrid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .abh-subgrid.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
+  .abh-subgrid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .abh-subgrid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 .abh-tile {
@@ -1785,7 +1788,7 @@ html.ascend-sb-animating #ascend-sb-tab {
   .abh-main { padding-bottom: 48px; }
 }
 @media (max-width: 560px) {
-  .abh-subgrid, .abh-subgrid.cols-1, .abh-subgrid.cols-2, .abh-subgrid.cols-5 { grid-template-columns: minmax(0, 1fr); }
+  .abh-subgrid, .abh-subgrid.cols-1, .abh-subgrid.cols-2, .abh-subgrid.cols-3, .abh-subgrid.cols-5 { grid-template-columns: minmax(0, 1fr); }
   .abh-card { padding: 20px 18px 22px; }
   .abh-hero-title { font-size: 24px; }
 }
