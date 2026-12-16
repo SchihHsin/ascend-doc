@@ -16,6 +16,13 @@
     a.insertBefore(img, a.firstChild);
   }
 
+  function updateFooter() {
+    var el = document.querySelector('.VPFooter .copyright');
+    if (!el) return;
+    if ((el.textContent || '').indexOf('版权所有 © 华为技术有限公司 2026') !== -1) return;
+    el.innerHTML = '版权所有 © 华为技术有限公司 2026 保留一切权利<br>Copyright © Huawei Technologies Co., Ltd. All Rights Reserved.';
+  }
+
   /* 预构建文档里有些原始 HTML 表格被 markdown 转义成了段落文本（&lt;table&gt;…），
      这里在浏览器里把它们还原成真正的表格块。 */
   function fixEscapedTables() {
@@ -274,7 +281,7 @@
     }
   }
 
-  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); fixEscapedTables(); absolutizeNav(); classifyBlockquotes(); }
+  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); fixEscapedTables(); updateFooter(); absolutizeNav(); classifyBlockquotes(); }
 
   [0, 100, 300, 600, 1000, 1500, 2000].forEach(function (ms) {
     setTimeout(tryAll, ms);

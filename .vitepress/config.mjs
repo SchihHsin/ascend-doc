@@ -115,7 +115,7 @@ export default defineConfig({
     },
 
     footer: {
-      copyright: 'Copyright Huawei Technologies Co., Ltd.',
+      copyright: '版权所有 © 华为技术有限公司 2026 保留一切权利<br>Copyright © Huawei Technologies Co., Ltd. All Rights Reserved.',
     },
   },
 })
