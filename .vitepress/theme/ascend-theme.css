@@ -1497,6 +1497,7 @@ html.ascend-sb-animating #ascend-sb-tab {
   flex: none;
   display: block;
 }
+.abh-hero-brand { display: none; }
 
 .abh-hero-sub {
   margin: 0 0 10px;
@@ -1940,4 +1941,44 @@ html.ascend-sb-animating #ascend-sb-tab {
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
   }
+}
+
+/* A/B comparison: ?nav=split — logo stays at header left, nav on the right.
+   Default (no query) keeps logo in hero + centered nav. */
+html.ascend-nav-split .VPNavBar.home .wrapper .container > .title { display: block !important; }
+html.ascend-nav-split .VPNavBar.home .content-body {
+  justify-content: flex-end !important;
+  align-items: center;
+}
+html.ascend-nav-split .VPNavBar.home .cann-filter-bar { display: none !important; }
+html.ascend-nav-split .VPNavBar.home .VPNavBarMenu {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  margin-left: 0 !important;
+  height: var(--vp-nav-height, 64px) !important;
+  padding: 0 !important;
+  align-items: center;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.ascend-nav-split .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink {
+  height: var(--vp-nav-height, 64px) !important;
+  line-height: var(--vp-nav-height, 64px) !important;
+}
+html.ascend-nav-split .abh-hero-logo { display: none !important; }
+html.ascend-nav-split .abh-hero-brand { display: inline !important; }
+html.ascend-nav-split.ascend-nav-scrolled .VPNavBar.home {
+  background: rgba(255, 255, 255, .86) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, .06), 0 6px 24px rgba(15, 23, 42, .06) !important;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  html.ascend-nav-split .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink { font-size: 13px; padding: 0 6px; }
 }

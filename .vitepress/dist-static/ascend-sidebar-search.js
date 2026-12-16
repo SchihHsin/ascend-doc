@@ -1023,6 +1023,7 @@
         '<div class="abh-container"><div class="abh-hero-inner">' +
           '<h1 class="abh-hero-title">' +
             '<img class="abh-hero-logo" src="' + BASE + '/CANNlogo.png" alt="CANN" />' +
+            '<span class="abh-hero-brand">CANN</span>' +
             '<span>' + esc((hero.title || 'CANN 开源文档').replace(/^CANN\s*/, '') || '开源文档') + '</span>' +
           '</h1>' +
           '<p class="abh-hero-sub">' + esc(hero.subtitle || '') + '</p>' +

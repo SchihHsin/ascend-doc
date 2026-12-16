@@ -56,6 +56,7 @@ jobs:
 
           ver = os.environ.get("SITE_VERSION", "")[:8]
           head_inject = (
+            '<script>if(/[?&]nav=split(?:&|$)/.test(location.search))document.documentElement.classList.add("ascend-nav-split");</script>'
             f'<link rel="stylesheet" href="/ascend-doc/ascend-theme.css?v={ver}">'
             f'<script defer src="/ascend-doc/ascend-sidebar-search.js?v={ver}"></script>'
           )
