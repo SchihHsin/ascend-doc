@@ -1860,3 +1860,9 @@ html.ascend-sb-animating #ascend-sb-tab {
     width: var(--ascend-aside-width) !important;
   }
 }
+
+/* 首页顶部导航：左对齐到 logo 后面（文档页保持原样） */
+@media (min-width: 768px) {
+  .VPNavBar.home .content-body { justify-content: flex-start !important; }
+  .VPNavBar.home .VPNavBarMenu { margin-left: 24px; }
+}
