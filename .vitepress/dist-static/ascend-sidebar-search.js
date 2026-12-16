@@ -1021,7 +1021,10 @@
     root.innerHTML =
       '<section class="abh-hero">' +
         '<div class="abh-container"><div class="abh-hero-inner">' +
-          '<h1 class="abh-hero-title">' + esc(hero.title || 'CANN 开源文档') + '</h1>' +
+          '<h1 class="abh-hero-title">' +
+            '<img class="abh-hero-logo" src="' + BASE + '/CANNlogo.png" alt="CANN" />' +
+            '<span>' + esc((hero.title || 'CANN 开源文档').replace(/^CANN\s*/, '') || '开源文档') + '</span>' +
+          '</h1>' +
           '<p class="abh-hero-sub">' + esc(hero.subtitle || '') + '</p>' +
           '<p class="abh-notice"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>' + (hero.noticeHtml || esc(hero.notice || '')) + '</span></p>' +
         '</div></div>' +

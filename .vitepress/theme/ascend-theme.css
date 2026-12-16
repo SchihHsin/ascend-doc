@@ -1480,12 +1480,23 @@ html.ascend-sb-animating #ascend-sb-tab {
 }
 .abh-hero-title {
   margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   font-size: 30px;
   line-height: 1.25;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #0F172A;
 }
+.abh-hero-logo {
+  height: 1em;
+  width: auto;
+  flex: none;
+  display: block;
+}
+
 .abh-hero-sub {
   margin: 0 0 10px;
   font-size: 15px;
@@ -1861,6 +1872,8 @@ html.ascend-sb-animating #ascend-sb-tab {
   }
 }
 
+.VPNavBar.home .wrapper .container > .title { display: none !important; }
+
 /* 首页顶部导航：左对齐到 logo 后面（文档页保持原样） */
 @media (min-width: 768px) {
   .VPNavBar.home .content-body { justify-content: flex-start !important; }
@@ -1886,7 +1899,7 @@ html.ascend-sb-animating #ascend-sb-tab {
 }
 .VPNavBar.home .divider { display: none !important; }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .VPNavBar.home .wrapper .container { position: relative; }
   .VPNavBar.home .content-body { position: static !important; }
   .VPNavBar.home .VPNavBarMenu {
@@ -1898,13 +1911,7 @@ html.ascend-sb-animating #ascend-sb-tab {
   }
   .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active::after { left: 12px; right: 12px; }
 }
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink { font-size: 13px; padding: 0 7px; }
-  .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active::after { left: 7px; right: 7px; }
-}
-
-@media (min-width: 1024px) {
-  html.ascend-nav-scrolled .VPNavBar.home .wrapper .container > .title { display: none; }
+@media (min-width: 768px) {
   html.ascend-nav-scrolled .VPNavBar.home .content-body {
     justify-content: center !important;
     align-items: center;
@@ -1926,7 +1933,7 @@ html.ascend-sb-animating #ascend-sb-tab {
     line-height: 46px;
   }
 }
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   html.ascend-nav-scrolled .VPNavBar.home {
     background: rgba(255, 255, 255, .86) !important;
     backdrop-filter: blur(12px) !important;
