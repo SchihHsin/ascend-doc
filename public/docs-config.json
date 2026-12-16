@@ -60,18 +60,6 @@
           "group": "ascend"
         },
         {
-          "title": "PyPTO算子开发",
-          "href": "#pypto",
-          "keywords": "PyPTO 算子开发 PyPTO算子开发",
-          "group": "pypto"
-        },
-        {
-          "title": "PyPTO API",
-          "href": "#pypto-api",
-          "keywords": "PyPTO API PyPTO API",
-          "group": "pypto"
-        },
-        {
           "title": "CANNBot-DSL算子开发",
           "href": "#cannbot-dsl",
           "keywords": "CANNBot DSL 算子开发 CANNBot-DSL算子开发",
@@ -84,10 +72,22 @@
           "group": "cannbot"
         },
         {
+          "title": "PyPTO算子开发",
+          "href": "#pypto",
+          "keywords": "PyPTO 算子开发 PyPTO算子开发",
+          "group": "pypto"
+        },
+        {
+          "title": "PyPTO API",
+          "href": "#pypto-api",
+          "keywords": "PyPTO API PyPTO API",
+          "group": "pypto"
+        },
+        {
           "title": "PTO虚拟指令集",
           "href": "#pto",
           "keywords": "PTO 虚拟指令集 PTO虚拟指令集",
-          "group": "cannbot"
+          "group": "pypto"
         }
       ],
       "important": true,
@@ -97,12 +97,12 @@
           "title": "Ascend C"
         },
         {
-          "id": "pypto",
-          "title": "PyPTO"
-        },
-        {
           "id": "cannbot",
           "title": "CANNBot-DSL"
+        },
+        {
+          "id": "pypto",
+          "title": "PyPTO"
         }
       ]
     },
