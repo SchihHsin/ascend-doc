@@ -281,11 +281,19 @@
     }
   }
 
-  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); fixEscapedTables(); updateFooter(); absolutizeNav(); classifyBlockquotes(); }
+  function syncHomeNav() {
+    var bar = document.querySelector('.VPNavBar.home');
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    document.documentElement.classList.toggle('ascend-nav-scrolled', !!bar && y > 80);
+  }
+
+  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); fixEscapedTables(); updateFooter(); syncHomeNav(); absolutizeNav(); classifyBlockquotes(); }
 
   [0, 100, 300, 600, 1000, 1500, 2000].forEach(function (ms) {
     setTimeout(tryAll, ms);
   });
+
+  window.addEventListener('scroll', syncHomeNav, { passive: true });
 
   // 持久监听：SPA 换页后导航会重渲染为相对链接，需再次改写
   var raf = null;
