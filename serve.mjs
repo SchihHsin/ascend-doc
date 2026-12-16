@@ -21,7 +21,7 @@ function headInject() {
   const cssM = fs.statSync(path.join(ROOT, 'ascend-theme.css')).mtimeMs
   const jsM = fs.statSync(path.join(ROOT, 'ascend-sidebar-search.js')).mtimeMs
   const v = Math.max(cssM, jsM).toString(36)
-  return '<script>if(/[?&]nav=split(?:&|$)/.test(location.search))document.documentElement.classList.add("ascend-nav-split");</script>' +
+  return '<script>document.documentElement.classList.add("ascend-nav-split");</script>' +
     '<link rel="stylesheet" href="/ascend-theme.css?v=' + v + '">' +
     '<script defer src="/ascend-sidebar-search.js?v=' + v + '"></script>'
 }

@@ -1943,8 +1943,7 @@ html.ascend-sb-animating #ascend-sb-tab {
   }
 }
 
-/* A/B comparison: ?nav=split — logo stays at header left, nav on the right.
-   Default (no query) keeps logo in hero + centered nav. */
+/* Split header (default): logo at header left, nav on the right. */
 html.ascend-nav-split .VPNavBar.home .wrapper .container > .title { display: block !important; }
 html.ascend-nav-split .VPNavBar.home .content-body {
   justify-content: flex-end !important;
