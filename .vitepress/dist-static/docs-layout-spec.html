@@ -24,6 +24,7 @@
     pre {
       tab-size: 2;
     }
+    .spec-card[id^="rule-"] { scroll-margin-top: 76px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -85,6 +86,15 @@
       <p class="text-xs text-slate-500 leading-relaxed mt-4">另有 <strong>important 重要卡层</strong>：按配置顺序独占整行、不参与合列，详见规则 5；当前首页的「算子编程」「运行时」使用了这一层。</p>
     </section>
 
+    <nav aria-label="规则目录" class="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 text-xs text-slate-500">
+      <span class="font-semibold text-slate-700">本页 5 条规则：</span>
+      <a href="#rule-1" class="hover:text-[#0052D9]">1 合列</a>
+      <a href="#rule-2" class="hover:text-[#0052D9]">2 跨列</a>
+      <a href="#rule-3" class="hover:text-[#0052D9]">3 折叠</a>
+      <a href="#rule-4" class="hover:text-[#0052D9]">4 配置</a>
+      <a href="#rule-5" class="font-semibold text-amber-700 hover:text-amber-800">5 重要卡</a>
+    </nav>
+
     <!-- 2. 交互式排布沙盘（直观理解 列 vs 槽位） -->
     <section class="spec-card rounded-2xl p-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -114,7 +124,7 @@
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
       <!-- 规则 A：相邻短卡自动合列 -->
-      <div class="spec-card rounded-2xl p-6 flex flex-col justify-between">
+      <div id="rule-1" class="spec-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-base font-bold text-slate-900">规则 1：相邻短卡自动合列</h2>
@@ -151,7 +161,7 @@
       </div>
 
       <!-- 规则 B：6 列栅格满格跨列 -->
-      <div class="spec-card rounded-2xl p-6 flex flex-col justify-between">
+      <div id="rule-2" class="spec-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-base font-bold text-slate-900">规则 2：按槽位数自动铺满 6 列</h2>
@@ -178,7 +188,7 @@ const standardHtml = slots.map((slot, idx) =&gt; {
       </div>
 
       <!-- 规则 C：单卡折叠 -->
-      <div class="spec-card rounded-2xl p-6 flex flex-col justify-between">
+      <div id="rule-3" class="spec-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-base font-bold text-slate-900">规则 3：单卡超长折叠</h2>
@@ -199,7 +209,7 @@ const overflow = items.length &gt; limit;
       </div>
 
       <!-- 规则 D：配置文件 Schema 与白名单 -->
-      <div class="spec-card rounded-2xl p-6 flex flex-col justify-between">
+      <div id="rule-4" class="spec-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-base font-bold text-slate-900">规则 4：配置文件结构与安全枚举</h2>
@@ -225,7 +235,7 @@ const overflow = items.length &gt; limit;
       </div>
 
       <!-- 规则 5：重要卡 important -->
-      <div class="spec-card rounded-2xl p-6 flex flex-col justify-between lg:col-span-2">
+      <div id="rule-5" class="spec-card rounded-2xl p-6 flex flex-col justify-between lg:col-span-2">
         <div>
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-base font-bold text-slate-900">规则 5：重要卡（important）</h2>
