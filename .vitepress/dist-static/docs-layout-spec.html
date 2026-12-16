@@ -236,7 +236,7 @@ activeContainer.querySelectorAll('.doc-slot').forEach(slot =&gt; {
             <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-amber-50 text-amber-600">important: true</span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed mb-4">
-            给分类加 <code class="font-mono-code bg-slate-100 px-1 rounded">"important": true</code> 后：该卡<strong>按配置顺序</strong>单独占满整行（6/6），不参与短卡合列与 <code class="font-mono-code bg-slate-100 px-1 rounded">n%3</code> 槽位计算；卡内条目排 <strong>3 列</strong>（小屏 2 列 / 手机 1 列），且<strong>不折叠</strong>、全部显示。位置仍由 <code class="font-mono-code bg-slate-100 px-1 rounded">categories</code> 的数组顺序决定，不会自动置顶。<br>重要卡还可用 <code class="font-mono-code bg-slate-100 px-1 rounded">groups</code> 定义列分组（条目的 <code class="font-mono-code bg-slate-100 px-1 rounded">group</code> 归属），每一组竖排成一列；例如 Ascend C / PyPTO / CANNBot-DSL 三列。
+            给分类加 <code class="font-mono-code bg-slate-100 px-1 rounded">"important": true</code> 后：该卡<strong>按配置顺序</strong>单独占满整行（6/6），不参与短卡合列与 <code class="font-mono-code bg-slate-100 px-1 rounded">n%3</code> 槽位计算；卡内条目排 <strong>3 列</strong>（小屏 2 列 / 手机 1 列），且<strong>不折叠</strong>、全部显示。位置仍由 <code class="font-mono-code bg-slate-100 px-1 rounded">categories</code> 的数组顺序决定，不会自动置顶。<br>重要卡还可用 <code class="font-mono-code bg-slate-100 px-1 rounded">groups</code> 定义列分组（条目的 <code class="font-mono-code bg-slate-100 px-1 rounded">group</code> 归属），每一组竖排成一列；例如 Ascend C / PyPTO / CANNBot-DSL 三列。重要卡条目默认 3 列，可用 <code class="font-mono-code bg-slate-100 px-1 rounded">itemColumns</code> 覆盖（例如只有 2 项时排 2 列）。
           </p>
         </div>
         <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11.5px] leading-relaxed overflow-x-auto font-mono-code"><code>{
