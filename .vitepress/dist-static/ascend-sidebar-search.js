@@ -980,10 +980,6 @@
       layoutHtml += renderStandardRun(standardRun, config);
     }
 
-    var tagsHtml = (config.quickTags || []).map(function (t) {
-      return '<button type="button" class="abh-quick-pill" data-query="' + esc(t.query || t.label) + '">' + esc(t.label) + '</button>';
-    }).join('');
-
     var root = document.createElement('div');
     root.id = 'ascend-bento-root';
     root.innerHTML =
@@ -995,11 +991,10 @@
             '<input id="abh-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="搜索文档模块或接口" placeholder="' + esc(hero.searchPlaceholder || '快速定位文档模块或接口...') + '" />' +
             '<span class="abh-search-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg></span>' +
           '</div>' +
-          '<div class="abh-quick-tags"><span class="abh-quick-label">高频直达：</span>' + tagsHtml + '</div>' +
+          '<p class="abh-notice"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>' + (hero.noticeHtml || esc(hero.notice || '')) + '</span></p>' +
         '</div></div>' +
       '</section>' +
       '<div class="abh-container">' +
-        '<p class="abh-notice"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>' + (hero.noticeHtml || esc(hero.notice || '')) + '</span></p>' +
         '<div class="abh-main">' +
           '<div class="abh-rows">' + layoutHtml + '</div>' +
           '<div id="abh-empty" class="abh-empty abh-hidden">未找到与 “<b></b>” 匹配的文档模块 <button type="button" id="abh-empty-reset">重置筛选</button></div>' +
