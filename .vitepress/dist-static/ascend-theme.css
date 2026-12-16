@@ -1373,7 +1373,8 @@ html.ascend-sb-animating #ascend-sb-tab {
 
 
 /* ── 分类导航下拉（挂在 body，避免被 Vue 重渲染清掉） ── */
-.VPNavBarMenu a.asc-has-dropdown::after {
+.VPNavBarMenu a.asc-has-dropdown::after,
+.VPNavBarMenu .VPNavBarMenuLink + .VPNavBarMenuLink::after {
   content: '';
   display: inline-block;
   width: 5px;
