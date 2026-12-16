@@ -1971,12 +1971,6 @@ html.ascend-nav-split .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink {
 }
 html.ascend-nav-split .abh-hero-logo { display: none !important; }
 html.ascend-nav-split .abh-hero-brand { display: inline !important; }
-html.ascend-nav-split .VPNavBar.home {
-  background: rgba(255, 255, 255, .55) !important;
-  backdrop-filter: blur(18px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, .04), 0 4px 18px rgba(15, 23, 42, .03) !important;
-}
 html.ascend-nav-split.ascend-nav-scrolled .VPNavBar.home {
   background: rgba(255, 255, 255, .86) !important;
   backdrop-filter: blur(14px) saturate(160%) !important;
