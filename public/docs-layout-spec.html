@@ -53,10 +53,10 @@
     <section class="spec-card rounded-2xl p-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
         <div>
-          <h1 class="text-xl font-bold text-slate-900">后台只改 JSON，首页自动排版的 5 条核心规则</h1>
-          <p class="text-sm text-slate-500 mt-1">页面视觉与业务逻辑解耦：配置文件只描述「分类、层级、条目」，渲染引擎自动完成合列、补齐与折叠。</p>
+          <h1 class="text-xl font-bold text-slate-900">首页卡片自动排版的 5 条核心规则</h1>
+          <p class="text-sm text-slate-500 mt-1">规则执行在 <code class="font-mono-code bg-white px-1 rounded">ascend-sidebar-search.js</code>，视觉在 <code class="font-mono-code bg-white px-1 rounded">ascend-theme.css</code>；<code class="font-mono-code bg-white px-1 rounded">docs-config.json</code> 负责分类、条目、层级和开关。本页只说明卡片区排版，顶栏/导航另由主题控制（当前为 Logo 左、导航右的 Split 顶栏）。</p>
         </div>
-        <span class="self-start md:self-auto text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-blue-50 text-[#0052D9] font-medium">零代码变更 · 无限扩充</span>
+        <span class="self-start md:self-auto text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-blue-50 text-[#0052D9] font-medium">规则 1–5 · 配置驱动</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -82,6 +82,7 @@
           <p class="text-xs text-slate-600 leading-relaxed">适合排障、日志、环境变量等速查入口，独立占满整行并按 5 列自动折行。</p>
         </div>
       </div>
+      <p class="text-xs text-slate-500 leading-relaxed mt-4">另有 <strong>important 重要卡层</strong>：按配置顺序独占整行、不参与合列，详见规则 5；当前首页的「算子编程」「运行时」使用了这一层。</p>
     </section>
 
     <!-- 2. 交互式排布沙盘（直观理解 列 vs 槽位） -->
@@ -106,6 +107,7 @@
 
       <div id="simSummary" class="text-xs text-slate-600 bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 py-2 mb-4"></div>
       <div id="simGrid" class="grid grid-cols-6 gap-3"></div>
+      <p class="text-xs text-slate-400 mt-3">演示只模拟 standard 卡的合列/跨列，important 卡见规则 5。为简化，演示固定把末尾两张当作短卡；实际算法按 categories 顺序找第一组符合条件的相邻短卡。把分类数设为 4 并开启合列，可见 4 张变 3 个槽位（三列），对应以后新增「领域加速库」的情况。</p>
     </section>
 
     <!-- 3. 规则与核心代码对照 -->
@@ -119,7 +121,7 @@
             <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-indigo-50 text-indigo-600">buildStandardSlots()</span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed mb-4">
-            先看这一段标准卡的数量：<strong>数量是 3 的倍数时直接三列排</strong>，不再合列（否则会把三列变成两列）；只有数量不是 3 的倍数、会出现不完整的一行时，才在相邻两张都特别少（<strong>某卡仅 1 项且合计 ≤ 4 项，或两卡均 ≤ 2 项</strong>）时上下叠放进同一个槽位，凑满三列。
+            先看这一段标准卡的数量：<strong>数量是 3 的倍数时直接三列排</strong>，不再合列（否则会把三列变成两列）；只有数量不是 3 的倍数、会出现不完整的一行时，才在相邻两张都特别少（<strong>某卡仅 1 项且合计 ≤ 4 项，或两卡均 ≤ 2 项</strong>）时上下叠放进同一个槽位，凑满三列。<br><br><strong>例：</strong>当前「算子库、通信库、图引擎」是 3 张标准卡 → 直接三列；以后若在图引擎之后、算子编程之前新增「领域加速库」，这一段变成 4 张 → 触发合列。按当前条目数，算子库（1 项）+ 通信库（3 项）会上下叠成一列，槽位为 <code class="font-mono-code bg-slate-100 px-1 rounded">[算子库+通信库]</code>、<code class="font-mono-code bg-slate-100 px-1 rounded">[图引擎]</code>、<code class="font-mono-code bg-slate-100 px-1 rounded">[领域加速库]</code>，仍然是三列。
           </p>
         </div>
         <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11.5px] leading-relaxed overflow-x-auto font-mono-code"><code>function buildStandardSlots(categories) {
@@ -175,32 +177,25 @@ const standardHtml = slots.map((slot, idx) =&gt; {
 }).join('');</code></pre>
       </div>
 
-      <!-- 规则 C：单卡折叠与搜索联动 -->
+      <!-- 规则 C：单卡折叠 -->
       <div class="spec-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h2 class="text-base font-bold text-slate-900">规则 3：单卡超长折叠与搜索透出</h2>
+            <h2 class="text-base font-bold text-slate-900">规则 3：单卡超长折叠</h2>
             <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">COLLAPSE_LIMIT = 5</span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed mb-4">
-            第二层标准卡内条目超过 <strong>5 项</strong>（单卡占满 6 列时为 <strong>6 项</strong>）自动收起多余条目并生成展开按钮；当用户输入关键词搜索时，自动穿透折叠展示匹配条目，若合列槽位内两张卡均无匹配则整列隐藏。
+            标准卡内条目超过 <strong>5 项</strong>自动收起并生成展开按钮；<strong>important 卡不折叠</strong>（规则 5），featured/strip 也不受这个 5 项限制。当前首页没有搜索框，因此不存在按关键词穿透折叠的「搜索透出」规则。
           </p>
         </div>
-        <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11.5px] leading-relaxed overflow-x-auto font-mono-code"><code>// 渲染时标记超出上限的条目
-const COLLAPSE_LIMIT = isWide ? 6 : 5;
-const extraClass = (items.length &gt; COLLAPSE_LIMIT &amp;&amp; idx &gt;= COLLAPSE_LIMIT)
-  ? ' extra-item hidden' : '';
+        <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11.5px] leading-relaxed overflow-x-auto font-mono-code"><code>const isImportant = cat.important === true;
+const limit = isImportant ? Infinity
+  : (cat.collapse === false ? Infinity
+    : (cat.tier === 'standard' ? 5 : Infinity));
+const overflow = items.length &gt; limit;
 
-// 搜索时自动透出匹配到的隐藏条目，并隐藏空槽位
-const isCollapsedExtra = !q &amp;&amp; item.classList.contains('extra-item')
-  &amp;&amp; (!expandBtn || expandBtn.dataset.expanded !== '1');
-item.classList.toggle('hidden', !matched || isCollapsedExtra);
-
-activeContainer.querySelectorAll('.doc-slot').forEach(slot =&gt; {
-  const hasVisible = [...slot.querySelectorAll('.doc-category')]
-    .some(c =&gt; !c.classList.contains('hidden'));
-  slot.classList.toggle('hidden', !hasVisible);
-});</code></pre>
+// renderCard()：超出 limit 的条目标成 abh-extra 并默认隐藏；
+// overflow 时渲染「展开全部（共 N 项）」按钮。</code></pre>
       </div>
 
       <!-- 规则 D：配置文件 Schema 与白名单 -->
@@ -211,11 +206,10 @@ activeContainer.querySelectorAll('.doc-slot').forEach(slot =&gt; {
             <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-purple-50 text-purple-600">docs-config.json</span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed mb-4">
-            后台只需维护纯数据字段；图标与配色由前端 <code class="font-mono-code bg-slate-100 px-1 rounded">ICON_MAP</code> / <code class="font-mono-code bg-slate-100 px-1 rounded">ACCENT_MAP</code> 白名单映射，避免脏样式破坏界面一致性。
+            后台只需维护纯数据字段；<code class="font-mono-code bg-slate-100 px-1 rounded">important</code>、<code class="font-mono-code bg-slate-100 px-1 rounded">groups</code>、<code class="font-mono-code bg-slate-100 px-1 rounded">itemColumns</code> 等开关也在 JSON 中；图标与配色由前端 <code class="font-mono-code bg-slate-100 px-1 rounded">ICON_MAP</code> / <code class="font-mono-code bg-slate-100 px-1 rounded">ACCENT_MAP</code> 白名单映射，避免脏样式破坏界面一致性。
           </p>
         </div>
         <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11.5px] leading-relaxed overflow-x-auto font-mono-code"><code>{
-  "quickTags": [{ "label": "Ascend C", "query": "Ascend C" }],
   "categories": [{
     "id": "quant",
     "title": "模型压缩与量化",
@@ -238,7 +232,7 @@ activeContainer.querySelectorAll('.doc-slot').forEach(slot =&gt; {
             <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-amber-50 text-amber-600">important: true</span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed mb-4">
-            给分类加 <code class="font-mono-code bg-slate-100 px-1 rounded">"important": true</code> 后：该卡<strong>按配置顺序</strong>单独占满整行（6/6），不参与短卡合列与 <code class="font-mono-code bg-slate-100 px-1 rounded">n%3</code> 槽位计算；卡内条目排 <strong>3 列</strong>（小屏 2 列 / 手机 1 列），且<strong>不折叠</strong>、全部显示。位置仍由 <code class="font-mono-code bg-slate-100 px-1 rounded">categories</code> 的数组顺序决定，不会自动置顶。<br>重要卡还可用 <code class="font-mono-code bg-slate-100 px-1 rounded">groups</code> 定义列分组（条目的 <code class="font-mono-code bg-slate-100 px-1 rounded">group</code> 归属），每一组竖排成一列；例如 Ascend C / PyPTO / CANNBot-DSL 三列。重要卡条目默认 3 列，可用 <code class="font-mono-code bg-slate-100 px-1 rounded">itemColumns</code> 覆盖（例如只有 2 项时排 2 列）。
+            给分类加 <code class="font-mono-code bg-slate-100 px-1 rounded">"important": true</code> 后：该卡<strong>按配置顺序</strong>单独占满整行（6/6），不参与短卡合列与 <code class="font-mono-code bg-slate-100 px-1 rounded">n%3</code> 槽位计算；卡内条目排 <strong>3 列</strong>（小屏 2 列 / 手机 1 列），且<strong>不折叠</strong>、全部显示。位置仍由 <code class="font-mono-code bg-slate-100 px-1 rounded">categories</code> 的数组顺序决定，不会自动置顶。<br>重要卡还可用 <code class="font-mono-code bg-slate-100 px-1 rounded">groups</code> 定义列分组（条目的 <code class="font-mono-code bg-slate-100 px-1 rounded">group</code> 归属），每一组竖排成一列；例如 Ascend C / CANNBot-DSL / PyPTO 三列（PTO虚拟指令集归入 PyPTO）。重要卡条目默认 3 列，可用 <code class="font-mono-code bg-slate-100 px-1 rounded">itemColumns</code> 覆盖（例如只有 2 项时排 2 列）。
           </p>
         </div>
         <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11.5px] leading-relaxed overflow-x-auto font-mono-code"><code>{
