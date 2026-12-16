@@ -16,6 +16,25 @@
     a.insertBefore(img, a.firstChild);
   }
 
+  /* 预构建文档里有些原始 HTML 表格被 markdown 转义成了段落文本（&lt;table&gt;…），
+     这里在浏览器里把它们还原成真正的表格块。 */
+  function fixEscapedTables() {
+    var root = document.querySelector('.vp-doc');
+    if (!root) return;
+    var ps = root.querySelectorAll('p');
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      var t = (p.textContent || '').trim();
+      if (t.indexOf('<table') !== 0 || t.indexOf('</table>') === -1) continue;
+      var tmp = document.createElement('div');
+      tmp.innerHTML = t;
+      if (!tmp.querySelector('table')) continue;
+      var parent = p.parentNode;
+      while (tmp.firstChild) parent.insertBefore(tmp.firstChild, p);
+      parent.removeChild(p);
+    }
+  }
+
   /* ── 顶部导航：按首页卡片分类 ── */
   var CATEGORY_NAV = [
     ['首页', '/'],
@@ -255,7 +274,7 @@
     }
   }
 
-  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); absolutizeNav(); classifyBlockquotes(); }
+  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); fixEscapedTables(); absolutizeNav(); classifyBlockquotes(); }
 
   [0, 100, 300, 600, 1000, 1500, 2000].forEach(function (ms) {
     setTimeout(tryAll, ms);
