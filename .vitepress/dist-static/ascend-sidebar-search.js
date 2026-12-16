@@ -1023,10 +1023,6 @@
         '<div class="abh-container"><div class="abh-hero-inner">' +
           '<h1 class="abh-hero-title">' + esc(hero.title || 'CANN 开源文档') + '</h1>' +
           '<p class="abh-hero-sub">' + esc(hero.subtitle || '') + '</p>' +
-          '<div class="abh-search">' +
-            '<input id="abh-search-input" type="text" autocomplete="off" spellcheck="false" aria-label="搜索文档模块或接口" placeholder="' + esc(hero.searchPlaceholder || '快速定位文档模块或接口...') + '" />' +
-            '<span class="abh-search-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg></span>' +
-          '</div>' +
           '<p class="abh-notice"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>' + (hero.noticeHtml || esc(hero.notice || '')) + '</span></p>' +
         '</div></div>' +
       '</section>' +
