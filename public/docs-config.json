@@ -38,50 +38,73 @@
         {
           "title": "Ascend C算子开发（计算类）",
           "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
-          "keywords": "Ascend C 算子开发 计算类 Ascend C算子开发（计算类）"
+          "keywords": "Ascend C 算子开发 计算类 Ascend C算子开发（计算类）",
+          "group": "ascend"
         },
         {
           "title": "Ascend C API（计算类）",
           "href": "/api/Ascend-C-API列表.html",
-          "keywords": "Ascend C API 计算类 Ascend C API（计算类）"
+          "keywords": "Ascend C API 计算类 Ascend C API（计算类）",
+          "group": "ascend"
         },
         {
           "title": "Ascend C算子开发（通算融合类）",
           "href": "/guide/算子实践参考/SIMD算子实现/融合算子编程/通算融合/基础知识.html",
-          "keywords": "Ascend C 通算融合 Ascend C算子开发（通算融合类）"
+          "keywords": "Ascend C 通算融合 Ascend C算子开发（通算融合类）",
+          "group": "ascend"
         },
         {
           "title": "Ascend C API（通算融合类）",
           "href": "#api-fusion",
-          "keywords": "Ascend C API 通算融合 Ascend C API（通算融合类）"
+          "keywords": "Ascend C API 通算融合 Ascend C API（通算融合类）",
+          "group": "ascend"
         },
         {
           "title": "PyPTO算子开发",
           "href": "#pypto",
-          "keywords": "PyPTO 算子开发 PyPTO算子开发"
+          "keywords": "PyPTO 算子开发 PyPTO算子开发",
+          "group": "pypto"
         },
         {
           "title": "PyPTO API",
           "href": "#pypto-api",
-          "keywords": "PyPTO API PyPTO API"
+          "keywords": "PyPTO API PyPTO API",
+          "group": "pypto"
         },
         {
           "title": "CANNBot-DSL算子开发",
           "href": "#cannbot-dsl",
-          "keywords": "CANNBot DSL 算子开发 CANNBot-DSL算子开发"
+          "keywords": "CANNBot DSL 算子开发 CANNBot-DSL算子开发",
+          "group": "cannbot"
         },
         {
           "title": "CANNBot-DSL API",
           "href": "#cannbot-dsl-api",
-          "keywords": "CANNBot DSL API CANNBot-DSL API"
+          "keywords": "CANNBot DSL API CANNBot-DSL API",
+          "group": "cannbot"
         },
         {
           "title": "PTO虚拟指令集",
           "href": "#pto",
-          "keywords": "PTO 虚拟指令集 PTO虚拟指令集"
+          "keywords": "PTO 虚拟指令集 PTO虚拟指令集",
+          "group": "cannbot"
         }
       ],
-      "important": true
+      "important": true,
+      "groups": [
+        {
+          "id": "ascend",
+          "title": "Ascend C"
+        },
+        {
+          "id": "pypto",
+          "title": "PyPTO"
+        },
+        {
+          "id": "cannbot",
+          "title": "CANNBot-DSL"
+        }
+      ]
     },
     {
       "id": "ops",

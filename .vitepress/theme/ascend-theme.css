@@ -1688,6 +1688,13 @@ html.ascend-sb-animating #ascend-sb-tab {
   .abh-subgrid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .abh-subgrid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+.abh-group-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.abh-group-col .abh-tile { width: 100%; }
 .abh-tile {
   display: flex;
   flex-direction: column;

@@ -571,50 +571,73 @@
         {
           "title": "Ascend C算子开发（计算类）",
           "href": "/guide/入门教程/Ascend-C概述与学习路径.html",
-          "keywords": "Ascend C 算子开发 计算类 Ascend C算子开发（计算类）"
+          "keywords": "Ascend C 算子开发 计算类 Ascend C算子开发（计算类）",
+          "group": "ascend"
         },
         {
           "title": "Ascend C API（计算类）",
           "href": "/api/Ascend-C-API列表.html",
-          "keywords": "Ascend C API 计算类 Ascend C API（计算类）"
+          "keywords": "Ascend C API 计算类 Ascend C API（计算类）",
+          "group": "ascend"
         },
         {
           "title": "Ascend C算子开发（通算融合类）",
           "href": "/guide/算子实践参考/SIMD算子实现/融合算子编程/通算融合/基础知识.html",
-          "keywords": "Ascend C 通算融合 Ascend C算子开发（通算融合类）"
+          "keywords": "Ascend C 通算融合 Ascend C算子开发（通算融合类）",
+          "group": "ascend"
         },
         {
           "title": "Ascend C API（通算融合类）",
           "href": "#api-fusion",
-          "keywords": "Ascend C API 通算融合 Ascend C API（通算融合类）"
+          "keywords": "Ascend C API 通算融合 Ascend C API（通算融合类）",
+          "group": "ascend"
         },
         {
           "title": "PyPTO算子开发",
           "href": "#pypto",
-          "keywords": "PyPTO 算子开发 PyPTO算子开发"
+          "keywords": "PyPTO 算子开发 PyPTO算子开发",
+          "group": "pypto"
         },
         {
           "title": "PyPTO API",
           "href": "#pypto-api",
-          "keywords": "PyPTO API PyPTO API"
+          "keywords": "PyPTO API PyPTO API",
+          "group": "pypto"
         },
         {
           "title": "CANNBot-DSL算子开发",
           "href": "#cannbot-dsl",
-          "keywords": "CANNBot DSL 算子开发 CANNBot-DSL算子开发"
+          "keywords": "CANNBot DSL 算子开发 CANNBot-DSL算子开发",
+          "group": "cannbot"
         },
         {
           "title": "CANNBot-DSL API",
           "href": "#cannbot-dsl-api",
-          "keywords": "CANNBot DSL API CANNBot-DSL API"
+          "keywords": "CANNBot DSL API CANNBot-DSL API",
+          "group": "cannbot"
         },
         {
           "title": "PTO虚拟指令集",
           "href": "#pto",
-          "keywords": "PTO 虚拟指令集 PTO虚拟指令集"
+          "keywords": "PTO 虚拟指令集 PTO虚拟指令集",
+          "group": "cannbot"
         }
       ],
-      "important": true
+      "important": true,
+      "groups": [
+        {
+          "id": "ascend",
+          "title": "Ascend C"
+        },
+        {
+          "id": "pypto",
+          "title": "PyPTO"
+        },
+        {
+          "id": "cannbot",
+          "title": "CANNBot-DSL"
+        }
+      ]
     },
     {
       "id": "ops",
@@ -837,6 +860,18 @@
     var flow = (cat.flowSteps && cat.flowSteps.length >= 2)
       ? '<div class="abh-flow">' + cat.flowSteps.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('<span class="abh-flow-arrow"><svg width="34" height="8" viewBox="0 0 34 8" fill="none" aria-hidden="true"><path d="M0 4h30M27 1l4 3-4 3" stroke="currentColor" stroke-width="1"/></svg></span>') + '</div>'
       : '';
+    var itemsHtml;
+    if (isImportant && cat.groups && cat.groups.length) {
+      itemsHtml = '<div class="abh-subgrid cols-' + cat.groups.length + '">' + cat.groups.map(function (g) {
+        var gItems = items.filter(function (it) { return it.group === g.id; });
+        return '<div class="abh-group-col" data-group="' + esc(g.id) + '">' + gItems.map(function (it) {
+          return renderTile(it, acc, false);
+        }).join('') + '</div>';
+      }).join('') + '</div>';
+    } else {
+      var itemCols = cat.itemColumns || (isImportant ? 3 : (cat.tier === 'strip' ? 5 : (cat.tier === 'featured' ? 2 : 1)));
+      itemsHtml = '<div class="abh-subgrid cols-' + itemCols + '">' + items.map(function (it, idx) { return renderTile(it, acc, overflow && idx >= limit); }).join('') + '</div>';
+    }
     return '<section class="abh-card' + (isImportant ? ' abh-card-important' : '') + '" id="cat-' + esc(cat.id) + '" data-cat="' + esc(cat.id) + '">' +
       '<div class="abh-card-head">' +
         '<div class="abh-card-title-wrap">' +
@@ -846,7 +881,7 @@
         right +
       '</div>' +
       flow +
-      '<div class="abh-subgrid cols-' + (cat.itemColumns || (isImportant ? 3 : (cat.tier === 'strip' ? 5 : (cat.tier === 'featured' ? 2 : 1)))) + '">' + items.map(function (it, idx) { return renderTile(it, acc, overflow && idx >= limit); }).join('') + '</div>' +
+      itemsHtml +
       (overflow ? '<button type="button" class="abh-expand-btn" data-total="' + items.length + '">展开全部（共 ' + items.length + ' 项）</button>' : '') +
     '</section>';
   }
@@ -993,6 +1028,12 @@
         });
         card.classList.toggle('abh-hidden', !!q && hits === 0);
         if (hits) any = true;
+      });
+      root.querySelectorAll('.abh-group-col').forEach(function (col) {
+        var has = Array.prototype.some.call(col.querySelectorAll('.abh-tile'), function (t) {
+          return !t.classList.contains('abh-hidden');
+        });
+        col.classList.toggle('abh-hidden', !!q && !has);
       });
       root.querySelectorAll('.abh-slot').forEach(function (slot) {
         var has = Array.prototype.some.call(slot.querySelectorAll('.abh-card'), function (c) {
