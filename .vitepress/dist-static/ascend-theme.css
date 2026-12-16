@@ -1882,6 +1882,7 @@ html.ascend-sb-animating #ascend-sb-tab {
 
 @media (min-width: 1024px) {
   .VPNavBar.home .wrapper .container { position: relative; }
+  .VPNavBar.home .content-body { position: static !important; }
   .VPNavBar.home .VPNavBarMenu {
     position: absolute;
     left: 50%;
