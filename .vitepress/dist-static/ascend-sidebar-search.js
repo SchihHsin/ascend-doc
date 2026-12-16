@@ -19,8 +19,8 @@
   function updateFooter() {
     var el = document.querySelector('.VPFooter .copyright');
     if (!el) return;
-    if ((el.textContent || '').indexOf('版权所有 © 华为技术有限公司 2026') !== -1) return;
-    el.innerHTML = '版权所有 © 华为技术有限公司 2026 保留一切权利<br>Copyright © Huawei Technologies Co., Ltd. All Rights Reserved.';
+    if ((el.textContent || '').indexOf('版权所有 © 2026 华为技术有限公司') !== -1) return;
+    el.innerHTML = 'Copyright © 2026 Huawei Technologies Co., Ltd. All Rights Reserved.<br>版权所有 © 2026 华为技术有限公司 保留一切权利';
   }
 
   /* 预构建文档里有些原始 HTML 表格被 markdown 转义成了段落文本（&lt;table&gt;…），
