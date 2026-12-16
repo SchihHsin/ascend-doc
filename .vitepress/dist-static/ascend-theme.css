@@ -1881,6 +1881,22 @@ html.ascend-sb-animating #ascend-sb-tab {
 .VPNavBar.home .divider { display: none !important; }
 
 @media (min-width: 1024px) {
+  .VPNavBar.home .wrapper .container { position: relative; }
+  .VPNavBar.home .VPNavBarMenu {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin-left: 0;
+  }
+  .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active::after { left: 12px; right: 12px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink { font-size: 13px; padding: 0 7px; }
+  .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active::after { left: 7px; right: 7px; }
+}
+
+@media (min-width: 1024px) {
   html.ascend-nav-scrolled .VPNavBar.home .wrapper .container > .title { display: none; }
   html.ascend-nav-scrolled .VPNavBar.home .content-body {
     justify-content: center !important;
@@ -1901,11 +1917,6 @@ html.ascend-sb-animating #ascend-sb-tab {
   html.ascend-nav-scrolled .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink {
     height: 46px;
     line-height: 46px;
-  }
-  html.ascend-nav-scrolled .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active::after { display: none; }
-  html.ascend-nav-scrolled .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active {
-    background: rgba(199, 0, 11, .08);
-    border-radius: 999px;
   }
 }
 @media (max-width: 1023px) {
