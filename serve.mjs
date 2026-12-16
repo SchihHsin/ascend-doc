@@ -54,7 +54,7 @@ function patchNav(html) {
 function patchSiteData(html) {
   return html.replace(
     'themeConfig\\":{\\"nav\\"',
-    'themeConfig\\":{\\"logo\\":\\"/Ascendlogo.svg\\",\\"nav\\"'
+    'themeConfig\\":{\\"logo\\":\\"/CANNlogo.png\\",\\"nav\\"'
   )
 }
 

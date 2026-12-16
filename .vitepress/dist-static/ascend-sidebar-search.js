@@ -11,8 +11,8 @@
     if (!a) return;
     var img = document.createElement('img');
     img.className = 'logo';
-    img.src = BASE + '/Ascendlogo.svg';
-    img.alt = 'Ascend C';
+    img.src = BASE + '/CANNlogo.png';
+    img.alt = 'CANN';
     a.insertBefore(img, a.firstChild);
   }
 

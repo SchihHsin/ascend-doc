@@ -85,7 +85,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/Ascendlogo.svg',
+    logo: '/CANNlogo.png',
 
     nav: [
       { text: '首页', link: '/' },
