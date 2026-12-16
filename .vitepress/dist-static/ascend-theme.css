@@ -1867,6 +1867,12 @@ html.ascend-sb-animating #ascend-sb-tab {
   .VPNavBar.home .VPNavBarMenu { margin-left: 24px; }
 }
 
+.VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active::after {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(11px);
+}
+
 /* 首页沉浸式导航：顶部透明，滚动后居中胶囊 */
 .VPContent:has(#ascend-bento-root) { padding-top: 0 !important; }
 .VPNav:has(.VPNavBar.home) {
