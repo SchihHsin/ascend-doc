@@ -896,7 +896,7 @@
       var next = categories[i + 1];
       var curLen = (cur.items || []).length;
       var nextLen = next ? (next.items || []).length : Infinity;
-      var isVerySparsePair = allowPair !== false && next && (
+      var isVerySparsePair = allowPair !== false && categories.length % 3 !== 0 && next && (
         (Math.min(curLen, nextLen) === 1 && (curLen + nextLen) <= 4) ||
         (curLen <= 2 && nextLen <= 2)
       );

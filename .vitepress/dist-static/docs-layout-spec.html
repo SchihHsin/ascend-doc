@@ -119,10 +119,12 @@
             <span class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-indigo-50 text-indigo-600">buildStandardSlots()</span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed mb-4">
-            <strong>不是硬性要求</strong>：如果 4 张卡内容都比较均衡（各 3–5 项），会直接排成标准的 <strong>2×2</strong>；只有相邻两张卡内容都特别少（<strong>某卡仅 1 项且合计 ≤ 4 项，或两卡均 ≤ 2 项</strong>）时，才自动上下叠放进同一个槽位，避免空旷。
+            先看这一段标准卡的数量：<strong>数量是 3 的倍数时直接三列排</strong>，不再合列（否则会把三列变成两列）；只有数量不是 3 的倍数、会出现不完整的一行时，才在相邻两张都特别少（<strong>某卡仅 1 项且合计 ≤ 4 项，或两卡均 ≤ 2 项</strong>）时上下叠放进同一个槽位，凑满三列。
           </p>
         </div>
         <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11.5px] leading-relaxed overflow-x-auto font-mono-code"><code>function buildStandardSlots(categories) {
+  // 卡片数是 3 的倍数时直接三列，不需要合列
+  const mayPair = categories.length % 3 !== 0;
   const slots = [];
   for (let i = 0; i &lt; categories.length; i++) {
     const cur = categories[i];
@@ -131,7 +133,7 @@
     const nextLen = next ? (next.items || []).length : Infinity;
 
     // 仅在内容特别少时合列；内容均衡时直接走 2×2 或 3 列
-    const isVerySparsePair = next &amp;&amp; (
+    const isVerySparsePair = mayPair &amp;&amp; next &amp;&amp; (
       (Math.min(curLen, nextLen) === 1 &amp;&amp; (curLen + nextLen) &lt;= 4) ||
       (curLen &lt;= 2 &amp;&amp; nextLen &lt;= 2)
     );
@@ -277,7 +279,7 @@ activeContainer.querySelectorAll('.doc-slot').forEach(slot =&gt; {
 
     function renderSimulator() {
       const catCount = Number(simCount.value);
-      const enablePair = simPairToggle.checked && catCount >= 2;
+      const enablePair = simPairToggle.checked && catCount >= 2 && catCount % 3 !== 0;
       simCountVal.textContent = catCount;
 
       // 构造模拟槽位：若开启短卡合列，把末尾两张模拟为短卡合进 1 个槽位
