@@ -19,14 +19,15 @@
   /* ── 顶部导航：按首页卡片分类 ── */
   var CATEGORY_NAV = [
     ['首页', '/'],
-    ['算子编程', '/#cat-programming'],
     ['算子库', '/#cat-ops'],
     ['通信库', '/#cat-comm'],
     ['图引擎', '/#cat-graph'],
+    ['算子编程', '/#cat-programming'],
     ['运行时', '/#cat-runtime'],
     ['调试与分析工具', '/#cat-tools'],
     ['参考', '/#cat-reference'],
-  ];  function ensureCategoryNav() {
+  ];
+  function ensureCategoryNav() {
     var menus = document.querySelectorAll('.VPNavBarMenu, .VPNavScreenMenu');
     for (var m = 0; m < menus.length; m++) {
       var menu = menus[m];
@@ -562,6 +563,73 @@
   ],
   "categories": [
     {
+      "id": "ops",
+      "title": "算子库",
+      "tier": "standard",
+      "icon": "cube",
+      "accent": "indigo",
+      "items": [
+        {
+          "title": "算子库API",
+          "href": "#ops-api",
+          "keywords": "算子库 算子库API"
+        }
+      ]
+    },
+    {
+      "id": "comm",
+      "title": "通信库",
+      "tier": "standard",
+      "icon": "wifi",
+      "accent": "sky",
+      "items": [
+        {
+          "title": "HCCL集合通信库",
+          "href": "/api/SIMD-API/高阶API/HCCL通信类/HCCL通信类.html",
+          "keywords": "HCCL 通信库 HCCL集合通信库"
+        },
+        {
+          "title": "HIXL单边通信库",
+          "href": "#hixl",
+          "keywords": "HIXL 通信库 HIXL单边通信库"
+        },
+        {
+          "title": "通信算子开发",
+          "href": "#comm-op",
+          "keywords": "通信算子 通信算子开发"
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "title": "图引擎",
+      "tier": "standard",
+      "icon": "network",
+      "accent": "purple",
+      "items": [
+        {
+          "title": "图开发",
+          "href": "#graph-dev",
+          "keywords": "图开发 图开发"
+        },
+        {
+          "title": "GE图引擎API",
+          "href": "#ge",
+          "keywords": "GE 图引擎 GE图引擎API"
+        },
+        {
+          "title": "LLM DataDist开发",
+          "href": "#llm-datadist",
+          "keywords": "LLM DataDist LLM DataDist开发"
+        },
+        {
+          "title": "DataFlow开发",
+          "href": "#dataflow",
+          "keywords": "DataFlow DataFlow开发"
+        }
+      ]
+    },
+    {
       "id": "programming",
       "title": "算子编程",
       "tier": "standard",
@@ -636,73 +704,6 @@
         {
           "id": "pypto",
           "title": "PyPTO"
-        }
-      ]
-    },
-    {
-      "id": "ops",
-      "title": "算子库",
-      "tier": "standard",
-      "icon": "cube",
-      "accent": "indigo",
-      "items": [
-        {
-          "title": "算子库API",
-          "href": "#ops-api",
-          "keywords": "算子库 算子库API"
-        }
-      ]
-    },
-    {
-      "id": "comm",
-      "title": "通信库",
-      "tier": "standard",
-      "icon": "wifi",
-      "accent": "sky",
-      "items": [
-        {
-          "title": "HCCL集合通信库",
-          "href": "/api/SIMD-API/高阶API/HCCL通信类/HCCL通信类.html",
-          "keywords": "HCCL 通信库 HCCL集合通信库"
-        },
-        {
-          "title": "HIXL单边通信库",
-          "href": "#hixl",
-          "keywords": "HIXL 通信库 HIXL单边通信库"
-        },
-        {
-          "title": "通信算子开发",
-          "href": "#comm-op",
-          "keywords": "通信算子 通信算子开发"
-        }
-      ]
-    },
-    {
-      "id": "graph",
-      "title": "图引擎",
-      "tier": "standard",
-      "icon": "network",
-      "accent": "purple",
-      "items": [
-        {
-          "title": "图开发",
-          "href": "#graph-dev",
-          "keywords": "图开发 图开发"
-        },
-        {
-          "title": "GE图引擎API",
-          "href": "#ge",
-          "keywords": "GE 图引擎 GE图引擎API"
-        },
-        {
-          "title": "LLM DataDist开发",
-          "href": "#llm-datadist",
-          "keywords": "LLM DataDist LLM DataDist开发"
-        },
-        {
-          "title": "DataFlow开发",
-          "href": "#dataflow",
-          "keywords": "DataFlow DataFlow开发"
         }
       ]
     },
