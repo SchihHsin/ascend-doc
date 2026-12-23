@@ -89,6 +89,10 @@ jobs:
                 if '"/assets/' in js:
                   js = js.replace('"/assets/', '"/ascend-doc/assets/')
                   changed = True
+                # FilterToggle checks the absolute route on load and after SPA navigation.
+                if 'cann-filter-bar' in js and '.startsWith("/api/")' in js:
+                  js = js.replace('.startsWith("/api/")', '.startsWith("/ascend-doc/api/")')
+                  changed = True
                 if changed:
                   with open(p, "w", encoding="utf-8") as f:
                     f.write(js)

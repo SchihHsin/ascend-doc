@@ -2,7 +2,7 @@
    Ascend Community VitePress Theme
    Based on hiascend.com OpenDesign system — Light mode only
    Color rules:
-     Nav bar title/active = #c7000b (昇腾红)
+     Nav bar text and underline = #3b3e55, active icons use the CANN red artwork
      Text links            = #002fa7 (brand-6 蓝)
      Buttons solid         = #000000 black capsule, white text
      Buttons outline       = transparent, black border & text
@@ -92,55 +92,132 @@
   --vp-custom-block-caution-code-bg: rgba(250, 140, 22, .06);
 }
 
-/* ── 3. NAV BAR — 昇腾红保留区 ── */
+/* ── 3. CANN navigation ── */
 .VPNav {
-  border-bottom: 1px solid var(--vp-c-divider) !important;
-  box-shadow: 0 1px 8px rgba(0, 18, 85, .06);
+  --nav-ink: #3b3e55;
+  --nav-font: "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  border: none !important;
+  box-shadow: none;
 }
-
-.VPNavBar {
-  background: rgba(255, 255, 255, .92) !important;
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border-bottom: none !important;
+.VPNav .VPNavBar {
+  background: #fff !important;
+  transition: none;
+  border: none !important;
 }
-
-/* Site title — 红色品牌 */
-.VPNavBarTitle .title {
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  color: #c7000b !important;
-  letter-spacing: -.01em;
+html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: transparent !important; }
+.VPNavBar .divider { display: none; }
+.VPNav .VPNavBar > .wrapper { padding: 0 var(--ascend-page-pad) !important; }
+.VPNav .VPNavBar .wrapper > .container { max-width: none; }
+.VPNav .VPNavBar .wrapper > .container > .title {
+  position: static;
+  height: var(--vp-nav-height);
+  padding: 0;
+  width: auto;
 }
-
-/* Nav menu links */
-.VPNavBarMenu .VPNavBarMenuLink {
-  position: relative;
-  font-size: 14px;
-  color: var(--vp-c-text-2) !important;
-  font-weight: 500;
-  padding: 0 12px;
-  transition: color .15s;
+.VPNav .VPNavBar .wrapper > .container > .content { padding: 0; }
+.VPNavBar .VPNavBarTitle .title {
+  display: flex;
+  align-items: center;
+  color: #000;
+  font: 500 20px/28px var(--nav-font);
+  letter-spacing: normal;
+  border: none;
 }
-
-.VPNavBarMenu .VPNavBarMenuLink:hover {
-  color: var(--vp-c-text-1) !important;
+.VPNavBar .VPNavBarTitle .logo { width: 54px; height: auto; margin: 0 2px; }
+.VPNavBarTitle .title > span { display: inline-flex; align-items: center; }
+.VPNavBarTitle .title > span::before {
+  content: "";
+  width: 1px;
+  height: 16px;
+  margin: 0 16px 0 14px;
+  background: rgb(0 0 0 / 10%);
 }
-
-.VPNavBarMenu .VPNavBarMenuLink.active {
-  color: #c7000b !important;
-  font-weight: 600;
+.VPNav .VPNavBarMenu { gap: 32px; }
+.VPNav :is(.VPNavBarMenu, .VPNavScreenMenu) a[data-nav] {
+  display: flex;
+  align-items: center;
+  font: 600 14px/22px var(--nav-font);
+  letter-spacing: normal;
+  color: var(--nav-ink);
+  border-radius: 0;
 }
+.VPNav .VPNavBarMenu a[data-nav] {
+  padding: 0;
+  height: var(--vp-nav-height);
+}
+.VPNav .VPNavBarMenu a[aria-current] { box-shadow: inset 0 -2px currentColor; }
+.VPNav a[data-nav]::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  background: var(--nav-icon) center / contain no-repeat;
+}
+.VPNav a[data-nav]:is(:hover, :focus-visible, [aria-current], [aria-expanded="true"])::before {
+  background-image: var(--nav-active);
+}
+.VPNav .VPNavBarMenu a.asc-has-dropdown::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 0 4px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.VPNav .VPNavBarMenu a[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.VPNavScreenMenu a[aria-current] { background-color: #f6f7fb; }
+.VPNav .VPNavScreenAppearance { display: none !important; }
+.VPNav [data-nav="home"] { --nav-icon: url(navigation/home.svg); --nav-active: url(navigation/home-active.svg); }
+.VPNav [data-nav="ops"] { --nav-icon: url(navigation/ops.svg); --nav-active: url(navigation/ops-active.svg); }
+.VPNav [data-nav="comm"] { --nav-icon: url(navigation/comm.svg); --nav-active: url(navigation/comm-active.svg); }
+.VPNav [data-nav="graph"] { --nav-icon: url(navigation/graph.svg); --nav-active: url(navigation/graph-active.svg); }
+.VPNav [data-nav="programming"] { --nav-icon: url(navigation/programming.svg); --nav-active: url(navigation/programming-active.svg); }
+.VPNav [data-nav="runtime"] { --nav-icon: url(navigation/runtime.svg); --nav-active: url(navigation/runtime-active.svg); }
+.VPNav [data-nav="tools"] { --nav-icon: url(navigation/tools.svg); --nav-active: url(navigation/tools-active.svg); }
+.VPNav [data-nav="reference"] { --nav-icon: url(navigation/reference.svg); --nav-active: url(navigation/reference-active.svg); }
 
-.VPNavBarMenu .VPNavBarMenuLink.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 12px;
-  right: 12px;
-  height: 2px;
-  background: #c7000b;
-  border-radius: 1px;
+@media (max-width: 1359px) {
+  .VPNav .VPNavBarMenu { gap: 16px; }
+}
+@media (max-width: 1139px) {
+  .VPNav .VPNavBarMenu { display: none; }
+  .VPNav .VPNavBarHamburger { display: flex; }
+  .VPNav .VPNavScreen { display: block; }
+  .VPNav .VPNavBar > .wrapper { padding: 0 4px 0 16px !important; }
+}
+@media (max-width: 959px) {
+  .Layout .VPNav { position: sticky; }
+  .Layout .VPNav:has(.VPNavBar.home) { position: fixed; }
+  .Layout .VPLocalNav { top: var(--vp-nav-height); }
+  .Layout .VPNavBar.has-sidebar .VPNavBarSearch {
+    display: flex !important;
+    padding: 0;
+    flex: none;
+  }
+  .VPNav .VPNavBarSearch .DocSearch-Button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    background: transparent;
+    color: var(--nav-ink);
+  }
+  .VPNav .DocSearch-Button-Placeholder, .VPNav .DocSearch-Button-Keys,
+  body #ascend-sidebar-search, body #ascend-sb-tab, body #ascend-sb-resizer { display: none !important; }
+  .Layout .VPNav .cann-filter-bar { margin-left: 0; }
+  .Layout .VPNav .filter-select { width: 110px; padding: 0 20px 0 10px; font-size: 13px; }
+  .Layout .VPNav .cann-filter-bar::after { right: 10px; }
+  .Layout .VPNav .content-body { column-gap: 2px; }
+  .Layout .VPDoc { padding-top: 48px; }
+}
+@media (max-width: 540px) {
+  :root { --vp-nav-height: 56px; }
+  .VPNavBar .VPNavBarTitle .title { font-size: 16px; }
+  .VPNavBar .VPNavBarTitle .logo { width: 46px; }
+  .VPNavBarTitle .title > span::before { margin-inline: 8px; }
 }
 
 /* Search button */
@@ -1080,20 +1157,32 @@ details.custom-block[open] summary {
 }
 
 /* ── 17b. FilterToggle (version select) ── */
-.cann-filter-bar {
-  margin-left: 12px;
+.VPNav .cann-filter-bar.hidden { display: none; }
+.VPNav .cann-filter-bar { position: relative; margin-left: 20px; }
+.VPNav .cann-filter-bar::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--nav-ink);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
 }
-
-.filter-select {
-  border: 1px solid rgba(0, 0, 0, .15);
-  border-radius: 4px;
-  padding: 3px 24px 3px 8px;
-  font-size: 12.5px;
+.VPNav .filter-select {
+  border: 1px solid #bfbfbf;
+  border-radius: 40px;
+  width: clamp(128px, 10.42vw, 200px);
+  appearance: none;
+  padding: 0 28px 0 14px;
+  font-size: 14px;
   font-family: var(--vp-font-family-base);
   color: var(--vp-c-text-2);
-  background: #f4f4f5;
+  background: transparent;
   cursor: pointer;
-  height: 28px;
+  height: 32px;
   transition: border-color .15s;
 }
 
@@ -1176,18 +1265,6 @@ details.custom-block[open] summary {
 .dark .VPSidebar {
   background-color: #ffffff !important;
   background-image: linear-gradient(90deg, rgba(10, 89, 247, .03), rgba(10, 203, 247, .03)) !important;
-}
-
-/* ── 21. LOGO ── */
-.VPNavBarTitle .logo {
-  height: 30px !important;
-  width: auto !important;
-  margin-right: 0 !important;
-}
-
-/* 只隐藏文字span，保留logo img */
-.VPNavBarTitle .title > span {
-  display: none !important;
 }
 
 /* ── 22. SIDEBAR RESIZE + COLLAPSE ── */
@@ -1373,18 +1450,6 @@ html.ascend-sb-animating #ascend-sb-tab {
 
 
 /* ── 分类导航下拉（挂在 body，避免被 Vue 重渲染清掉） ── */
-.VPNavBarMenu a.asc-has-dropdown::after,
-.VPNavBarMenu .VPNavBarMenuLink + .VPNavBarMenuLink::after {
-  content: '';
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-left: 5px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-  opacity: .5;
-}
 .asc-nav-dropdown {
   position: fixed;
   z-index: 90;
@@ -1435,7 +1500,7 @@ html.ascend-sb-animating #ascend-sb-tab {
   color: #64748B;
   font-size: 12px;
 }
-@media (max-width: 767px) {
+@media (max-width: 1139px) {
   .asc-nav-dropdown { display: none !important; }
 }
 /* ==========================================================================
@@ -1835,25 +1900,6 @@ html.ascend-sb-animating #ascend-sb-tab {
     padding-left: var(--ascend-page-pad) !important;
     padding-right: 16px !important;
   }
-  .VPNavBar.has-sidebar .container {
-    max-width: none !important;
-  }
-  .VPNavBar.has-sidebar .title {
-    padding-left: var(--ascend-page-pad) !important;
-    width: calc(var(--ascend-page-pad) + var(--vp-sidebar-width)) !important;
-  }
-.VPNavBarTitle .title {
-  padding-left: 0 !important;
-  width: auto !important;
-}
-  .VPNavBar.has-sidebar .content {
-    padding-left: var(--ascend-page-pad) !important;
-    padding-right: var(--ascend-page-pad) !important;
-  }
-  .VPNavBar.has-sidebar .divider {
-    padding-left: calc(var(--ascend-page-pad) + var(--vp-sidebar-width)) !important;
-  }
-
   /* 正文 + 右侧 TOC */
   .VPDoc {
     padding-left: 0 !important;
@@ -1874,129 +1920,7 @@ html.ascend-sb-animating #ascend-sb-tab {
   }
 }
 
-.VPNavBar.home .wrapper .container > .title { display: none !important; }
-
-/* 首页顶部导航：左对齐到 logo 后面（文档页保持原样） */
-@media (min-width: 768px) {
-  .VPNavBar.home .content-body { justify-content: flex-start !important; }
-  .VPNavBar.home .VPNavBarMenu { margin-left: 24px; }
-}
-
-.VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active::after {
-  top: 50%;
-  bottom: auto;
-  transform: translateY(11px);
-}
-
-/* 首页沉浸式导航：顶部透明，滚动后居中胶囊 */
+/* The homepage artwork extends under the fixed header only at the top. */
 .VPContent:has(#ascend-bento-root) { padding-top: 0 !important; }
-.VPNav:has(.VPNavBar.home) {
-  border-bottom: none !important;
-  box-shadow: none !important;
-}
-.VPNavBar.home {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-.VPNavBar.home .divider { display: none !important; }
-
-@media (min-width: 768px) {
-  .VPNavBar.home .wrapper .container { position: relative; }
-  .VPNavBar.home .content-body { position: static !important; }
-  .VPNavBar.home .VPNavBarMenu {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    margin-left: 0;
-  }
-  .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink.active::after { left: 12px; right: 12px; }
-}
-@media (min-width: 768px) {
-  html.ascend-nav-scrolled .VPNavBar.home .content-body {
-    justify-content: center !important;
-    align-items: center;
-  }
-  html.ascend-nav-scrolled .VPNavBar.home .VPNavBarMenu {
-    margin-left: 0;
-    height: 46px;
-    padding: 0 14px;
-    align-items: center;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .82);
-    border: 1px solid rgba(255, 255, 255, .75);
-    box-shadow: 0 8px 28px rgba(15, 23, 42, .12);
-    backdrop-filter: blur(16px) saturate(160%);
-    -webkit-backdrop-filter: blur(16px) saturate(160%);
-  }
-  html.ascend-nav-scrolled .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink {
-    height: 46px;
-    line-height: 46px;
-  }
-}
-@media (max-width: 767px) {
-  html.ascend-nav-scrolled .VPNavBar.home {
-    background: rgba(255, 255, 255, .86) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-  }
-}
-
-/* Split header (default): logo at header left, nav on the right. */
-html.ascend-nav-split .VPNavBar.home .wrapper .container > .title { display: block !important; }
-html.ascend-nav-split .VPNavBar.home .content-body {
-  justify-content: flex-end !important;
-  align-items: center;
-}
-html.ascend-nav-split .VPNavBar.home .VPNavBarMenu {
-  position: static !important;
-  left: auto !important;
-  top: auto !important;
-  transform: none !important;
-  margin-left: 0 !important;
-  height: var(--vp-nav-height, 64px) !important;
-  padding: 0 !important;
-  align-items: center;
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-html.ascend-nav-split .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink {
-  height: var(--vp-nav-height, 64px) !important;
-  line-height: var(--vp-nav-height, 64px) !important;
-}
 html.ascend-nav-split .abh-hero-logo { display: none !important; }
 html.ascend-nav-split .abh-hero-brand { display: inline !important; }
-html.ascend-nav-split.ascend-nav-scrolled .VPNavBar.home {
-  background: rgba(255, 255, 255, .86) !important;
-  backdrop-filter: blur(14px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, .06), 0 6px 24px rgba(15, 23, 42, .06) !important;
-}
-@media (min-width: 768px) and (max-width: 959px) {
-  html.ascend-nav-split .VPNavBar.home .VPNavBarMenu .VPNavBarMenuLink { font-size: 13px; padding: 0 6px; }
-}
-
-@media (min-width: 960px) {
-  html.ascend-nav-split .VPNavBar.home .wrapper { padding: 0; }
-  html.ascend-nav-split .VPNavBar.home .container { max-width: none !important; }
-  html.ascend-nav-split .VPNavBar.home .wrapper .container > .title {
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
-    width: calc(var(--ascend-page-pad) + var(--vp-sidebar-width)) !important;
-    height: var(--vp-nav-height, 64px) !important;
-    padding-left: var(--ascend-page-pad) !important;
-  }
-  html.ascend-nav-split .VPNavBar.home .VPNavBarTitle .title {
-    padding-left: var(--ascend-page-pad) !important;
-  }
-  html.ascend-nav-split .VPNavBar.home .content {
-    padding-left: var(--ascend-page-pad) !important;
-    padding-right: var(--ascend-page-pad) !important;
-  }
-}

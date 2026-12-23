@@ -5,15 +5,18 @@
 
   /* ── Logo ── */
   function insertLogo() {
-    if (document.querySelector('.VPNavBarTitle img')) return;
-    var a = document.querySelector('.VPNavBarTitle .title')
-          || document.querySelector('.VPNavBarTitle a');
+    var a = document.querySelector('.VPNavBarTitle .title');
     if (!a) return;
-    var img = document.createElement('img');
-    img.className = 'logo';
-    img.src = BASE + '/CANNlogo.png';
+    var img = a.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      img.className = 'logo';
+      img.src = BASE + '/CANNlogo.png';
+      a.prepend(img);
+    }
     img.alt = 'CANN';
-    a.insertBefore(img, a.firstChild);
+    var title = a.querySelector('span');
+    if (title && title.textContent !== 'Docs') title.textContent = 'Docs';
   }
 
   function updateFooter() {
@@ -53,7 +56,34 @@
     ['调试与分析工具', '/#cat-tools'],
     ['参考', '/#cat-reference'],
   ];
+  function currentCategory() {
+    var path = location.pathname.slice(BASE.length);
+    if (!path || path === '/' || path === '/index.html') {
+      var hash = location.hash;
+      if (hash && CATEGORY_NAV.some(function (item) { return item[1] === '/' + hash; })) {
+        return hash.slice('#cat-'.length);
+      }
+      return 'home';
+    }
+    // Match a linked article to the same category used by the home cards.
+    var match = (NAV_CATS || []).find(function (cat) {
+      return (cat.items || []).some(function (item) {
+        return item.href && encodeURI(item.href) === path;
+      });
+    });
+    if (match) return match.id;
+    if (path.startsWith('/guide/') || path.startsWith('/api/')) return 'programming';
+    return '';
+  }
+
   function ensureCategoryNav() {
+    var current = currentCategory();
+    var filter = document.querySelector('.VPNavBar .filter-select');
+    if (filter) {
+      filter.setAttribute('aria-label', '筛选适用芯片');
+      var chip = filter.querySelector('option[value="950"]');
+      if (chip && chip.label !== 'Ascend 950') chip.label = 'Ascend 950';
+    }
     var menus = document.querySelectorAll('.VPNavBarMenu, .VPNavScreenMenu');
     for (var m = 0; m < menus.length; m++) {
       var menu = menus[m];
@@ -71,13 +101,14 @@
       for (var i = 0; i < CATEGORY_NAV.length; i++) {
         var a = links[i];
         var href = CATEGORY_NAV[i][1];
-        a.setAttribute('href', href.charAt(0) === '/' ? BASE + href : href);
-        a.classList.remove('active');
+        var key = href === '/' ? 'home' : href.slice('/#cat-'.length);
+        a.setAttribute('href', BASE + href);
+        a.setAttribute('data-nav', key);
+        a.classList.toggle('active', current === key);
+        if (current === key) a.setAttribute('aria-current', key === 'home' ? 'page' : 'location');
+        else a.removeAttribute('aria-current');
         var label = a.querySelector('span') || a;
-        label.textContent = CATEGORY_NAV[i][0];
-      }
-      if (location.pathname === BASE + '/' || location.pathname === BASE || location.pathname === '/') {
-        links[0].classList.add('active');
+        if (label.textContent !== CATEGORY_NAV[i][0]) label.textContent = CATEGORY_NAV[i][0];
       }
     }
   }
@@ -86,6 +117,7 @@
   var NAV_CATS = null;
   var NAV_DD = null;
   var NAV_DD_HIDE = null;
+  var NAV_DD_TRIGGER = null;
 
   function navEsc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -99,10 +131,16 @@
     return BASE + (href.charAt(0) === '/' ? href : '/' + href);
   }
 
+  function closeNavDropdown() {
+    clearTimeout(NAV_DD_HIDE);
+    if (NAV_DD) NAV_DD.style.display = 'none';
+    if (NAV_DD_TRIGGER) NAV_DD_TRIGGER.setAttribute('aria-expanded', 'false');
+    NAV_DD_TRIGGER = null;
+  }
+
   function hideNavDropdown() {
-    NAV_DD_HIDE = setTimeout(function () {
-      if (NAV_DD) NAV_DD.style.display = 'none';
-    }, 120);
+    clearTimeout(NAV_DD_HIDE);
+    NAV_DD_HIDE = setTimeout(closeNavDropdown, 120);
   }
 
   function navPanel() {
@@ -113,6 +151,8 @@
       NAV_DD.style.display = 'none';
       NAV_DD.addEventListener('mouseenter', function () { clearTimeout(NAV_DD_HIDE); });
       NAV_DD.addEventListener('mouseleave', hideNavDropdown);
+      NAV_DD.addEventListener('focusin', function () { clearTimeout(NAV_DD_HIDE); });
+      NAV_DD.addEventListener('focusout', hideNavDropdown);
       NAV_DD.addEventListener('click', function (e) {
         var a = e.target && e.target.closest ? e.target.closest('a') : null;
         if (a) hideNavDropdown();
@@ -125,7 +165,11 @@
   function showNavDropdown(anchor, cat) {
     var items = cat.items || [];
     if (!items.length) return;
+    closeNavDropdown();
     var panel = navPanel();
+    NAV_DD_TRIGGER = anchor;
+    anchor.setAttribute('aria-expanded', 'true');
+    anchor.setAttribute('aria-controls', panel.id);
     panel.innerHTML = items.map(function (it) {
       if (it.href && it.href.charAt(0) !== '#') {
         return '<a class="asc-dd-item" href="' + navEsc(navHref(it.href)) + '">' + navEsc(it.title) + '</a>';
@@ -162,11 +206,18 @@
       if (a.getAttribute('data-asc-dd-bound') === '1') continue;
       a.setAttribute('data-asc-dd-bound', '1');
       a.classList.add('asc-has-dropdown');
+      a.setAttribute('aria-expanded', 'false');
       (function (anchor, category) {
         anchor.addEventListener('mouseenter', function () { showNavDropdown(anchor, category); });
         anchor.addEventListener('mouseleave', hideNavDropdown);
         anchor.addEventListener('focus', function () { showNavDropdown(anchor, category); });
         anchor.addEventListener('blur', hideNavDropdown);
+        anchor.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowDown') return;
+          e.preventDefault();
+          showNavDropdown(anchor, category);
+          NAV_DD.querySelector('a').focus({ preventScroll: true });
+        });
       })(a, cat);
     }
   }
@@ -177,14 +228,26 @@
       .then(function (cfg) {
         if (cfg && Array.isArray(cfg.categories)) {
           NAV_CATS = cfg.categories;
+          ensureCategoryNav();
           bindNavDropdowns();
         }
       })
       .catch(function () {});
   }
   loadNavConfig();
-  window.addEventListener('scroll', hideNavDropdown, true);
-  window.addEventListener('resize', hideNavDropdown);
+  window.addEventListener('scroll', closeNavDropdown, true);
+  window.addEventListener('resize', closeNavDropdown);
+  window.matchMedia('(max-width: 1139px)').addEventListener('change', function (event) {
+    var toggle = document.querySelector('.VPNavBarHamburger.active');
+    if (!event.matches && toggle) toggle.click();
+  });
+  window.addEventListener('hashchange', ensureCategoryNav);
+  window.addEventListener('popstate', ensureCategoryNav);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !NAV_DD_TRIGGER) return;
+    if (NAV_DD.contains(document.activeElement)) NAV_DD_TRIGGER.focus({ preventScroll: true });
+    closeNavDropdown();
+  });
   document.addEventListener('click', function (e) {
     if (NAV_DD && NAV_DD.style.display !== 'none') {
       if (!NAV_DD.contains(e.target)) hideNavDropdown();
@@ -284,7 +347,7 @@
   function syncHomeNav() {
     var bar = document.querySelector('.VPNavBar.home');
     var y = window.scrollY || document.documentElement.scrollTop || 0;
-    document.documentElement.classList.toggle('ascend-nav-scrolled', !!bar && y > 80);
+    document.documentElement.classList.toggle('ascend-nav-scrolled', !!bar && y > 0);
   }
 
   function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); fixEscapedTables(); updateFooter(); syncHomeNav(); absolutizeNav(); classifyBlockquotes(); }
@@ -960,15 +1023,11 @@
   }
 
   function scrollToCategoryHash() {
-    var tries = 0;
-    var timer = setInterval(function () {
-      var h = location.hash || '';
-      if (h.indexOf('#cat-') === 0) {
-        var el = document.getElementById(h.slice(1));
-        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
-      }
-      if (++tries >= 15) clearInterval(timer);
-    }, 100);
+    // Called on hash changes and after each home render, including async data.
+    // A single scroll lets the user immediately move away from the category.
+    if (!location.hash.startsWith('#cat-')) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
   }
   window.addEventListener('hashchange', function () {
     setTimeout(scrollToCategoryHash, 60);

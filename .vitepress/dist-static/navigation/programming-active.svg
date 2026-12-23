@@ -1,0 +1,10 @@
+<svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18.000000" height="18.000000" fill="none">
+	<rect id="icon-算子编程-点击" width="18.000000" height="18.000000" x="0.000000" y="0.000000" />
+	<path id="矩形 3" d="M2.25 3L15.75 3C16.1642 3 16.5 3.33579 16.5 3.75L16.5 14.25C16.5 14.6642 16.1642 15 15.75 15L2.25 15C1.83579 15 1.5 14.6642 1.5 14.25L1.5 3.75C1.5 3.33579 1.83579 3 2.25 3Z" fill="rgb(229,139,157)" fill-rule="evenodd" />
+	<path id="矩形 3" d="M15.75 3C16.1642 3 16.5 3.33579 16.5 3.75L16.5 14.25C16.5 14.6642 16.1642 15 15.75 15L2.25 15C1.83579 15 1.5 14.6642 1.5 14.25L1.5 3.75C1.5 3.33579 1.83579 3 2.25 3L15.75 3Z" fill-rule="evenodd" stroke="rgb(218,32,62)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500000" />
+	<path id="矢量 48025" d="M1.5 3.75C1.5 3.33579 1.83579 3 2.25 3L15.75 3C16.1642 3 16.5 3.33579 16.5 3.75L16.5 6L1.5 6L1.5 3.75Z" fill="rgb(218,32,62)" fill-rule="nonzero" />
+	<path id="矢量 48025" d="M2.25 3L15.75 3C16.1642 3 16.5 3.33579 16.5 3.75L16.5 6L1.5 6L1.5 3.75C1.5 3.33579 1.83579 3 2.25 3Z" fill-rule="nonzero" stroke="rgb(218,32,62)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500000" />
+	<path id="矢量 48026" d="M9.375 8.625L8.625 12.75" stroke="rgb(218,32,62)" stroke-linecap="round" stroke-width="1.500000" />
+	<path id="矢量 48027" d="M11.625 8.625L13.875 10.5L11.625 12.75" fill-rule="nonzero" stroke="rgb(218,32,62)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500000" />
+	<path id="矢量 48028" d="M6.375 8.625L4.125 10.5L6.375 12.75" fill-rule="nonzero" stroke="rgb(218,32,62)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500000" />
+</svg>
