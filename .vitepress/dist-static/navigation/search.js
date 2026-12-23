@@ -181,8 +181,8 @@
       input.focus({preventScroll: true});
       if (!pending) render(input.value.trim(), list.childElementCount, request);
     };
-    input.oncompositionstart = () => { composing = true; };
-    input.oncompositionend = () => { composing = false; refresh(); };
+    input.addEventListener('compositionstart', () => { composing = true; });
+    input.addEventListener('compositionend', () => { composing = false; refresh(); });
     input.oninput = e => { if (!composing && !e.isComposing) refresh(); };
     input.onkeydown = e => {
       if (composing || e.isComposing || e.keyCode === 229) return;
