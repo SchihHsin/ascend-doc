@@ -1,8 +1,11 @@
 import http from 'http'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import fs from 'fs'
 import path from 'path'
 
-const ROOT = '/Users/hsin/Documents/Coding/ascend-doc/.vitepress/dist-static'
+const ROOT = fileURLToPath(new URL('./.vitepress/dist-static/', import.meta.url))
+const searchData = execFileSync('python3', [fileURLToPath(new URL('./search-excerpts.py', import.meta.url))], {maxBuffer: 8 << 20})
 const PORT = 5301
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -20,9 +23,12 @@ const MIME = {
 function headInject() {
   const cssM = fs.statSync(path.join(ROOT, 'ascend-theme.css')).mtimeMs
   const jsM = fs.statSync(path.join(ROOT, 'ascend-sidebar-search.js')).mtimeMs
-  const v = Math.max(cssM, jsM).toString(36)
+  const v = Math.max(cssM, jsM, ...['search.js', 'search.css', 'docs-search-worker.js'].map(name =>
+    fs.statSync(path.join(ROOT, 'navigation', name)).mtimeMs)).toString(36)
   return '<script>document.documentElement.classList.add("ascend-nav-split");</script>' +
     '<link rel="stylesheet" href="/ascend-theme.css?v=' + v + '">' +
+    '<link rel="stylesheet" href="/navigation/search.css?v=' + v + '">' +
+    '<script defer src="/navigation/search.js?v=' + v + '"></script>' +
     '<script defer src="/ascend-sidebar-search.js?v=' + v + '"></script>'
 }
 
@@ -81,6 +87,10 @@ function serveHtml(filePath, res) {
 
 http.createServer((req, res) => {
   let url = req.url.split('?')[0]
+  if (url === '/navigation/search-data.json') {
+    res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' })
+    return res.end(searchData)
+  }
   let decoded
   try { decoded = decodeURIComponent(url) } catch { decoded = url }
 

@@ -247,12 +247,19 @@
     var style = getComputedStyle(menu);
     var gap = parseFloat(style.rowGap); // CSS 原始间距，横向调整只写 column-gap
     var minGap = Math.min(16, gap);
-    var tools = Array.from(menu.parentElement.children).reduce(function (used, el) {
-      return used + (el === menu ? 0 : el.getBoundingClientRect().width);
-    }, 0);
+    // Keep the same tab positions on the homepage and API pages, even when
+    // the latter needs both the chip selector and the compact search button.
+    var search = menu.parentElement.querySelector('#ascend-nav-search');
+    var filter = menu.parentElement.querySelector('.cann-filter-bar');
+    var hasFilter = filter && filter.offsetWidth;
+    var chipWidth = parseFloat(style.getPropertyValue('--nav-filter-width'));
+    var fullWidth = parseFloat(style.getPropertyValue('--nav-search-width'));
+    var compactWidth = parseFloat(style.getPropertyValue('--nav-search-icon'));
+    var toolGap = parseFloat(style.getPropertyValue('--nav-tool-gap'));
+    var reserve = Math.max(fullWidth, chipWidth + toolGap + compactWidth);
     var right = menu.closest('.container').getBoundingClientRect().right;
-    var reserve = Math.max(tools, parseFloat(style.getPropertyValue('--nav-filter-width')));
-    var room = right - menu.getBoundingClientRect().left - reserve - 20;
+    var available = right - menu.getBoundingClientRect().left - 20;
+    var room = available - reserve;
     var widths = links.map(function (link) { return link.getBoundingClientRect().width; });
     var sum = widths.reduce(function (a, b) { return a + b; }, 0);
     var count = links.length;
@@ -266,6 +273,8 @@
     }
     var fit = spaces ? Math.floor(10 * (room - sum) / spaces) / 10 : gap;
     menu.style.columnGap = fit < gap ? Math.max(minGap, fit) + 'px' : '';
+    var free = available - sum - spaces * Math.min(gap, Math.max(minGap, fit));
+    if (search) search.classList.toggle('compact', !!hasFilter && free < fullWidth + chipWidth + toolGap);
     links.forEach(function (link, i) { link.classList.toggle('asc-nav-overflow', i >= count); });
     more.classList.toggle('asc-nav-overflow', count === links.length);
     var selected = menu.querySelector('a.asc-nav-overflow[aria-current]');
@@ -365,43 +374,68 @@
     }
   });
 
-  /* ── Search box ── */
-  function makeSearchEl(id) {
-    var el = document.createElement('div');
-    el.id = id;
-    el.innerHTML =
-      '<div><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"' +
-      ' fill="none" stroke="currentColor" stroke-width="2"' +
-      ' stroke-linecap="round" stroke-linejoin="round">' +
-      '<circle cx="11" cy="11" r="8"/>' +
-      '<line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
-      '</svg><span>搜索文档</span></div>';
-    el.addEventListener('click', function () {
-      var btn = document.querySelector('.VPNavBarSearch button')
-             || document.querySelector('button[aria-label*="Search"]')
-             || document.querySelector('button[aria-label*="搜索"]');
-      if (btn) btn.click();
+  // The module worker and its VitePress index are both relative to this site.
+  var workerUrl = BASE + '/navigation/docs-search-worker.js' + new URL(document.currentScript.src).search;
+  var worker, nextId = 0;
+  var requests = new Map();
+  function searchDocs(query, offset, limit) {
+    return new Promise(function (resolve, reject) {
+      if (!worker) {
+        worker = new Worker(workerUrl, { type: 'module' });
+        worker.onmessage = function (event) {
+          var data = event.data;
+          var request = requests.get(data.id);
+          requests.delete(data.id);
+          if (!request) return;
+          if (data.error) return request.reject(new Error(data.error));
+          data.items.forEach(function (item) { item.href = BASE + item.href; });
+          request.resolve(data);
+        };
+        worker.onerror = function (e) {
+          worker.terminate();
+          worker = null;
+          requests.forEach(function (request) { request.reject(new Error(e.message)); });
+          requests.clear();
+        };
+      }
+      var id = ++nextId;
+      requests.set(id, { resolve: resolve, reject: reject });
+      worker.postMessage({ id: id, query: query, offset: offset, limit: limit, categories: NAV_CATS || [] });
     });
-    return el;
   }
+  var docsSearch = window.createCannSearch({
+    site: 'docs', placeholder: '搜索文档、API 或章节', delay: 100,
+    keywords: ['Ascend C', 'HCCL', '通信库', 'SIMD', '性能调优', 'DataCopy'],
+    heading: '常用文档',
+    shortcuts: function () {
+      return [
+        { title: 'Ascend C 概述与学习路径', type: '入门教程', href: BASE + '/guide/入门教程/Ascend-C概述与学习路径.html', icon: 'book', color: '#098a82' },
+        { title: 'Ascend C API 列表', type: 'API 参考', href: BASE + '/api/Ascend-C-API列表.html', icon: 'code' },
+        { title: 'HCCL 通信类', type: '通信库', href: BASE + '/api/SIMD-API/高阶API/HCCL通信类/HCCL通信类.html', icon: 'grid', color: '#785ad8' },
+        { title: '性能调优', type: '编程指南', href: BASE + '/guide/编程指南/调试调优/性能调优.html', icon: 'book', color: '#098a82' }
+      ];
+    },
+    search: searchDocs,
+    beforeOpen: function () {
+      closeNavDropdown();
+      var toggle = document.querySelector('.VPNavBarHamburger.active');
+      if (toggle) toggle.click();
+    }
+  });
 
   function insertSearch() {
-    var sidebar = document.querySelector('.VPSidebar');
-    var isHome = !!document.querySelector('.VPHome');
-    var sidebarBox = document.getElementById('ascend-sidebar-search');
-    var navBox = document.getElementById('ascend-nav-search');
-
-    if (sidebar && !isHome) {
-      // Sidebar page: fixed search above sidebar
-      if (navBox) navBox.remove();
-      if (!sidebarBox) {
-        document.body.appendChild(makeSearchEl('ascend-sidebar-search'));
-      }
-    } else {
-      // 首页 banner 内已有搜索框，导航栏不再重复放
-      if (sidebarBox) sidebarBox.remove();
-      if (navBox) navBox.remove();
-    }
+    var body = document.querySelector('.VPNav .content-body');
+    if (!body || body.querySelector('#ascend-nav-search')) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'ascend-nav-search';
+    button.setAttribute('aria-label', '搜索文档');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-keyshortcuts', 'Control+k Meta+k /');
+    button.title = '搜索文档 (' + (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K') + ')';
+    button.innerHTML = window.createCannSearch.lens + '<span>搜索文档</span>';
+    button.onclick = docsSearch.open;
+    body.insertBefore(button, body.querySelector('.cann-filter-bar, .VPNavBarHamburger'));
   }
 
   /* 顶部导航链接是「相对站点根」的相对路径（如 guide/...、api/README.html、./），
@@ -412,7 +446,7 @@
       ? '/ascend-doc'
       : '';
     var root = location.origin + basePrefix + '/';
-    var links = document.querySelectorAll('.VPNavBarMenu a, .VPNavScreenMenu a, .VPNavBarTitle .title, .VPLocalSearchBox a');
+    var links = document.querySelectorAll('.VPNavBarMenu a, .VPNavScreenMenu a, .VPNavBarTitle .title');
     for (var i = 0; i < links.length; i++) {
       var a = links[i];
       var h = a.getAttribute('href');
@@ -1323,18 +1357,6 @@
       })
       .catch(function () { loadingConfig = false; });
   }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== '/') return;
-    if (!document.getElementById('ascend-bento-root')) return;
-    if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) return;
-    var input = document.getElementById('abh-search-input');
-    if (input) {
-      e.preventDefault();
-      e.stopPropagation();
-      input.focus();
-    }
-  }, true);
 
   function startObserver() {
     requestAnimationFrame(ensureHomeBento);

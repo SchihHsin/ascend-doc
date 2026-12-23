@@ -58,6 +58,8 @@ jobs:
           head_inject = (
             '<script>document.documentElement.classList.add("ascend-nav-split");</script>'
             f'<link rel="stylesheet" href="/ascend-doc/ascend-theme.css?v={ver}">'
+            f'<link rel="stylesheet" href="/ascend-doc/navigation/search.css?v={ver}">'
+            f'<script defer src="/ascend-doc/navigation/search.js?v={ver}"></script>'
             f'<script defer src="/ascend-doc/ascend-sidebar-search.js?v={ver}"></script>'
           )
 
@@ -97,6 +99,7 @@ jobs:
                   with open(p, "w", encoding="utf-8") as f:
                     f.write(js)
           EOF
+          python3 search-excerpts.py > _site/navigation/search-data.json
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
