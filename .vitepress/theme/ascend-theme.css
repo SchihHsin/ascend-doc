@@ -51,6 +51,7 @@
   /* Nav */
   --vp-nav-height: 48px;
   --nav-name-size: 18px;
+  --nav-filter-width: 122px;
   --nav-icon-size: 16px;
   --nav-icon-gap: 6px;
   --vp-nav-bg-color: #ffffff;
@@ -147,7 +148,20 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 @media (min-width: 1140px) {
   .VPNav .VPNavBar .wrapper > .container > .title { margin-inline-end: 48px; }
   .VPNav .content-body { justify-content: flex-start; }
-  .VPNav .VPNavBarMenu { gap: clamp(14px, 6vw - 54px, 30px); }
+  .VPNav .VPNavBarMenu {
+    position: relative;
+    gap: clamp(14px, 6vw - 54px, 30px);
+  }
+  .VPNav .VPNavBarMenu > :is(a[data-nav], .asc-nav-more) {
+    flex: none;
+    white-space: nowrap;
+  }
+  /* 保留固有宽度供重新测量，不占据布局空间，也不响应焦点或点击。 */
+  .VPNav .VPNavBarMenu .asc-nav-overflow {
+    position: absolute;
+    inset: 0 auto auto 0;
+    visibility: hidden;
+  }
   .VPNav .content-body .cann-filter-bar { margin-left: auto; }
 }
 .VPNav :is(.VPNavBarMenu, .VPNavScreenMenu) a[data-nav] {
@@ -178,12 +192,12 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
   width: var(--nav-icon-size);
   height: var(--nav-icon-size);
   margin-right: var(--nav-icon-gap);
-  background: var(--nav-icon) center / contain no-repeat;
+  background: var(--nav-icon, url(navigation/reference.svg)) center / contain no-repeat;
 }
 .VPNav a[data-nav]:is(:hover, :focus-visible, [aria-current], [aria-expanded="true"])::before {
-  background-image: var(--nav-active);
+  background-image: var(--nav-active, url(navigation/reference-active.svg));
 }
-.VPNav .VPNavBarMenu a.asc-has-dropdown::after {
+.VPNav .VPNavBarMenu .asc-has-dropdown::after {
   content: "";
   width: 6px;
   height: 6px;
@@ -192,7 +206,7 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
   border-width: 0 1px 1px 0;
   transform: translateY(-2px) rotate(45deg);
 }
-.VPNav .VPNavBarMenu a[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.VPNav .VPNavBarMenu [aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 .VPNavScreenMenu a[aria-current] { background-color: #f6f7fb; }
 .VPNav .VPNavScreenAppearance { display: none !important; }
 .VPNav [data-nav="home"] { --nav-icon: url(navigation/home.svg); --nav-active: url(navigation/home-active.svg); }
@@ -220,7 +234,31 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
   color: #222939;
 }
 .VPNav:has(.VPNavBar:not(.home)) a[aria-current] { font-weight: 600; }
-.VPNavBar:not(.home) .VPNavBarMenu a.asc-has-dropdown::after { color: #7a8190; }
+/* 英文、数字等字符加粗后可能变宽。按选中态预留字宽，避免相邻栏目偏移。 */
+.VPNavBar:not(.home) .VPNavBarMenu a:not([aria-current]) > span::after {
+  display: block;
+  content: attr(data-nav-title);
+  visibility: hidden;
+  height: 0;
+  font-weight: 600;
+}
+.VPNavBar:not(.home) .VPNavBarMenu .asc-has-dropdown::after { color: #7a8190; }
+.VPNav .asc-nav-more {
+  display: flex;
+  align-items: center;
+  height: var(--vp-nav-height);
+  padding-inline-start: calc(var(--nav-icon-size) + var(--nav-icon-gap));
+  font: 400 14px/22px var(--nav-font);
+  color: #50586a;
+}
+.VPNav .asc-nav-more:is(:hover, :focus-visible, [aria-expanded="true"], [aria-current]) { color: #222939; }
+.VPNav .asc-nav-more[aria-current] > span {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-weight: 600;
+  box-shadow: inset 0 -2px currentColor;
+}
 
 @media (max-width: 1139px) {
   .VPNav .VPNavBarMenu { display: none; }
@@ -1237,7 +1275,7 @@ details.custom-block[open] summary {
   border-color: #676e80;
 }
 @media (min-width: 960px) {
-  .VPNavBar:not(.home) .filter-select { width: 122px; padding: 0 24px 0 12px; }
+  .VPNavBar:not(.home) .filter-select { width: var(--nav-filter-width); padding: 0 24px 0 12px; }
 }
 .filter-select:hover {
   border-color: #1d2129;
@@ -1513,6 +1551,29 @@ html.ascend-sb-animating #ascend-sb-tab {
   border: 1px solid #E5EAF2;
   border-radius: 12px;
   box-shadow: 0 16px 40px -16px rgba(15, 23, 42, .22);
+}
+.asc-nav-dropdown.asc-more-panel {
+  min-width: 188px;
+  max-height: calc(100vh - var(--vp-nav-height) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.asc-more-panel .asc-dd-item {
+  font-size: 14px;
+  padding: 9px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.asc-more-panel .asc-dd-item[aria-current] {
+  background: #f0f5ff;
+  color: #222939;
+  font-weight: 600;
+}
+.asc-more-panel .asc-dd-item[aria-current]::after {
+  content: "✓";
+  float: right;
+  margin-left: 12px;
+  color: #0877ff;
 }
 .asc-dd-item {
   display: block;

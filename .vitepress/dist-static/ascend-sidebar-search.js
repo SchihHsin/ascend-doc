@@ -90,7 +90,15 @@
       var links = menu.querySelectorAll('a');
       if (!links.length) continue;
       while (links.length < CATEGORY_NAV.length) {
-        menu.appendChild(links[0].cloneNode(true));
+        var clone = links[0].cloneNode(true);
+        // 克隆出来的新栏目没有 VitePress 的手机菜单关闭事件。
+        if (menu.classList.contains('VPNavScreenMenu')) {
+          clone.addEventListener('click', function () {
+            var toggle = document.querySelector('.VPNavBarHamburger.active');
+            if (toggle) toggle.click();
+          });
+        }
+        menu.insertBefore(clone, menu.querySelector('.asc-nav-more'));
         links = menu.querySelectorAll('a');
       }
       while (links.length > CATEGORY_NAV.length) {
@@ -109,6 +117,7 @@
         else a.removeAttribute('aria-current');
         var label = a.querySelector('span') || a;
         if (label.textContent !== CATEGORY_NAV[i][0]) label.textContent = CATEGORY_NAV[i][0];
+        if (label.dataset.navTitle !== label.textContent) label.dataset.navTitle = label.textContent;
       }
     }
   }
@@ -165,27 +174,105 @@
   function showNavDropdown(anchor, cat) {
     var items = cat.items || [];
     if (!items.length) return;
-    closeNavDropdown();
-    var panel = navPanel();
-    NAV_DD_TRIGGER = anchor;
-    anchor.setAttribute('aria-expanded', 'true');
-    anchor.setAttribute('aria-controls', panel.id);
-    panel.innerHTML = items.map(function (it) {
+    var html = items.map(function (it) {
       if (it.href && it.href.charAt(0) !== '#') {
         return '<a class="asc-dd-item" href="' + navEsc(navHref(it.href)) + '">' + navEsc(it.title) + '</a>';
       }
       return '<span class="asc-dd-item is-disabled"><span>' + navEsc(it.title) + '</span><em>待补充</em></span>';
     }).join('') +
       '<a class="asc-dd-item asc-dd-all" href="' + BASE + '/#cat-' + cat.id + '">查看该分类 ›</a>';
+    openNavPanel(anchor, html, false);
+  }
+
+  function openNavPanel(anchor, html, more) {
+    closeNavDropdown();
+    var panel = navPanel();
+    NAV_DD_TRIGGER = anchor;
+    anchor.setAttribute('aria-expanded', 'true');
+    anchor.setAttribute('aria-controls', panel.id);
+    panel.classList.toggle('asc-more-panel', more);
+    panel.innerHTML = html;
     panel.style.display = 'block';
     panel.style.visibility = 'hidden';
     var r = anchor.getBoundingClientRect();
     var w = panel.offsetWidth;
-    var left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+    var start = more ? r.right - w : r.left + r.width / 2 - w / 2;
+    var left = Math.min(Math.max(12, start), window.innerWidth - w - 12);
     panel.style.left = left + 'px';
     panel.style.top = (r.bottom + 8) + 'px';
     panel.style.visibility = 'visible';
     clearTimeout(NAV_DD_HIDE);
+  }
+
+  function addMoreButton(menu) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'asc-nav-more asc-has-dropdown asc-nav-overflow';
+    button.innerHTML = '<span>更多</span>';
+    button.setAttribute('aria-expanded', 'false');
+    function open() {
+      var links = menu.querySelectorAll('a.asc-nav-overflow');
+      var html = Array.from(links, function (link) {
+        var current = link.hasAttribute('aria-current') ? ' aria-current="location"' : '';
+        return '<a class="asc-dd-item"' + current + ' href="' + navEsc(link.getAttribute('href')) +
+          '">' + navEsc(link.textContent.trim()) + '</a>';
+      }).join('');
+      if (html) openNavPanel(button, html, true);
+    }
+    button.addEventListener('mouseenter', open);
+    button.addEventListener('mouseleave', hideNavDropdown);
+    button.addEventListener('blur', hideNavDropdown);
+    button.addEventListener('click', function (e) {
+      if (NAV_DD_TRIGGER !== button) open();
+      if (!e.detail && NAV_DD_TRIGGER === button) NAV_DD.querySelector('a').focus();
+    });
+    button.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      open();
+      NAV_DD.querySelector('a').focus({ preventScroll: true });
+    });
+    menu.appendChild(button);
+    return button;
+  }
+
+  // 按栏目实际宽度保留最长前缀，先收紧间距，再把尾部放入“更多”。
+  // 所有页面为 API 筛选预留相同空间，正文切换和选中状态都不重排栏目。
+  function fitCategoryNav() {
+    var menu = document.querySelector('.VPNavBarMenu');
+    if (!menu || !menu.offsetWidth) return;
+    var links = Array.from(menu.querySelectorAll('a[data-nav]'));
+    if (!links.length) return;
+    var more = menu.querySelector('.asc-nav-more') || addMoreButton(menu);
+    var style = getComputedStyle(menu);
+    var gap = parseFloat(style.rowGap); // CSS 原始间距，横向调整只写 column-gap
+    var minGap = Math.min(16, gap);
+    var tools = Array.from(menu.parentElement.children).reduce(function (used, el) {
+      return used + (el === menu ? 0 : el.getBoundingClientRect().width);
+    }, 0);
+    var right = menu.closest('.container').getBoundingClientRect().right;
+    var reserve = Math.max(tools, parseFloat(style.getPropertyValue('--nav-filter-width')));
+    var room = right - menu.getBoundingClientRect().left - reserve - 20;
+    var widths = links.map(function (link) { return link.getBoundingClientRect().width; });
+    var sum = widths.reduce(function (a, b) { return a + b; }, 0);
+    var count = links.length;
+    var spaces = count - 1;
+    if (sum + spaces * minGap > room) {
+      sum += more.getBoundingClientRect().width;
+      do {
+        sum -= widths[--count];
+        spaces = count;
+      } while (count > 0 && sum + spaces * minGap > room);
+    }
+    var fit = spaces ? Math.floor(10 * (room - sum) / spaces) / 10 : gap;
+    menu.style.columnGap = fit < gap ? Math.max(minGap, fit) + 'px' : '';
+    links.forEach(function (link, i) { link.classList.toggle('asc-nav-overflow', i >= count); });
+    more.classList.toggle('asc-nav-overflow', count === links.length);
+    var selected = menu.querySelector('a.asc-nav-overflow[aria-current]');
+    if (selected) more.setAttribute('aria-current', 'location');
+    else more.removeAttribute('aria-current');
+    more.setAttribute('aria-label', selected ? '更多，当前栏目：' + selected.textContent.trim() : '更多');
+    if (NAV_DD_TRIGGER && NAV_DD_TRIGGER.classList.contains('asc-nav-overflow')) closeNavDropdown();
   }
 
   function bindNavDropdowns() {
@@ -228,29 +315,53 @@
       .then(function (cfg) {
         if (cfg && Array.isArray(cfg.categories)) {
           NAV_CATS = cfg.categories;
+          if (NAV_CATS.length) {
+            CATEGORY_NAV = [['首页', '/']].concat(NAV_CATS.map(function (cat) {
+              return [cat.title, '/#cat-' + cat.id];
+            }));
+          }
           ensureCategoryNav();
           bindNavDropdowns();
+          fitCategoryNav();
         }
       })
       .catch(function () {});
   }
   loadNavConfig();
-  window.addEventListener('scroll', closeNavDropdown, true);
-  window.addEventListener('resize', closeNavDropdown);
+  window.addEventListener('scroll', function (event) {
+    if (event.target !== NAV_DD) closeNavDropdown();
+  }, true);
+  window.addEventListener('resize', function () {
+    closeNavDropdown();
+    fitCategoryNav();
+  });
+  if (document.fonts) document.fonts.ready.then(fitCategoryNav);
   window.matchMedia('(max-width: 1139px)').addEventListener('change', function (event) {
     var toggle = document.querySelector('.VPNavBarHamburger.active');
     if (!event.matches && toggle) toggle.click();
   });
-  window.addEventListener('hashchange', ensureCategoryNav);
-  window.addEventListener('popstate', ensureCategoryNav);
+  function updateSelectedNav() {
+    closeNavDropdown();
+    ensureCategoryNav();
+    fitCategoryNav();
+  }
+  window.addEventListener('hashchange', updateSelectedNav);
+  window.addEventListener('popstate', updateSelectedNav);
   document.addEventListener('keydown', function (e) {
+    if (NAV_DD_TRIGGER && NAV_DD.classList.contains('asc-more-panel') &&
+        NAV_DD.contains(e.target) && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      var links = Array.from(NAV_DD.querySelectorAll('a'));
+      var next = links.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1);
+      links[(next + links.length) % links.length].focus();
+    }
     if (e.key !== 'Escape' || !NAV_DD_TRIGGER) return;
     if (NAV_DD.contains(document.activeElement)) NAV_DD_TRIGGER.focus({ preventScroll: true });
     closeNavDropdown();
   });
   document.addEventListener('click', function (e) {
     if (NAV_DD && NAV_DD.style.display !== 'none') {
-      if (!NAV_DD.contains(e.target)) hideNavDropdown();
+      if (!NAV_DD.contains(e.target) && !(NAV_DD_TRIGGER && NAV_DD_TRIGGER.contains(e.target))) hideNavDropdown();
     }
   });
 
@@ -350,7 +461,7 @@
     document.documentElement.classList.toggle('ascend-nav-scrolled', !!bar && y > 0);
   }
 
-  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); fixEscapedTables(); updateFooter(); syncHomeNav(); absolutizeNav(); classifyBlockquotes(); }
+  function tryAll() { insertLogo(); insertSearch(); ensureCategoryNav(); bindNavDropdowns(); fitCategoryNav(); fixEscapedTables(); updateFooter(); syncHomeNav(); absolutizeNav(); classifyBlockquotes(); }
 
   [0, 100, 300, 600, 1000, 1500, 2000].forEach(function (ms) {
     setTimeout(tryAll, ms);
