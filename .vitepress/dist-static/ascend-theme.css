@@ -49,7 +49,7 @@
     'Courier New', monospace;
 
   /* Nav */
-  --vp-nav-height: 64px;
+  --vp-nav-height: 56px;
   --vp-nav-bg-color: #ffffff;
   --vp-nav-screen-bg-color: #ffffff;
 
@@ -93,6 +93,9 @@
 }
 
 /* ── 3. CANN navigation ── */
+@media (min-width: 1920px) {
+  :root { --vp-nav-height: 64px; }
+}
 .VPNav {
   --nav-ink: #3b3e55;
   --nav-font: "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
@@ -119,7 +122,7 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
   display: flex;
   align-items: center;
   color: #000;
-  font: 500 20px/28px var(--nav-font);
+  font: 550 18px/28px var(--nav-font);
   letter-spacing: normal;
   border: none;
 }
@@ -132,7 +135,13 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
   margin: 0 16px 0 14px;
   background: rgb(0 0 0 / 10%);
 }
-.VPNav .VPNavBarMenu { gap: 32px; }
+/* 首页和内页共用同一排菜单，起点取决于站标，独立于侧栏和芯片筛选。 */
+@media (min-width: 1140px) {
+  .VPNav .VPNavBar .wrapper > .container > .title { margin-inline-end: 48px; }
+  .VPNav .content-body { justify-content: flex-start; }
+  .VPNav .VPNavBarMenu { gap: clamp(14px, 6vw - 54px, 30px); }
+  .VPNav .content-body .cann-filter-bar { margin-left: auto; }
+}
 .VPNav :is(.VPNavBarMenu, .VPNavScreenMenu) a[data-nav] {
   display: flex;
   align-items: center;
@@ -149,9 +158,9 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 .VPNav a[data-nav]::before {
   content: "";
   flex: none;
-  width: 18px;
-  height: 18px;
-  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
   background: var(--nav-icon) center / contain no-repeat;
 }
 .VPNav a[data-nav]:is(:hover, :focus-visible, [aria-current], [aria-expanded="true"])::before {
@@ -159,15 +168,20 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 }
 .VPNav .VPNavBarMenu a.asc-has-dropdown::after {
   content: "";
-  width: 7px;
-  height: 7px;
-  margin: 0 3px 0 4px;
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 7px;
   border: solid currentColor;
   border-width: 0 1px 1px 0;
   transform: translateY(-2px) rotate(45deg);
 }
 .VPNav .VPNavBarMenu a[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 .VPNavScreenMenu a[aria-current] { background-color: #f6f7fb; }
+.VPNav:has(.VPNavBar.home) .VPNavScreenMenu a[data-nav]::before {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+}
 .VPNav .VPNavScreenAppearance { display: none !important; }
 .VPNav [data-nav="home"] { --nav-icon: url(navigation/home.svg); --nav-active: url(navigation/home-active.svg); }
 .VPNav [data-nav="ops"] { --nav-icon: url(navigation/ops.svg); --nav-active: url(navigation/ops-active.svg); }
@@ -178,54 +192,21 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 .VPNav [data-nav="tools"] { --nav-icon: url(navigation/tools.svg); --nav-active: url(navigation/tools-active.svg); }
 .VPNav [data-nav="reference"] { --nav-icon: url(navigation/reference.svg); --nav-active: url(navigation/reference-active.svg); }
 
-/* 文档内页只突出当前栏目。高度同步给正文、侧栏、搜索框和锚点。 */
-@media (width < 1920px) {
-  :root:has(.VPNavBar:not(.home)) { --vp-nav-height: 56px; }
-}
+/* 正文页仅显示当前栏目图标，桌面保留图标占位，避免切换页面时文字移位。 */
 .VPNavBar:not(.home) { box-shadow: 0 1px 0 #e0e3ea; }
 .VPNavBar:not(.home).screen-open { z-index: 1; }
 .VPNav:has(.VPNavBar:not(.home)) a[data-nav] {
   color: #50586a;
   font-weight: 400;
 }
-.VPNav:has(.VPNavBar:not(.home)) a[data-nav]:not([aria-current])::before { display: none; }
+.VPNavBar:not(.home) .VPNavBarMenu a[data-nav]:not([aria-current])::before { visibility: hidden; }
+.VPNav:has(.VPNavBar:not(.home)) .VPNavScreenMenu a[data-nav]:not([aria-current])::before { display: none; }
 .VPNav:has(.VPNavBar:not(.home)) a[data-nav]:is(:hover, :focus-visible, [aria-expanded="true"], [aria-current]) {
   color: #222939;
 }
 .VPNav:has(.VPNavBar:not(.home)) a[aria-current] { font-weight: 600; }
-.VPNav:has(.VPNavBar:not(.home)) a[aria-current]::before {
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
-}
-.VPNavBar:not(.home) .VPNavBarMenu a.asc-has-dropdown::after {
-  width: 6px;
-  height: 6px;
-  margin-left: 7px;
-  color: #7a8190;
-}
-@media (min-width: 541px) {
-  .VPNavBar:not(.home) .VPNavBarTitle .title { font-size: 18px; font-weight: 550; }
-}
-@media (min-width: 1140px) {
-  /* 与正文的左边缘对齐。侧栏拉宽时优先为菜单和筛选器保留空间。 */
-  .VPNavBar:not(.home) .wrapper > .container > .title {
-    flex: 0 1 calc(var(--vp-sidebar-width) + 32px);
-    min-width: max-content;
-  }
-  .VPNavBar:not(.home) .content-body {
-    justify-content: flex-start;
-    column-gap: 24px;
-  }
-  .VPNavBar:not(.home) .cann-filter-bar { margin-left: auto; }
-}
-@media (min-width: 1280px) {
-  .VPNavBar:not(.home) .VPNavBarMenu { gap: 30px; }
-}
+.VPNavBar:not(.home) .VPNavBarMenu a.asc-has-dropdown::after { color: #7a8190; }
 
-@media (max-width: 1359px) {
-  .VPNav .VPNavBarMenu { gap: 16px; }
-}
 @media (max-width: 1139px) {
   .VPNav .VPNavBarMenu { display: none; }
   .VPNav .VPNavBarHamburger { display: flex; }
@@ -259,8 +240,7 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
   .Layout .VPDoc { padding-top: 48px; }
 }
 @media (max-width: 540px) {
-  :root { --vp-nav-height: 56px; }
-  .VPNavBar .VPNavBarTitle .title { font-size: 16px; }
+  .VPNavBar .VPNavBarTitle .title { font-size: 16px; font-weight: 500; }
   .VPNavBar .VPNavBarTitle .logo { width: 46px; }
   .VPNavBarTitle .title > span::before { margin-inline: 8px; }
 }
@@ -1387,7 +1367,7 @@ details.custom-block[open] summary {
   transform: rotate(180deg);
 }
 
-/* 收起态：侧边栏滑出左侧，正文占满全宽；导航栏 logo 列不受影响 */
+/* 收起态：侧边栏滑出左侧，正文占满全宽 */
 html.ascend-sb-collapsed .VPSidebar {
   transform: translateX(-100%);
 }

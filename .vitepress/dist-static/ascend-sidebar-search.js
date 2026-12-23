@@ -396,7 +396,7 @@
     collapsed = state;
     localStorage.setItem(C_KEY, state ? '1' : '0');
     if (withAnim) animate();
-    // 不改 --vp-sidebar-width（导航栏 logo 列依赖它），只切类
+    // 只切换折叠状态，保留再次展开时的侧栏宽度
     root.classList.toggle('ascend-sb-collapsed', state);
     if (tab) tab.classList.toggle('collapsed', state);
   }
