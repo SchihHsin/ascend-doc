@@ -66,7 +66,9 @@ dialog.cann-search::backdrop { background: rgb(15 22 43 / 28%); backdrop-filter:
   font-size: 12px; line-height: 20px; color: var(--cs-muted);
 }
 .cs-keys { display: inline-flex; gap: 5px; align-items: center; }
+.cs-keys kbd { width: 20px; height: 20px; padding: 0; }
 .cs-keys kbd:last-child { margin-left: 7px; }
+.cs-keys svg { display: block; width: 13px; height: 13px; stroke-width: 2.25; }
 .cs-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 12px 22px; }
 .cann-search .cs-chip {
   max-width: 100%; padding: 5px 13px; border-radius: 24px; background: var(--cs-soft);

@@ -3,6 +3,9 @@
   'use strict';
   const svg = path => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
   const lens = svg('<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>');
+  const keycap = path => '<kbd>' + svg('<path d="' + path + '"/>') + '</kbd>';
+  const keyHints = keycap('M12 20V4m-7 7 7-7 7 7') + keycap('M12 4v16m-7-7 7 7 7-7') +
+    '选择' + keycap('M20 5v9H4m6-6-6 6 6 6') + '打开';
   const icons = {
     code: svg('<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>'),
     book: svg('<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>'),
@@ -44,7 +47,7 @@
       '<button type="button" class="cs-close" aria-label="关闭搜索"><kbd>Esc</kbd><span>取消</span></button></div>' +
       '<div class="cs-scroll"><div class="cs-suggestions"></div>' +
       '<div class="cs-heading"><span id="cs-status" role="status"></span>' +
-      '<span class="cs-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd>打开</span></div>' +
+      '<span class="cs-keys" aria-hidden="true">' + keyHints + '</span></div>' +
       '<div id="cs-options" role="listbox" aria-labelledby="cs-status"></div>' +
       '<button type="button" class="cs-more" hidden>显示更多结果</button></div>';
     document.body.append(dialog);
