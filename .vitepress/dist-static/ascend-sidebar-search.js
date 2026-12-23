@@ -464,7 +464,7 @@
   }
 
   /* 正文里以 emoji 开头的引用块 → 按 emoji 归到状态色（info/tip/caution/danger）。
-     只加 class，不改正文文字；emoji 由 CSS ::first-letter 藏掉，图标/默认词由 CSS 生成。 */
+     只加 class，不改正文文字；emoji 由 CSS ::first-letter 藏掉，图标由 CSS 生成。 */
   var BQ_MAP = {
     '💡': 'info', '📌': 'info', '🧬': 'info', 'ℹ': 'info', '📖': 'info',
     '✅': 'tip', '🚀': 'tip', '🎯': 'tip', '✨': 'tip',
@@ -483,7 +483,12 @@
       var cls = BQ_MAP[first];
       if (!cls) continue;
       bq.classList.add('bq-' + cls);
-      // emoji 后紧跟 <strong> 视为「配了标题词」；否则用默认词
+      // 预构建包未包含 API 选择指南，链接到 Ascend C 文档中的同名页面。
+      var guide = bq.querySelector('a[href$="/asc_how_to_choose_api.html"]');
+      if (guide && guide.origin === location.origin && guide.pathname === BASE + '/asc_how_to_choose_api.html') {
+        guide.href = 'https://asc.gitcode.com/asc_how_to_choose_api.html';
+      }
+      // 有原文标题时保留原词，风险提示缺少标题时由 CSS 补充等级。
       var hasWord = p.firstElementChild && p.firstElementChild.tagName === 'STRONG';
       if (!hasWord) bq.classList.add('bq-noword');
     }
