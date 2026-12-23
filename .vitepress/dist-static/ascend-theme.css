@@ -178,6 +178,51 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 .VPNav [data-nav="tools"] { --nav-icon: url(navigation/tools.svg); --nav-active: url(navigation/tools-active.svg); }
 .VPNav [data-nav="reference"] { --nav-icon: url(navigation/reference.svg); --nav-active: url(navigation/reference-active.svg); }
 
+/* 文档内页只突出当前栏目。高度同步给正文、侧栏、搜索框和锚点。 */
+@media (width < 1920px) {
+  :root:has(.VPNavBar:not(.home)) { --vp-nav-height: 56px; }
+}
+.VPNavBar:not(.home) { box-shadow: 0 1px 0 #e0e3ea; }
+.VPNavBar:not(.home).screen-open { z-index: 1; }
+.VPNav:has(.VPNavBar:not(.home)) a[data-nav] {
+  color: #50586a;
+  font-weight: 400;
+}
+.VPNav:has(.VPNavBar:not(.home)) a[data-nav]:not([aria-current])::before { display: none; }
+.VPNav:has(.VPNavBar:not(.home)) a[data-nav]:is(:hover, :focus-visible, [aria-expanded="true"], [aria-current]) {
+  color: #222939;
+}
+.VPNav:has(.VPNavBar:not(.home)) a[aria-current] { font-weight: 600; }
+.VPNav:has(.VPNavBar:not(.home)) a[aria-current]::before {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+}
+.VPNavBar:not(.home) .VPNavBarMenu a.asc-has-dropdown::after {
+  width: 6px;
+  height: 6px;
+  margin-left: 7px;
+  color: #7a8190;
+}
+@media (min-width: 541px) {
+  .VPNavBar:not(.home) .VPNavBarTitle .title { font-size: 18px; font-weight: 550; }
+}
+@media (min-width: 1140px) {
+  /* 与正文的左边缘对齐。侧栏拉宽时优先为菜单和筛选器保留空间。 */
+  .VPNavBar:not(.home) .wrapper > .container > .title {
+    flex: 0 1 calc(var(--vp-sidebar-width) + 32px);
+    min-width: max-content;
+  }
+  .VPNavBar:not(.home) .content-body {
+    justify-content: flex-start;
+    column-gap: 24px;
+  }
+  .VPNavBar:not(.home) .cann-filter-bar { margin-left: auto; }
+}
+@media (min-width: 1280px) {
+  .VPNavBar:not(.home) .VPNavBarMenu { gap: 30px; }
+}
+
 @media (max-width: 1359px) {
   .VPNav .VPNavBarMenu { gap: 16px; }
 }
@@ -232,7 +277,7 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
   background-color: #ffffff !important;
   background-image: linear-gradient(90deg, rgba(10, 89, 247, .03), rgba(10, 203, 247, .03)) !important;
   border-right: 1px solid rgba(0, 0, 0, .1) !important;
-  padding-top: 52px !important;
+  padding-top: calc(var(--vp-nav-height) - 12px) !important;
 }
 
 /* Section headers */
@@ -1084,7 +1129,7 @@ details.custom-block[open] summary {
    JS 负责在无侧边栏的页面移除此元素，CSS 只负责样式 */
 #ascend-sidebar-search {
   position: fixed;
-  top: calc(var(--vp-nav-height, 64px) + 12px);
+  top: calc(var(--vp-nav-height, 64px) + 16px);
   left: var(--ascend-sb-offset);
   width: calc(var(--vp-sidebar-width, 256px) - 64px);
   z-index: 40;
@@ -1186,6 +1231,21 @@ details.custom-block[open] summary {
   transition: border-color .15s;
 }
 
+.VPNavBar:not(.home) .filter-select {
+  height: 30px;
+  font-size: 13px;
+  background-color: #fff;
+}
+.VPNavBar:not(.home) .filter-select:not(:hover, :focus) { border-color: #dfe2e9; }
+.VPNavBar:not(.home) .cann-filter-bar::after {
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-color: #676e80;
+}
+@media (min-width: 960px) {
+  .VPNavBar:not(.home) .filter-select { width: 122px; padding: 0 24px 0 12px; }
+}
 .filter-select:hover {
   border-color: #1d2129;
 }
@@ -1906,6 +1966,7 @@ html.ascend-sb-animating #ascend-sb-tab {
     padding-right: 0 !important;
   }
   .VPDoc .container {
+    padding-top: 6px;
     justify-content: flex-start !important;
   }
   .VPDoc.has-aside .content-container {

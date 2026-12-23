@@ -575,7 +575,7 @@
     });
   }
 
-  function position(doc, h1) {
+  function position(h1) {
     // 与 H1 底色卡片（banner）左对齐：banner 即 h1 元素（含负边距外扩），用它的 rect
     var hr = h1.getBoundingClientRect();
     var sx = window.scrollX || window.pageXOffset || 0;
@@ -585,9 +585,22 @@
     el.style.top = (hr.top + sy - el.offsetHeight - 8) + 'px';
   }
 
+  // 侧栏拖拽、折叠只改变内容区宽度，不触发 window.resize。
+  var layout = null;
+  var layoutObserver = new ResizeObserver(function () {
+    var h1 = layout && layout.querySelector('.vp-doc h1');
+    if (el && h1) position(h1);
+  });
+
   function build() {
     var doc = document.querySelector('.vp-doc');
     var h1 = doc && doc.querySelector('h1');
+    var nextLayout = h1 && doc.closest('.VPDoc');
+    if (layout !== nextLayout) {
+      layoutObserver.disconnect();
+      layout = nextLayout;
+      if (layout) layoutObserver.observe(layout);
+    }
     var isHome = !!document.querySelector('.VPHome');
     if (!doc || !h1 || isHome) {
       if (el) el.style.display = 'none';
@@ -608,7 +621,7 @@
       fill(items);
     }
     el.style.display = 'flex';
-    position(doc, h1);
+    position(h1);
   }
 
   [0, 100, 300, 600, 1000, 1500, 2200].forEach(function (ms) {
