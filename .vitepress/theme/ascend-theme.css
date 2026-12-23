@@ -49,7 +49,10 @@
     'Courier New', monospace;
 
   /* Nav */
-  --vp-nav-height: 56px;
+  --vp-nav-height: 48px;
+  --nav-name-size: 18px;
+  --nav-icon-size: 16px;
+  --nav-icon-gap: 6px;
   --vp-nav-bg-color: #ffffff;
   --vp-nav-screen-bg-color: #ffffff;
 
@@ -94,7 +97,12 @@
 
 /* ── 3. CANN navigation ── */
 @media (min-width: 1920px) {
-  :root { --vp-nav-height: 64px; }
+  :root {
+    --vp-nav-height: 64px;
+    --nav-name-size: 20px;
+    --nav-icon-size: 18px;
+    --nav-icon-gap: 8px;
+  }
 }
 .VPNav {
   --nav-ink: #3b3e55;
@@ -122,7 +130,7 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
   display: flex;
   align-items: center;
   color: #000;
-  font: 550 18px/28px var(--nav-font);
+  font: 550 var(--nav-name-size)/28px var(--nav-font);
   letter-spacing: normal;
   border: none;
 }
@@ -158,9 +166,9 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 .VPNav a[data-nav]::before {
   content: "";
   flex: none;
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
+  width: var(--nav-icon-size);
+  height: var(--nav-icon-size);
+  margin-right: var(--nav-icon-gap);
   background: var(--nav-icon) center / contain no-repeat;
 }
 .VPNav a[data-nav]:is(:hover, :focus-visible, [aria-current], [aria-expanded="true"])::before {
@@ -177,11 +185,6 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 }
 .VPNav .VPNavBarMenu a[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 .VPNavScreenMenu a[aria-current] { background-color: #f6f7fb; }
-.VPNav:has(.VPNavBar.home) .VPNavScreenMenu a[data-nav]::before {
-  width: 18px;
-  height: 18px;
-  margin-right: 8px;
-}
 .VPNav .VPNavScreenAppearance { display: none !important; }
 .VPNav [data-nav="home"] { --nav-icon: url(navigation/home.svg); --nav-active: url(navigation/home-active.svg); }
 .VPNav [data-nav="ops"] { --nav-icon: url(navigation/ops.svg); --nav-active: url(navigation/ops-active.svg); }
@@ -193,7 +196,8 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 .VPNav [data-nav="reference"] { --nav-icon: url(navigation/reference.svg); --nav-active: url(navigation/reference-active.svg); }
 
 /* 正文页仅显示当前栏目图标，桌面保留图标占位，避免切换页面时文字移位。 */
-.VPNavBar:not(.home) { box-shadow: 0 1px 0 #e0e3ea; }
+.VPNavBar:not(.home),
+html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
 .VPNavBar:not(.home).screen-open { z-index: 1; }
 .VPNav:has(.VPNavBar:not(.home)) a[data-nav] {
   color: #50586a;
@@ -240,7 +244,7 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
   .Layout .VPDoc { padding-top: 48px; }
 }
 @media (max-width: 540px) {
-  .VPNavBar .VPNavBarTitle .title { font-size: 16px; font-weight: 500; }
+  .VPNav .VPNavBar > .wrapper { padding-left: 12px !important; }
   .VPNavBar .VPNavBarTitle .logo { width: 46px; }
   .VPNavBarTitle .title > span::before { margin-inline: 8px; }
 }
@@ -1212,13 +1216,11 @@ details.custom-block[open] summary {
 }
 
 .VPNavBar:not(.home) .filter-select {
-  height: 30px;
   font-size: 13px;
   background-color: #fff;
 }
 .VPNavBar:not(.home) .filter-select:not(:hover, :focus) { border-color: #dfe2e9; }
 .VPNavBar:not(.home) .cann-filter-bar::after {
-  top: 10px;
   width: 6px;
   height: 6px;
   border-color: #676e80;
