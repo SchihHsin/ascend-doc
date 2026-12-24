@@ -1,6 +1,6 @@
 // VitePress indexes sections. Show the strongest matching section of each page once.
-const normalize = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
-let records, terms, previews;
+const normalize = value => value.normalize('NFKC').toLowerCase().replace(/ascend\s*c\b/g, 'ascendc').replace(/\s+/g, ' ').trim();
+let records, terms, previews, details;
 async function load() {
   const response = await fetch('search-data.json' + location.search);
   if (!response.ok) throw new Error('Missing search metadata');
@@ -9,6 +9,7 @@ async function load() {
   const index = JSON.parse(source.default);
   if (index.fieldIds.text !== 2) throw new Error('Unsupported VitePress search format');
   previews = data.previews;
+  details = data.details;
   terms = index.index;
   records = Object.entries(index.documentIds).map(([id, href]) => {
     const {title, titles} = index.storedFields[id];
@@ -37,7 +38,7 @@ function search(raw, categories) {
     const aliasMatch = items.some(i => words.every(w => normalize(i.title + ' ' + i.keywords).includes(w)) && !i.href?.startsWith('/'));
     if (categoryMatch || aliasMatch) {
       add(group, categoryMatch ? 200 : 40, {
-        title: cat.title, href: group, type: '文档栏目', icon: 'grid', color: '#785ad8',
+        title: cat.title, href: group, type: '文档栏目', icon: 'grid',
         desc: items.map(i => i.title).join(' · ')
       });
     }
@@ -81,22 +82,44 @@ function search(raw, categories) {
     const breadcrumb = r.path.split('/').slice(2, -1).join(' › ');
     add(r.path, score, {
       title, href: r.href, type: r.type, desc: snippet || breadcrumb,
-      icon: r.api ? 'code' : 'book', color: r.api ? '#496bd8' : '#098a82'
+      icon: r.api ? 'code' : 'book'
     });
   }
-  return [...matches.values()].sort((a, b) => b.score - a.score).map(result => result.item);
+  const results = [...matches.values()];
+  for (const entry of results) {
+    const title = normalize(entry.item.title);
+    entry.item.group = title === query ? 0 : title.includes(query) ? 1 : 2;
+  }
+  return results.sort((a, b) => a.item.group - b.item.group || b.score - a.score).map(result => result.item);
 }
 
-let ready, lastQuery, results;
+function preview(item) {
+  const path = item.href.split('#')[0];
+  const folders = path.split('/').slice(2, -1).map(part => part.replaceAll('-', ' ').replace(/^(Memory|Reg)(?=[一-龥])/, '$1 '));
+  const context = folders.find(part => /^(Memory|Reg) /.test(part)) ||
+    folders.filter(part => !item.title.includes(part)).at(-1);
+  const [chapters, signature, children] = details[path] || [];
+  const desc = item.desc.replace(/[，。]?计算公式如下[：:]?$/, '').trim();
+  const icon = item.title === '性能调优' ? 'gauge' : item.title === 'HCCL 通信类' ? 'network' : item.icon;
+  return {...item, icon, desc, context, breadcrumb: folders.join(' › '), chapters, signature, children};
+}
+
+let ready, lastQuery, results, lastCategories;
 self.onmessage = async ({data}) => {
-  const {id, query, categories, offset, limit} = data;
+  const {id, query, categories, offset, limit, filter} = data;
   try {
     await (ready ||= load());
-    if (!offset || lastQuery !== query) {
+    if (lastQuery !== query || lastCategories !== categories.length) {
       results = search(query, categories);
       lastQuery = query;
+      lastCategories = categories.length;
     }
-    self.postMessage({id, total: results.length, items: results.slice(offset, offset + limit)});
+    const list = filter ? results.filter(item => item.href.startsWith('/' + filter + '/')) : results;
+    const items = list.slice(offset, offset + limit).map(preview);
+    const spellings = !results.length && /^[a-z0-9_]{4,40}$/i.test(query)
+      ? records.filter(r => !r.titles.length && Math.abs(query.length - r.title.length) <= 1).map(r => r.title)
+      : [];
+    self.postMessage({id, total: list.length, items, hasOther: results.length > 0, spellings});
   } catch (error) {
     ready = null;
     self.postMessage({id, error: error.message});

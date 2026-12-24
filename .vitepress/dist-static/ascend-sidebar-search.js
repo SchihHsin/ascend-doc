@@ -378,7 +378,7 @@
   var workerUrl = BASE + '/navigation/docs-search-worker.js' + new URL(document.currentScript.src).search;
   var worker, nextId = 0;
   var requests = new Map();
-  function searchDocs(query, offset, limit) {
+  function searchDocs(query, offset, limit, filter) {
     return new Promise(function (resolve, reject) {
       if (!worker) {
         worker = new Worker(workerUrl, { type: 'module' });
@@ -400,19 +400,20 @@
       }
       var id = ++nextId;
       requests.set(id, { resolve: resolve, reject: reject });
-      worker.postMessage({ id: id, query: query, offset: offset, limit: limit, categories: NAV_CATS || [] });
+      worker.postMessage({ id: id, query: query, offset: offset, limit: limit, filter: filter, categories: NAV_CATS || [] });
     });
   }
   var docsSearch = window.createCannSearch({
-    site: 'docs', placeholder: '搜索文档、API 或章节', delay: 100,
+    site: 'docs', placeholder: '搜索文档、API 或章节', delay: 100, preview: true,
+    filters: {api: 'API', guide: '指南'},
     keywords: ['Ascend C', 'HCCL', '通信库', 'SIMD', '性能调优', 'DataCopy'],
     heading: '常用文档',
     shortcuts: function () {
       return [
-        { title: 'Ascend C 概述与学习路径', type: '入门教程', href: BASE + '/guide/入门教程/Ascend-C概述与学习路径.html', icon: 'book', color: '#098a82' },
+        { title: 'Ascend C 概述与学习路径', type: '入门教程', href: BASE + '/guide/入门教程/Ascend-C概述与学习路径.html', icon: 'book' },
         { title: 'Ascend C API 列表', type: 'API 参考', href: BASE + '/api/Ascend-C-API列表.html', icon: 'code' },
-        { title: 'HCCL 通信类', type: '通信库', href: BASE + '/api/SIMD-API/高阶API/HCCL通信类/HCCL通信类.html', icon: 'grid', color: '#785ad8' },
-        { title: '性能调优', type: '编程指南', href: BASE + '/guide/编程指南/调试调优/性能调优.html', icon: 'book', color: '#098a82' }
+        { title: 'HCCL 通信类', type: '通信库', href: BASE + '/api/SIMD-API/高阶API/HCCL通信类/HCCL通信类.html', icon: 'network' },
+        { title: '性能调优', type: '编程指南', href: BASE + '/guide/编程指南/调试调优/性能调优.html', icon: 'gauge' }
       ];
     },
     search: searchDocs,
