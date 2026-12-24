@@ -256,7 +256,11 @@
       h1?.remove();
       if (!body.childElementCount) throw new Error('Empty document');
       const links = [...body.querySelectorAll('a[href]')];
-      if (links.length && [...body.children].every(n => n.matches('ul,ol'))) {
+      const withoutLinks = body.cloneNode(true);
+      withoutLinks.querySelectorAll('a').forEach(link => link.remove());
+      const directoryOnly = links.length && [...body.children].every(n => n.matches('ul,ol')) &&
+        !withoutLinks.textContent.trim() && !withoutLinks.querySelector('img,pre,table');
+      if (directoryOnly) {
         const directory = node('div', 'cs-directory');
         for (const link of links) {
           const row = articleLink(link.textContent.trim(), link.href);

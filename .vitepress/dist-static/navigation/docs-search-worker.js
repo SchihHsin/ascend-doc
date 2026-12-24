@@ -30,6 +30,8 @@ function search(raw, categories) {
   const words = [...new Set(query.split(' '))];
   const matches = new Map();
   function add(path, score, item) {
+    // Link-only document directories are useful for browsing, not reading search results.
+    if (path.startsWith('/#cat-') || directories[path.split('#')[0]]) return;
     if (!matches.has(path) || matches.get(path).score < score) matches.set(path, {score, item});
   }
   for (const cat of categories) {
@@ -90,6 +92,9 @@ function search(raw, categories) {
   for (const entry of results) {
     const title = normalize(entry.item.title);
     entry.item.group = title === query ? 0 : title.includes(query) ? 1 : 2;
+    // An overview whose title directly names the topic is a useful starting point
+    // when the broader subject otherwise matches many specific interfaces.
+    if (['使用说明', '简介', '概述', '介绍'].some(suffix => title === query + suffix)) entry.score += 80;
   }
   return results.sort((a, b) => a.item.group - b.item.group || b.score - a.score).map(result => result.item);
 }
@@ -122,7 +127,7 @@ self.onmessage = async ({data}) => {
     const list = filter ? results.filter(item => item.href.startsWith('/' + filter + '/')) : results;
     const items = list.slice(offset, offset + limit).map(preview);
     const spellings = !results.length && /^[a-z0-9_]{4,40}$/i.test(query)
-      ? records.filter(r => !r.titles.length && Math.abs(query.length - r.title.length) <= 1).map(r => r.title)
+      ? records.filter(r => !r.titles.length && !directories[r.path] && Math.abs(query.length - r.title.length) <= 1).map(r => r.title)
       : [];
     self.postMessage({id, total: list.length, items, hasOther: results.length > 0, spellings});
   } catch (error) {
