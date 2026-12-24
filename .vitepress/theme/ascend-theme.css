@@ -61,10 +61,9 @@
   --vp-nav-screen-bg-color: #ffffff;
 
   /* Sidebar */
-  --vp-sidebar-width: 256px;
   --vp-sidebar-bg-color: #eeeeff;
-  /* 宽屏时侧边栏内容随居中布局右移的偏移量（与 VitePress ≥1440px 规则一致） */
-  --ascend-sb-offset: max(32px, calc((100vw - (var(--vp-layout-max-width, 1440px) - 64px)) / 2));
+  --doc-font: "Helvetica Neue", Helvetica, "PingFang SC", "PingFang TC", "PingFang HK",
+    -apple-system, var(--vp-font-family-base);
 
   /* Code — neutral, no red */
   --vp-code-block-bg: #f6f7f8;
@@ -277,7 +276,6 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
   .Layout .VPNav { position: sticky; }
   .Layout .VPNav:has(.VPNavBar.home) { position: fixed; }
   .Layout .VPLocalNav { top: var(--vp-nav-height); }
-  body #ascend-sb-tab, body #ascend-sb-resizer { display: none !important; }
   .Layout .VPNav .cann-filter-bar { margin-left: 0; }
   .Layout .VPNav .filter-select { width: 114px; padding: 0 20px 0 10px; font-size: 13px; }
   .Layout .VPNav .cann-filter-bar::after { right: 10px; }
@@ -295,29 +293,49 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
   background-color: #ffffff !important;
   background-image: linear-gradient(90deg, rgba(10, 89, 247, .03), rgba(10, 203, 247, .03)) !important;
   border-right: 1px solid rgba(0, 0, 0, .1) !important;
-  padding-top: calc(var(--vp-nav-height) - 12px) !important;
+  font-family: var(--doc-font);
 }
-
-/* Section headers */
-.VPSidebarItem.level-0 > .item > .text {
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--vp-c-text-1) !important;
-  padding: 6px 0 !important;
-}
-
-/* 顶层 section 之间不要横线 */
-.VPSidebarItem.level-0 {
-  border-top: none !important;
-  padding-top: 0;
-  margin-top: 2px;
-}
-/* VitePress 用 .group + .group 的 border-top 分隔组，去掉 */
+.VPSidebar .group,
 .VPSidebar .group + .group {
-  border-top: none !important;
-  padding-top: 0 !important;
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+.VPSidebar .group .VPSidebarItem.level-0 {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.VPSidebarItem > .item {
+  align-items: center;
+  padding: 4px 4px 4px 20px;
+  margin-bottom: 1px;
+}
+.VPSidebarItem > .item .link {
+  min-width: 0;
+}
+.VPSidebar .VPSidebarItem > .item .text {
+  min-width: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--vp-c-text-1);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.VPSidebar .VPSidebarItem.has-active > .item .text {
+  font-weight: 600;
+}
+@media (max-width: 840px) {
+  .VPSidebar .VPSidebarItem.is-link > .item .text {
+    font-size: 12px;
+    line-height: 18px;
+  }
 }
 
 /* Caret —— 移到文字前面（绝对定位，竖直居中），文字缩进统一 */
@@ -332,46 +350,16 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
   color: var(--vp-c-text-3) !important;
 }
 
-/* 所有 item 文字统一缩进，左侧 22px 留给 caret */
-.VPSidebarItem > .item {
-  padding-left: 22px !important;
+.VPSidebar .VPSidebarItem .caret-icon { font-size: 14px; }
+.VPSidebar .VPSidebarItem > .item:hover .text { color: var(--vp-c-brand-1); }
+
+.VPSidebarItem.is-active > .item {
+  background: rgba(10, 89, 247, .12);
+  border-radius: 6px;
 }
-
-/* Links */
-.VPSidebarItem .link {
-  font-size: 13.5px;
-  color: var(--vp-c-text-2) !important;
-  transition: color .12s;
-}
-
-.VPSidebarItem .link:hover .text {
-  color: var(--vp-c-text-1) !important;
-}
-
-/* === 激活态 ===
-   VitePress 的 scoped CSS 选择器带 [data-v-xxx] 属性权重很高，
-   用多个等价选择器全覆盖 + !important */
-
-/* 激活行底色 + 圆角 */
-.VPSidebarItem.is-active > .item,
-.VPSidebarItem.level-0.is-active > .item,
-.VPSidebarItem.level-1.is-active > .item,
-.VPSidebarItem.level-2.is-active > .item,
-.VPSidebarItem.level-3.is-active > .item,
-.VPSidebarItem.level-4.is-active > .item {
-  background: rgba(10, 89, 247, .12) !important;
-  border-radius: 6px !important;
-}
-
-/* 激活文字黑色加粗 — 覆盖 VitePress .level-N.is-active>.item .link>.text{color:brand-1} */
-.VPSidebarItem.is-active .text,
-.VPSidebarItem.level-0.is-active > .item .text,
-.VPSidebarItem.level-1.is-active > .item .text,
-.VPSidebarItem.level-2.is-active > .item .text,
-.VPSidebarItem.level-3.is-active > .item .text,
-.VPSidebarItem.level-4.is-active > .item .text {
+.VPSidebar .VPSidebarItem.is-active > .item .text {
   color: #1d2129 !important;
-  font-weight: 700 !important;
+  font-weight: 600;
 }
 
 /* indicator 蓝色竖线：透明化 */
@@ -386,34 +374,32 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
 /* 2nd 级分组（level-0 的子项）不显示竖线 */
 .VPSidebarItem.level-0 > .items {
   border-left: none !important;
-  padding-left: 14px !important;
+  padding-left: 20px !important;
   margin-left: 0 !important;
 }
 
 /* 3rd 级及更深分组显示竖线；竖线与 caret 之间留间距（不穿插） */
-.VPSidebarItem.level-1 > .items,
-.VPSidebarItem.level-2 > .items,
-.VPSidebarItem.level-3 > .items,
-.VPSidebarItem.level-4 > .items {
-  border-left: 1px solid rgba(0, 0, 0, .12) !important;
-  padding-left: 12px !important;
-  margin-left: 10px !important;
+.VPSidebarItem:not(.level-0) > .items {
+  border-left: 1px solid rgba(0, 0, 0, .12);
+  padding-left: 11px !important;
+  margin-left: 8px;
 }
-
 
 /* ── 5. ARTICLE CONTENT ── */
 .vp-doc {
-  font-family: var(--vp-font-family-base);
+  font-family: var(--doc-font);
   color: var(--vp-c-text-1);
-  line-height: 1.75;
-  font-size: 14px;
+  line-height: var(--doc-leading);
+  font-size: var(--doc-size);
+  overflow-wrap: anywhere;
 }
 
 .vp-doc h1 {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: var(--doc-h1);
+  line-height: var(--doc-h1-line);
+  font-weight: 600;
   color: #1d2129;
-  letter-spacing: -.01em;
+  letter-spacing: normal;
   /* H1 banner: weakened glass asset over layered mirrored gradients */
   background-color: #F9FAFB;
   background-image:
@@ -422,46 +408,43 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
     radial-gradient(ellipse 620px 240px at 100% 0%, #D0DBFF 0%, #ECFBFF 34%, #FBFBFC 68%, #F9FAFB 100%);
   background-repeat: no-repeat, no-repeat, no-repeat;
   background-position: right 8px center, center, center;
-  background-size: auto 100%, auto, auto;
-  margin: -32px -24px 32px;
-  padding: 36px 280px 36px 32px;
-  min-height: 90px;
-  display: flex;
-  align-items: center;
+  background-size: min(30%, 230px) auto, auto, auto;
+  margin: -32px calc(-1 * var(--doc-inset)) 24px;
+  padding: var(--doc-title-pad) min(33%, 256px) var(--doc-title-pad) var(--doc-inset);
   border-bottom: none;
   border-radius: 12px;
 }
 
 .vp-doc h2 {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: var(--doc-h2);
+  line-height: var(--doc-h2-line);
+  font-weight: 600;
   color: #1d2129;
-  border-bottom: 1px solid #e5e5e9;
-  padding-bottom: 8px;
-  margin-top: 40px;
-  margin-bottom: 16px;
-  letter-spacing: -.01em;
+  border-top: 0;
+  padding-top: 0;
+  margin: 24px 0 var(--doc-heading-gap);
+  letter-spacing: normal;
 }
 
 .vp-doc h3 {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--doc-h3);
+  line-height: var(--doc-h3-line);
+  font-weight: 600;
   color: #1d2129;
-  margin-top: 28px;
-  margin-bottom: 10px;
+  margin: 20px 0 8px;
 }
 
 .vp-doc h4 {
   font-size: 14px;
+  line-height: 22px;
   font-weight: 600;
   color: #1d2129;
-  margin-top: 20px;
-  margin-bottom: 8px;
+  margin: 20px 0 8px;
 }
 
 .vp-doc p {
-  margin: 12px 0;
-  line-height: 1.8;
+  margin: 8px 0;
+  line-height: inherit;
 }
 
 /* Links — brand blue #0A59F7 */
@@ -489,6 +472,21 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
 }
 
 /* ── 6. TABLES ── */
+.vp-doc .doc-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 16px 0;
+  overscroll-behavior-x: contain;
+}
+.vp-doc .doc-table-scroll > table { margin: 0; }
+.vp-doc .doc-table-scroll :is(th, td) {
+  min-width: 5.5em;
+  font-size: inherit;
+  line-height: var(--doc-leading);
+}
+@media (max-width: 1200px) {
+  .vp-doc .doc-table-scroll :is(th, td) { padding: 8px 10px; }
+}
 .vp-doc table {
   display: table;
   width: 100%;
@@ -499,7 +497,7 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
   border-radius: 12px;
   overflow: hidden;
   margin: 16px 0;
-  font-size: 13.5px;
+  font-size: var(--doc-size);
 }
 
 .vp-doc thead { background: transparent; }
@@ -514,7 +512,7 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
 .vp-doc th {
   font-weight: 600;
   color: #1d2129;
-  font-size: 13px;
+  font-size: inherit;
   padding: 10px 16px;
   text-align: left;
   background: transparent;
@@ -633,8 +631,8 @@ details.custom-block[open] summary {
   background-color: color-mix(in srgb, var(--alert-color) 5%, transparent);
   margin: 8px 0;
   padding: 10px 16px 10px 42px;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--doc-size);
+  line-height: var(--doc-leading);
   color: var(--vp-c-text-1);
   overflow-wrap: anywhere;
 }
@@ -728,7 +726,7 @@ details.custom-block[open] summary {
 
 .vp-doc li {
   margin: 4px 0;
-  line-height: 1.8;
+  line-height: inherit;
 }
 
 .vp-doc li::marker {
@@ -860,10 +858,6 @@ details.custom-block[open] summary {
 
 /* ── 13. CONTENT OUTLINE (右侧本页内容) ── */
 
-/* 正文宽度：VitePress 默认 688px 偏窄，参考 hiascend 文档放宽 */
-.VPDoc.has-aside .content-container {
-  max-width: 860px !important;
-}
 .VPDocAside {
   padding: 0;
 }
@@ -875,7 +869,7 @@ details.custom-block[open] summary {
   border: none !important;
   border-radius: 8px !important;
   padding: 14px 16px !important;
-  margin-top: -12px !important;
+  margin-top: -6px !important;
 }
 
 /* 隐藏 TOC 默认浮动指示条 */
@@ -1027,7 +1021,6 @@ details.custom-block[open] summary {
 
 /* ── 16. Global document search ── */
 .VPNavBarSearch { display: none !important; }
-.VPSidebar .nav { padding-top: 12px !important; }
 #ascend-nav-search {
   display: inline-flex;
   align-items: center;
@@ -1191,12 +1184,13 @@ details.custom-block[open] summary {
 #ascend-sb-resizer {
   position: fixed;
   top: var(--vp-nav-height, 64px);
-  left: calc(var(--ascend-page-pad, 32px) + var(--vp-sidebar-width, 256px));
+  left: var(--doc-divider);
   width: 8px;
   margin-left: -4px;
   height: calc(100vh - var(--vp-nav-height, 64px));
   z-index: 45;
   cursor: col-resize;
+  touch-action: none;
 }
 #ascend-sb-resizer::after {
   content: '';
@@ -1216,7 +1210,7 @@ details.custom-block[open] summary {
 #ascend-sb-tab {
   position: fixed;
   top: 50%;
-  left: calc(var(--ascend-page-pad, 32px) + var(--vp-sidebar-width, 256px));
+  left: var(--doc-divider);
   transform: translate(-50%, -50%);
   width: 16px;
   height: 46px;
@@ -1246,29 +1240,22 @@ details.custom-block[open] summary {
   transform: rotate(180deg);
 }
 
-/* 收起态：侧边栏滑出左侧，正文占满全宽 */
-html.ascend-sb-collapsed .VPSidebar {
-  transform: translateX(-100%);
+/* 桌面收起不影响窄屏的原生目录抽屉。 */
+@media (min-width: 841px) {
+  html.ascend-sb-collapsed .VPSidebar {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+  html.ascend-sb-collapsed .VPContent.has-sidebar {
+    padding-left: var(--doc-edge) !important;
+  }
+  html.ascend-sb-collapsed #ascend-sb-resizer { display: none; }
+  html.ascend-sb-collapsed #ascend-sb-tab { left: 11px; }
 }
-html.ascend-sb-collapsed .VPContent.has-sidebar {
-  padding-left: 0 !important;
-}
-html.ascend-sb-collapsed #ascend-sb-resizer {
-  display: none;
-}
-html.ascend-sb-collapsed #ascend-sb-tab {
-  left: 11px;
-}
-
-/* 收起/展开切换动画（拖拽时不加 transition 避免卡顿） */
-html.ascend-sb-animating .VPSidebar {
-  transition: transform .26s ease, width .26s ease;
-}
-html.ascend-sb-animating .VPContent {
-  transition: padding-left .26s ease;
-}
-html.ascend-sb-animating #ascend-sb-tab {
-  transition: left .26s ease;
+@media (min-width: 841px) and (prefers-reduced-motion: no-preference) {
+  html.ascend-sb-animating .VPSidebar { transition: transform .26s ease, visibility .26s; }
+  html.ascend-sb-animating .VPContent { transition: padding-left .26s ease; }
+  html.ascend-sb-animating #ascend-sb-tab { transition: left .26s ease; }
 }
 
 /* ── 23. BACK TO TOP FAB ── */
@@ -1319,10 +1306,15 @@ html.ascend-sb-animating #ascend-sb-tab {
   flex-wrap: nowrap;
   overflow: hidden;
   gap: 7px;
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: var(--doc-crumb-size);
+  line-height: var(--doc-crumb-line);
   color: #86909c;
 }
+.ascend-breadcrumb .crumb:not(.crumb-home) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ascend-breadcrumb .crumb-home { flex: none; }
 .ascend-breadcrumb .crumb {
   color: #4e5969;
   text-decoration: none;
@@ -1791,76 +1783,137 @@ html.ascend-sb-animating #ascend-sb-tab {
   .abh-hero-title { font-size: 24px; }
 }
 
-/* ==========================================================================
-   文档页宽屏布局：对齐 hiascend 文档（侧栏/正文/TOC 随屏幕变化）
-   ========================================================================== */
-:root {
-  --ascend-page-pad: 32px;
-  --ascend-content-max: 688px;
-  --ascend-aside-width: 224px;
-  --ascend-sb-offset: 32px;
-}
-@media (min-width: 960px) and (max-width: 1279px) {
-  :root {
-    --ascend-page-pad: 20px;
-    --ascend-content-max: 650px;
-    --ascend-sb-offset: 20px;
-  }
-}
-@media (min-width: 1280px) and (max-width: 1439px) {
-  :root {
-    --ascend-page-pad: 40px;
-    --ascend-content-max: 700px;
-    --ascend-aside-width: 180px;
-    --ascend-sb-offset: 40px;
-  }
-}
-@media (min-width: 1440px) and (max-width: 1759px) {
-  :root {
-    --ascend-page-pad: 40px;
-    --ascend-content-max: 820px;
-    --ascend-aside-width: 224px;
-    --ascend-sb-offset: 40px;
-  }
-}
-@media (min-width: 1760px) {
-  :root {
-    --ascend-page-pad: 60px;
-    --ascend-content-max: 1100px;
-    --ascend-aside-width: 272px;
-    --ascend-sb-offset: 60px;
-  }
-}
+/* 保持首页与正文页共用的顶栏边距，文档栅格单独计算。 */
+:root { --ascend-page-pad: 32px; }
+@media (min-width: 960px)  { :root { --ascend-page-pad: 20px; } }
+@media (min-width: 1280px) { :root { --ascend-page-pad: 40px; } }
+@media (min-width: 1760px) { :root { --ascend-page-pad: 60px; } }
 
-@media (min-width: 960px) {
-  /* 页面整体：左右留白 + 固定侧栏，取消 VitePress ≥1440 的居中偏移 */
-  .VPContent.has-sidebar {
-    padding-left: calc(var(--ascend-page-pad) + var(--vp-sidebar-width)) !important;
-    padding-right: var(--ascend-page-pad) !important;
+.Layout .VPDoc.has-sidebar .content-container { max-width: none; }
+
+/* 昇腾社区文档：≤840 抽屉，841–1200 左 3/12，1201–1440 左 5/24，
+   其余桌面左 4/24。右侧大纲占 4/24，超宽屏将 1920px 画布居中。 */
+:root {
+  --doc-edge: 24px;
+  --doc-inset: 12px;
+  --doc-title-pad: 16px;
+  --doc-size: 12px;
+  --doc-leading: 18px;
+  --doc-h1: 18px;
+  --doc-h1-line: 26px;
+  --doc-h2: 16px;
+  --doc-h2-line: 24px;
+  --doc-h3: 14px;
+  --doc-h3-line: 22px;
+  --doc-heading-gap: 8px;
+  --doc-crumb-size: 12px;
+  --doc-crumb-line: 18px;
+}
+@media (min-width: 601px) {
+  :root { --doc-edge: 32px; }
+}
+@media (max-width: 840px) {
+  body #ascend-sb-tab, body #ascend-sb-resizer { display: none; }
+  .Layout .VPDoc.has-sidebar { padding-inline: var(--doc-edge); }
+  .Layout .VPLocalNav .menu, .Layout .VPLocalNav .VPOutlineDropdown { padding-inline: var(--doc-edge); }
+  .Layout .VPSidebar { padding: 24px 16px 48px var(--doc-edge); }
+  .ascend-breadcrumb { gap: 4px; }
+  .ascend-breadcrumb .crumb:not(.current):not(.crumb-home):not(:nth-last-child(3)),
+  .ascend-breadcrumb .crumb-sep:not(:nth-last-child(2)):not(:nth-last-child(4)) { display: none; }
+}
+@media (min-width: 841px) {
+  :root {
+    --doc-h1: 20px;
+    --doc-h1-line: 28px;
+    --doc-title-pad: 20px;
+    --doc-grid: min(100vw, 1920px);
+    --doc-unit: calc((var(--doc-grid) - 64px + 16px) / 12);
+    --doc-auto: calc(3 * var(--doc-unit) - 16px);
+    --doc-tree-pad: 8px;
+    --doc-gap: 24px;
+    --doc-right: 60px;
+    --doc-limit: min(480px, calc(100vw - 2 * var(--doc-edge) - var(--doc-gap) - var(--doc-right) - 400px));
+    --vp-sidebar-width: clamp(var(--doc-auto), var(--doc-manual, var(--doc-auto)), var(--doc-limit));
+    --doc-divider: calc(var(--doc-edge) + var(--vp-sidebar-width) + 1px);
+    --doc-left: calc(var(--doc-edge) + var(--vp-sidebar-width) + var(--doc-gap));
   }
-  .VPSidebar {
-    width: calc(var(--ascend-page-pad) + var(--vp-sidebar-width)) !important;
-    padding-left: var(--ascend-page-pad) !important;
-    padding-right: 16px !important;
+  .Layout .VPSidebar {
+    top: var(--vp-nav-height);
+    z-index: 25;
+    width: var(--doc-divider);
+    max-width: none;
+    padding: 16px var(--doc-tree-pad) 48px var(--doc-edge);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    transition: none;
   }
-  /* 正文 + 右侧 TOC */
-  .VPDoc {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+  .VPSidebar .curtain, .Layout .VPLocalNav.has-sidebar .menu { display: none; }
+  .Layout .VPLocalNav.has-sidebar {
+    margin-left: var(--doc-divider);
+    width: calc(100% - var(--doc-divider));
+    padding-left: 0;
   }
-  .VPDoc .container {
-    padding-top: 6px;
-    justify-content: flex-start !important;
+  html.ascend-sb-collapsed .Layout .VPLocalNav.has-sidebar { margin-left: 0; width: 100%; }
+  .Layout .VPLocalNav.has-sidebar > .container { justify-content: flex-end; }
+  .Layout .VPContent.has-sidebar {
+    padding-left: var(--doc-left);
+    padding-right: calc(var(--doc-edge) + var(--doc-right));
   }
-  .VPDoc.has-aside .content-container {
-    max-width: var(--ascend-content-max) !important;
+  .Layout .VPDoc.has-sidebar { padding: 54px 0 0; }
+  .VPDoc.has-sidebar > .container > .content {
+    min-width: 0;
+    padding: 0 0 128px;
   }
-  .VPDoc .aside {
-    max-width: calc(var(--ascend-aside-width) + 32px) !important;
+}
+@media (min-width: 1201px) {
+  :root {
+    --doc-edge: 48px;
+    --doc-unit: calc((var(--doc-grid) - 80px + 24px) / 24);
+    --doc-auto: calc(5 * var(--doc-unit) - 24px);
+    --doc-aside: calc(4 * var(--doc-unit) - 24px);
+    --doc-tree-pad: 12px;
+    --doc-gap: 36px;
+    --doc-right: calc(var(--doc-aside) + var(--doc-gap));
+    --doc-inset: 20px;
+    --doc-title-pad: 24px;
+    --doc-size: 14px;
+    --doc-leading: 22px;
+    --doc-h2: 18px;
+    --doc-h2-line: 26px;
+    --doc-heading-gap: 12px;
   }
-  .VPDoc .aside-container,
-  .VPDoc .aside-curtain {
-    width: var(--ascend-aside-width) !important;
+  .Layout .VPLocalNav.has-sidebar { display: none; }
+  .VPDoc.has-sidebar > .container { display: flex; }
+  .VPDoc.has-sidebar .aside { display: contents; }
+  .VPDoc.has-sidebar .aside-container, .VPDoc.has-sidebar .aside-curtain {
+    right: var(--doc-edge);
+    width: var(--doc-aside);
+  }
+}
+@media (min-width: 1441px) {
+  :root {
+    --doc-unit: calc((var(--doc-grid) - 128px + 32px) / 24);
+    --doc-auto: calc(4 * var(--doc-unit) - 32px);
+    --doc-aside: var(--doc-auto);
+  }
+}
+@media (min-width: 1681px) {
+  :root {
+    --doc-edge: max(64px, calc(50vw - 960px + 64px));
+    --doc-gap: 56px;
+    --doc-tree-pad: 16px;
+    --doc-inset: 24px;
+    --doc-title-pad: 28px;
+    --doc-h1: 32px;
+    --doc-h1-line: 44px;
+    --doc-h2: 22px;
+    --doc-h2-line: 30px;
+    --doc-h3: 16px;
+    --doc-h3-line: 24px;
+    --doc-crumb-size: 14px;
+    --doc-crumb-line: 22px;
   }
 }
 

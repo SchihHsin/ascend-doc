@@ -43,6 +43,13 @@
       while (tmp.firstChild) parent.insertBefore(tmp.firstChild, p);
       parent.removeChild(p);
     }
+    // 保留原生表格和合并单元格，超宽时只滚动表格本身。
+    root.querySelectorAll('table:not(.doc-table-scroll > table, table table)').forEach(function (table) {
+      var scroller = document.createElement('div');
+      scroller.className = 'doc-table-scroll';
+      table.before(scroller);
+      scroller.appendChild(table);
+    });
   }
 
   /* ── 顶部导航：按首页卡片分类 ── */
@@ -544,23 +551,36 @@
 
 /* ── Sidebar resize + collapse ── */
 (function () {
-  var MIN = 200, MAX = 480, DEFAULT = 256;
   var W_KEY = 'ascend-sidebar-width';
   var C_KEY = 'ascend-sidebar-collapsed';
   var root = document.documentElement;
-
-  function readWidth() {
-    var w = parseInt(localStorage.getItem(W_KEY), 10);
-    return (w && w >= MIN && w <= MAX) ? w : DEFAULT;
-  }
-
-  var expandedWidth = readWidth();
   var collapsed = localStorage.getItem(C_KEY) === '1';
-  var resizer = null, tab = null;
+  var resizer = null, tab = null, activeItem = null;
 
-  function applyWidth(px) {
-    root.style.setProperty('--vp-sidebar-width', px + 'px');
+  // CSS 根据当前栅格计算 --vp-sidebar-width。仅在用户拖动后覆盖当前档位。
+  function widthKey() {
+    var w = window.innerWidth;
+    return W_KEY + '-' + (w <= 840 ? 'drawer' : w <= 1200 ? '3' : w <= 1440 ? '5' : w <= 1680 ? '4' : 'wide');
   }
+  var currentKey = widthKey();
+  function applyWidth(px) {
+    if (px > 0 && px <= 480) root.style.setProperty('--doc-manual', px + 'px');
+    else root.style.removeProperty('--doc-manual');
+  }
+  function restoreWidth() {
+    currentKey = widthKey();
+    applyWidth(Number(localStorage.getItem(currentKey)));
+  }
+  restoreWidth();
+  window.addEventListener('resize', function () {
+    if (currentKey === widthKey()) return;
+    restoreWidth();
+    // VitePress 在 960px 才自行关闭抽屉，提前离开移动布局时一并释放遮罩。
+    if (window.innerWidth > 840 && document.querySelector('.VPSidebar.open')) {
+      var backdrop = document.querySelector('.VPBackdrop');
+      if (backdrop) backdrop.click();
+    }
+  });
 
   function animate() {
     root.classList.add('ascend-sb-animating');
@@ -573,41 +593,81 @@
     if (withAnim) animate();
     // 只切换折叠状态，保留再次展开时的侧栏宽度
     root.classList.toggle('ascend-sb-collapsed', state);
-    if (tab) tab.classList.toggle('collapsed', state);
+    if (tab) {
+      tab.classList.toggle('collapsed', state);
+      tab.setAttribute('aria-expanded', String(!state));
+    }
   }
 
-  // 初始状态（无动画）：变量始终保持展开宽度，收起仅靠 class
-  applyWidth(expandedWidth);
   if (collapsed) root.classList.add('ascend-sb-collapsed');
 
-  function sbOffset() {
-    var v = getComputedStyle(document.documentElement).getPropertyValue('--ascend-sb-offset');
-    var n = parseFloat(v);
-    return isNaN(n) ? 0 : n;
-  }
-
   function attachDrag(el) {
-    el.addEventListener('mousedown', function (e) {
-      if (collapsed) return;
-      e.preventDefault();
+    el.title = '拖动调整目录宽度，双击恢复自动宽度';
+    el.addEventListener('dblclick', function () {
+      localStorage.removeItem(currentKey);
+      applyWidth(0);
+    });
+    el.addEventListener('pointerdown', function (e) {
+      if (collapsed || e.button !== 0 || !e.isPrimary) return;
+      var sidebar = document.querySelector('.VPSidebar');
+      var start = sidebar.clientWidth - parseFloat(getComputedStyle(sidebar).paddingLeft);
+      var key = currentKey;
+      el.setPointerCapture(e.pointerId);
       document.body.style.cursor = 'col-resize';
       document.body.style.userSelect = 'none';
       function move(ev) {
-        // 宽屏时侧边栏右移了 sbOffset，换算回 --vp-sidebar-width
-        var w = Math.min(MAX, Math.max(MIN, ev.clientX - sbOffset()));
-        expandedWidth = w;
-        applyWidth(w);
+        if (ev.pointerId !== e.pointerId || currentKey !== key) return;
+        applyWidth(Math.min(480, start + ev.clientX - e.clientX));
       }
-      function up() {
-        document.removeEventListener('mousemove', move);
-        document.removeEventListener('mouseup', up);
+      function up(ev) {
+        if (ev.pointerId !== e.pointerId) return;
+        el.removeEventListener('pointermove', move);
+        el.removeEventListener('lostpointercapture', up);
         document.body.style.cursor = '';
         document.body.style.userSelect = '';
-        localStorage.setItem(W_KEY, expandedWidth);
+        if (currentKey !== key) return;
+        // 以实际宽度为准，拖回栅格最小宽度时恢复自动伸缩。
+        var width = sidebar.getBoundingClientRect().width;
+        applyWidth(0);
+        var extra = width - sidebar.getBoundingClientRect().width;
+        if (extra > 1) {
+          var px = Math.round(width - parseFloat(getComputedStyle(sidebar).paddingLeft) - 1);
+          localStorage.setItem(key, String(px));
+          applyWidth(px);
+        } else localStorage.removeItem(key);
       }
-      document.addEventListener('mousemove', move);
-      document.addEventListener('mouseup', up);
+      el.addEventListener('pointermove', move);
+      el.addEventListener('lostpointercapture', up);
     });
+  }
+
+  // 只在切换文档时展开当前路径，保留用户随后手动折叠的分组。
+  function revealCurrent(sidebar) {
+    var item = sidebar.querySelector('.VPSidebarItem.is-active');
+    if (item === activeItem) return;
+    activeItem = item;
+    if (!item) return;
+    for (var group = item.parentElement; group && group !== sidebar; group = group.parentElement) {
+      if (!group.matches('.VPSidebarItem.collapsed')) continue;
+      var caret = group.querySelector(':scope > .item > .caret');
+      if (caret) caret.click();
+    }
+    requestAnimationFrame(function () {
+      if (item !== activeItem || !item.isConnected) return;
+      var row = item.getBoundingClientRect();
+      var view = sidebar.getBoundingClientRect();
+      if (row.top < view.top || row.bottom > view.bottom) {
+        sidebar.scrollTop += row.top - view.top - view.height / 3;
+      }
+    });
+  }
+
+  function showFullTitle(e) {
+    var row = e.target.closest('.VPSidebarItem > .item');
+    if (!row) return;
+    var label = row.querySelector('.text');
+    if (label && label.scrollHeight > label.clientHeight) row.title = label.textContent.trim();
+    else row.removeAttribute('title');
   }
 
   function build() {
@@ -615,11 +675,13 @@
     var isHome = !!document.querySelector('.VPHome');
 
     if (!sidebar || isHome) {
+      activeItem = null;
       if (resizer) { resizer.remove(); resizer = null; }
       if (tab) { tab.remove(); tab = null; }
       return;
     }
 
+    revealCurrent(sidebar);
     if (!resizer) {
       resizer = document.createElement('div');
       resizer.id = 'ascend-sb-resizer';
@@ -627,8 +689,11 @@
       attachDrag(resizer);
     }
     if (!tab) {
-      tab = document.createElement('div');
+      tab = document.createElement('button');
+      tab.type = 'button';
       tab.id = 'ascend-sb-tab';
+      tab.setAttribute('aria-controls', 'VPSidebarNav');
+      tab.setAttribute('aria-expanded', String(!collapsed));
       tab.title = '收起/展开目录';
       tab.innerHTML =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"' +
@@ -640,6 +705,8 @@
     }
   }
 
+  document.addEventListener('mouseover', showFullTitle);
+  document.addEventListener('focusin', showFullTitle);
   [0, 100, 300, 600, 1000, 1500, 2000].forEach(function (ms) {
     setTimeout(build, ms);
   });
@@ -745,6 +812,7 @@
         c.setAttribute('aria-label', '首页');
       } else {
         c.textContent = it.text;
+        c.title = it.text;
       }
       el.appendChild(c);
     });
