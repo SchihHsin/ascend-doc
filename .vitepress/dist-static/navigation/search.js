@@ -148,12 +148,8 @@
       close(!!item.href);
       if (!item.href) options.activate(item);
     }
-    function previewLink(item, title, href) {
-      const link = node('a', 'cs-jump', title);
-      link.href = href;
-      link.onclick = () => activate(item);
-      return link;
-    }
+    const arrow = svg('<path d="M6 18 18 6H7m11 0v11"/>');
+    let readerTimer, hoverTimer;
     function loadPreviews() {
       options.loadPreviews?.().then(data => {
         if (!data || !dialog.open || !shownQuery || !split.matches) return;
@@ -161,44 +157,197 @@
           const summary = options.previewItem(item).summary;
           if (summary) rows[idx].querySelector('.cs-desc')?.replaceWith(highlight('cs-desc', summary, shownQuery));
         }
-        preview();
       });
     }
+
+    // Copy only document content. Embedded controls, scripts, original IDs and styles
+    // must not take over the dialog or interfere with an already open article.
+    const allowed = new Set(('h1 h2 h3 h4 h5 h6 p div br hr a strong b i em sub sup code pre kbd blockquote ' +
+      'ul ol li dl dt dd table thead tbody tfoot tr th td caption img math mi mn mo mrow msub msup msubsup ' +
+      'mtext mspace mfrac msqrt mtable mtr mtd mover munder munderover').split(' '));
+    function articleBody(source, item) {
+      const fragment = document.createElement('template');
+      fragment.innerHTML = source;
+      const root = fragment.content;
+      const base = new URL(item.href, location.href);
+      root.querySelectorAll('script,style,iframe,object,svg,button,template,.header-anchor,.lang').forEach(n => n.remove());
+      for (const n of root.querySelectorAll('*')) {
+        const tag = n.localName;
+        if (!allowed.has(tag)) {
+          n.replaceWith(...n.childNodes);
+          continue;
+        }
+        const href = n.getAttribute('href'), id = n.id, src = n.getAttribute('src'), alt = n.getAttribute('alt');
+        for (const attr of [...n.attributes]) {
+          if (!['colspan', 'rowspan', 'start'].includes(attr.name)) n.removeAttribute(attr.name);
+        }
+        if (/^h[1-6]$/.test(tag) && id) n.dataset.anchor = id;
+        if (tag === 'img') {
+          // Some exported figures live only in the full reference.
+          if (src && /^data:image\/(?:png|jpeg|gif|webp);base64,/i.test(src)) {
+            n.src = src;
+            n.alt = alt || '';
+          } else n.replaceWith(articleLink(alt || '在原文中查看插图', item.href));
+        }
+        if (tag === 'a') {
+          let url;
+          try { if (href) url = new URL(href, base); } catch { /* Keep plain text. */ }
+          if (url && !item.external && /^\/(api|guide)\//.test(href)) {
+            url.pathname = base.pathname.split(/\/(?:api|guide)\//)[0] + url.pathname;
+          }
+          if (!url || !['https:', 'http:'].includes(url.protocol)) {
+            n.replaceWith(...n.childNodes);
+            continue;
+          }
+          n.href = url.href;
+          n.target = '_blank';
+          n.rel = 'noopener';
+          n.dataset.summary = item.summaries?.[href] || options.childSummary?.(url) || '';
+        }
+        if (tag === 'table') {
+          const box = node('div', 'cs-table');
+          n.replaceWith(box);
+          box.append(n);
+        }
+      }
+      // VitePress exports some table cell breaks as escaped text.
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const cells = [];
+      while (walker.nextNode()) {
+        const text = walker.currentNode;
+        if (/<br\s*\/?>/i.test(text.data) && text.parentElement?.closest('td,th') && !text.parentElement.closest('pre,code')) cells.push(text);
+      }
+      for (const text of cells) {
+        const lines = text.data.split(/<br\s*\/?>/i);
+        text.replaceWith(...lines.flatMap((line, i) => i ? [document.createElement('br'), line] : [line]));
+      }
+      return root;
+    }
+    function articleLink(label, href) {
+      const a = node('a', 'cs-original', label);
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.insertAdjacentHTML('beforeend', arrow);
+      return a;
+    }
+    function markTerms(root, query) {
+      const words = normalize(query).split(/\s+/).filter(w => w.length > 1);
+      if (!words.length) return;
+      const pattern = new RegExp('(' + words.map(w => w.replace(/[.*+?^$()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while (walker.nextNode()) {
+        const text = walker.currentNode;
+        if (!text.parentElement?.closest('a,pre,code,math,mark')) texts.push(text);
+      }
+      for (const text of texts) {
+        const parts = text.data.split(pattern);
+        if (parts.length > 1) text.replaceWith(...parts.map((s, i) => i % 2 ? node('mark', '', s) : s));
+      }
+    }
+    function showArticle(source, item, viewport, title, original) {
+      const body = articleBody(source, item);
+      const h1 = body.querySelector('h1');
+      if (h1?.textContent.trim()) title.textContent = h1.textContent.trim();
+      title.title = title.textContent;
+      h1?.remove();
+      if (!body.childElementCount) throw new Error('Empty document');
+      const links = [...body.querySelectorAll('a[href]')];
+      if (links.length && [...body.children].every(n => n.matches('ul,ol'))) {
+        const directory = node('div', 'cs-directory');
+        for (const link of links) {
+          const row = articleLink(link.textContent.trim(), link.href);
+          if (link.dataset.summary) row.append(node('span', '', link.dataset.summary));
+          directory.append(row);
+        }
+        viewport.replaceChildren(directory);
+        return;
+      }
+      markTerms(body, shownQuery);
+      viewport.replaceChildren(body);
+      const headings = [...viewport.querySelectorAll('[data-anchor]')];
+      const url = new URL(item.href, location.href);
+      const slug = decodeURIComponent(url.hash.slice(1));
+      const hit = headings.find(h => h.dataset.anchor === slug);
+      const start = hit || headings.find(h => h.textContent.trim() === '功能说明');
+      // Look for a match in this section, not in an unrelated later chapter.
+      const next = start && headings[headings.indexOf(start) + 1];
+      const keyword = !normalize(title.textContent).includes(normalize(shownQuery)) &&
+        [...viewport.querySelectorAll('mark')].find(mark =>
+          (!start || start.contains(mark) || (start.compareDocumentPosition(mark) & Node.DOCUMENT_POSITION_FOLLOWING)) &&
+          (!next || (next.compareDocumentPosition(mark) & Node.DOCUMENT_POSITION_PRECEDING)));
+      const offset = el => el.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+      function place() {
+        if (!viewport.isConnected) return;
+        if (start) viewport.scrollTop += offset(start) - 16;
+        if (keyword && offset(keyword) > viewport.clientHeight - 48) {
+          viewport.scrollTop += offset(keyword) - viewport.clientHeight * .25;
+        }
+      }
+      function sync() {
+        const current = headings.findLast(h => offset(h) <= 28);
+        const anchor = current?.dataset.anchor || '';
+        if (anchor !== original.dataset.section) {
+          original.dataset.section = anchor;
+          original.href = anchor ? url.href.split('#')[0] + '#' + encodeURIComponent(anchor) : item.href;
+        }
+      }
+      place();
+      sync();
+      const top = viewport.scrollTop;
+      const images = [...viewport.querySelectorAll('img')].filter(i => !i.complete);
+      if (images.length) Promise.allSettled(images.map(i => i.decode())).then(() => {
+        if (viewport.isConnected && Math.abs(viewport.scrollTop - top) < 3) { place(); sync(); }
+      });
+      viewport.addEventListener('scroll', sync, {passive:true});
+    }
     function preview() {
+      clearTimeout(readerTimer);
       const result = results[selected];
       panel.hidden = !(options.preview && split.matches && shownQuery && result);
       panel.replaceChildren();
       if (panel.hidden) return;
       const item = options.previewItem ? options.previewItem(result) : result;
-      const top = node('div', 'cs-preview-top');
-      top.append(node('span', 'cs-path', item.breadcrumb || item.type));
-      if (item.href) top.append(previewLink(item, item.external ? '打开文档 ↗' : '打开文档', item.href));
-      else top.append(button('cs-jump', '查看详情', () => activate(item)));
-      panel.append(top, node('h3', 'cs-name', item.title));
+      const head = node('div', 'cs-reader-head'), line = node('div', 'cs-reader-line');
+      const title = node('h3', 'cs-name', item.title);
+      const action = item.href ? articleLink('打开原文', item.href) :
+        button('cs-jump', '查看详情', () => activate(item));
+      const path = node('div', 'cs-path', item.breadcrumb || item.type);
+      path.title = path.textContent;
+      line.append(title, action);
+      head.append(line, path);
+      const viewport = node('div', 'cs-article');
+      viewport.tabIndex = 0;
+      viewport.setAttribute('aria-label', '正文预览');
+      panel.append(head, viewport);
       const desc = item.summary || item.desc;
-      if (desc && desc !== item.breadcrumb && desc !== item.title && !item.children?.some(([title]) => title === desc)) panel.append(node('p', 'cs-summary', desc));
-      if (item.signature || item.prompt) {
-        panel.append(node('h4', 'cs-subhead', item.signature ? '函数原型节选' : '示例提问'),
-          node('pre', 'cs-snippet', item.signature || item.prompt));
-      }
-      if (item.chapters?.length && item.href) {
-        const links = node('div', 'cs-jumps');
-        for (const chapter of item.chapters) {
-          links.append(previewLink(item, chapter.replaceAll('-', ' '), item.href.split('#')[0] + '#' + encodeURIComponent(chapter)));
+      if (desc && desc !== path.textContent && desc !== item.title) viewport.append(node('p', '', desc));
+      if (item.prompt) viewport.append(node('h2', '', '示例提问'), node('pre', '', item.prompt));
+      if (!item.href || !options.loadArticle || item.href.includes('/#cat-')) return;
+
+      // Defer requests while the pointer crosses the result list. A fresh viewport
+      // belongs to each selection, so a late response cannot replace a newer page.
+      const load = async () => {
+        viewport.setAttribute('aria-busy', 'true');
+        try {
+          const source = await options.loadArticle(item);
+          if (!dialog.open || !viewport.isConnected) return;
+          if (!source) throw new Error('Missing document');
+          showArticle(source, item, viewport, title, action);
+        } catch (err) {
+          if (!dialog.open || !viewport.isConnected) return;
+          console.warn('文档预览加载失败', err);
+          const retry = button('cs-retry', '重新加载正文', () => { retry.remove(); load(); });
+          viewport.append(retry);
+        } finally {
+          viewport.removeAttribute('aria-busy');
         }
-        panel.append(node('h4', 'cs-subhead', '跳转到章节'), links);
-      }
-      if (item.children?.length && item.href) {
-        const links = node('div', 'cs-jumps');
-        const base = new URL(item.href, location.href);
-        for (const [title, path] of item.children) {
-          links.append(previewLink(item, title, new URL(path, base).href));
-        }
-        panel.append(node('h4', 'cs-subhead', '下级目录'), links);
-      }
-      panel.scrollTop = 0;
+      };
+      readerTimer = setTimeout(load, 90);
     }
     function select(index, reveal = false) {
+      clearTimeout(hoverTimer);
       const previous = rows[selected], row = rows[index];
       if (previous) previous.setAttribute('aria-selected', 'false');
       selected = row ? index : -1;
@@ -238,8 +387,15 @@
       row.append(arrow);
       if (item.external && !item.href) row.setAttribute('aria-label', item.title + '，在新标签页打开');
       row.onclick = () => { if (selected !== index) select(index); activate(item); };
+      row.onpointerleave = () => clearTimeout(hoverTimer);
       row.onpointermove = e => {
-        if (!pending && e.pointerType === 'mouse' && (e.movementX || e.movementY) && selected !== index) select(index);
+        if (pending || e.pointerType !== 'mouse' || !(e.movementX || e.movementY) || selected === index) return;
+        if (panel.hidden) return select(index);
+        // Crossing another row on the way to the reader should not replace the article.
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => {
+          if (!pending && rows[index] === row) select(index);
+        }, 100);
       };
       if (query && (index === 0 || results[index - 1].group !== item.group)) {
         const label = node('div', 'cs-group', ['完全匹配', '标题匹配', '相关内容'][item.group]);
@@ -389,6 +545,8 @@
     }
     function close(navigating = false) {
       if (!dialog.open) return;
+      clearTimeout(readerTimer);
+      clearTimeout(hoverTimer);
       remember(navigating === true);
       ++request;
       clearTimeout(timer);

@@ -132,23 +132,67 @@ dialog.cann-search.cs-query { height: min(616px, var(--cs-height) - var(--cs-off
 .cann-search[aria-busy=true] .cs-body { opacity: .6; pointer-events: none; }
 .cs-group { margin: 10px 12px 4px; color: var(--cs-muted); font-size: 12px; line-height: 20px; }
 .cs-context { margin-left: 5px; font-size: 13px; font-weight: 400; color: var(--cs-muted); }
-.cann-search .cs-preview {
-  flex: 0 0 52%; min-width: 0; border-left: 1px solid var(--cs-line); overflow: auto;
-  overscroll-behavior: contain; scrollbar-width: thin; padding: 24px 26px;
-  text-align: left; overflow-wrap: anywhere;
+.cann-search .cs-preview:not([hidden]) {
+  flex: 0 0 52%; min-width: 0; display: flex; flex-direction: column;
+  border-left: 1px solid var(--cs-line); text-align: left; overflow-wrap: anywhere;
 }
-.cs-preview-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-.cs-path { font-size: 12px; color: var(--cs-muted); }
-.cs-preview .cs-name { margin: 18px 0 8px; font-size: 20px; line-height: 28px; font-weight: 700; color: inherit; letter-spacing: 0; }
-.cs-preview .cs-summary { margin: 0; font-size: 14px; line-height: 24px; color: var(--cs-ink); }
-.cs-preview .cs-subhead { margin: 20px 0 8px; font-size: 14px; line-height: 22px; font-weight: 600; color: inherit; }
-.cs-preview .cs-snippet {
-  white-space: pre-wrap; overflow-wrap: anywhere; background: var(--cs-soft); color: var(--cs-ink);
-  font: 13px/21px ui-monospace, Menlo, Consolas, monospace; border-radius: 8px; padding: 14px 16px; margin: 0;
+.cs-reader-head { padding: 20px 24px 14px; border-bottom: 1px solid var(--cs-line); }
+.cs-reader-line { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cs-reader-line .cs-name {
+  font-size: 19px; line-height: 27px; font-weight: 650; letter-spacing: 0;
+  margin: 0; color: inherit; min-width: 0; display: -webkit-box;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
-.cs-jumps { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.cs-preview .cs-jump { color: var(--cs-blue); font-size: 13px; flex-shrink: 0; }
-.cs-preview .cs-jump:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cs-path { color: var(--cs-muted); font-size: 12px; line-height: 18px; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-reader-line :is(.cs-original,.cs-jump) {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 13px;
+  white-space: nowrap; color: var(--cs-link, #0877ff);
+}
+.cs-original svg { width: 14px; height: 14px; }
+.cs-reader-line :is(.cs-original,.cs-jump):hover, .cs-article a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cs-article {
+  position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; padding: 16px 24px 24px; font-size: 14px; line-height: 24px;
+  color: var(--cs-ink); overflow-anchor: none;
+}
+.cs-article:focus-visible { outline: 2px solid var(--cs-blue); outline-offset: -2px; }
+.cs-article :is(h2,h3,h4,h5,h6) {
+  color: inherit; font-size: 15px; font-weight: 600; line-height: 24px;
+  letter-spacing: normal; margin: 20px 0 8px; padding: 0; border: none;
+}
+.cs-article :is(p,ul,ol,pre,blockquote) { margin: 8px 0 12px; }
+.cs-article p { color: inherit; line-height: inherit; }
+.cs-article > :first-child, .cs-article p:first-child { margin-top: 0; }
+.cs-article :is(ul,ol) { padding-left: 20px; }
+.cs-article ul { list-style: disc; }
+.cs-article ol { list-style: decimal; }
+.cs-article li { margin: 6px 0; }
+.cs-article li > p { margin: 4px 0; }
+.cs-article li::marker { color: var(--cs-muted); }
+.cs-article a { color: var(--cs-link, #0877ff); }
+:is([data-theme=dark], .dark) .cs-preview { --cs-link: var(--cs-blue); }
+.cs-article mark { background: var(--cs-hover); color: var(--cs-blue); border-radius: 3px; }
+.cs-article code, .cs-article pre { font: 13px/21px ui-monospace, Menlo, Consolas, monospace; }
+.cs-article pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--cs-soft); border-radius: 8px; padding: 12px 14px; tab-size: 2; }
+.cs-article img { display: block; max-width: 100%; height: auto; }
+[data-theme=dark] .cs-article img, .dark .cs-article img { background: white; border-radius: 4px; }
+.cs-article math { font-size: 18px; max-width: 100%; overflow: auto; }
+.cs-article blockquote { padding: 10px 12px; background: var(--cs-soft); border-radius: 6px; }
+.cs-table { margin: 10px 0 16px; overflow: auto; scrollbar-width: thin; }
+.cs-table table {
+  width: 100%; border: 1px solid var(--cs-line); border-radius: 8px; border-spacing: 0;
+  border-collapse: separate; overflow: hidden; font-size: 13px; line-height: 21px;
+}
+.cs-table :is(th,td) { padding: 9px 11px; min-width: 70px; text-align: left; vertical-align: top; }
+.cs-table :is(th,td) + :is(th,td) { border-left: 1px solid var(--cs-line); }
+.cs-table tbody tr + tr td, .cs-table thead + tbody tr:first-child td { border-top: 1px solid var(--cs-line); }
+.cs-table th { background: var(--cs-soft); font-weight: 550; }
+.cs-table td p { margin: 0; }
+.cs-article .cs-directory { margin-top: -16px; }
+.cs-directory a.cs-original { display: block; padding: 13px 0; border-bottom: 1px solid var(--cs-line); font-weight: 500; line-height: 22px; color: var(--cs-ink); }
+.cs-directory a.cs-original:hover { color: var(--cs-blue); text-decoration: none; }
+.cs-directory svg { float: right; color: var(--cs-muted); margin-top: 4px; }
+.cs-directory span { display: block; font-size: 13px; color: var(--cs-muted); font-weight: 400; margin: 4px 18px 0 0; line-height: 21px; }
 .cs-query .cs-empty { padding-top: 58px; }
 @media (min-width: 960px) and (min-height: 560px) {
   dialog.cann-search.cs-wide { width: 990px; max-width: calc(100vw - 64px); }

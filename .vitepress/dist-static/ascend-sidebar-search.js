@@ -403,6 +403,23 @@
       worker.postMessage({ id: id, query: query, offset: offset, limit: limit, filter: filter, categories: NAV_CATS || [] });
     });
   }
+  // Use the same VitePress 1.6.4 runtime and full page module as VPLocalSearchBox.
+  // These two export aliases belong to the checked-in prebuilt framework chunk.
+  async function loadArticle(item) {
+    const {f: createApp, S: pathToFile} = await import(BASE + '/assets/chunks/framework.DOi4mjdC.js');
+    const file = pathToFile(item.href.split('#')[0]);
+    if (!file) throw new Error('Missing document module');
+    const page = await import(file);
+    const root = document.createElement('div');
+    const app = createApp(page.default);
+    app.mount(root);
+    try {
+      return root.firstElementChild.innerHTML;
+    } finally {
+      app.unmount();
+    }
+  }
+
   var docsSearch = window.createCannSearch({
     site: 'docs', placeholder: '搜索文档、API 或章节', delay: 100, preview: true,
     filters: {api: 'API', guide: '指南'},
@@ -417,6 +434,7 @@
       ];
     },
     search: searchDocs,
+    loadArticle,
     beforeOpen: function () {
       closeNavDropdown();
       var toggle = document.querySelector('.VPNavBarHamburger.active');

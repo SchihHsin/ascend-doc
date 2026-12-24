@@ -1,6 +1,6 @@
 // VitePress indexes sections. Show the strongest matching section of each page once.
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/ascend\s*c\b/g, 'ascendc').replace(/\s+/g, ' ').trim();
-let records, terms, previews, details;
+let records, terms, previews, directories;
 async function load() {
   const response = await fetch('search-data.json' + location.search);
   if (!response.ok) throw new Error('Missing search metadata');
@@ -9,7 +9,7 @@ async function load() {
   const index = JSON.parse(source.default);
   if (index.fieldIds.text !== 2) throw new Error('Unsupported VitePress search format');
   previews = data.previews;
-  details = data.details;
+  directories = data.directories || {};
   terms = index.index;
   records = Object.entries(index.documentIds).map(([id, href]) => {
     const {title, titles} = index.storedFields[id];
@@ -98,10 +98,14 @@ function preview(item) {
   const folders = path.split('/').slice(2, -1).map(part => part.replaceAll('-', ' ').replace(/^(Memory|Reg)(?=[一-龥])/, '$1 '));
   const context = folders.find(part => /^(Memory|Reg) /.test(part)) ||
     folders.filter(part => !item.title.includes(part)).at(-1);
-  const [chapters, signature, children] = details[path] || [];
+  const summaries = {};
+  for (const child of directories[path] || []) {
+    const url = new URL(child, location.origin + path);
+    summaries[child] = (previews[decodeURI(url.pathname)] || '').replace(/[，。]?计算公式如下[：:]?$/, '').trim();
+  }
   const desc = item.desc.replace(/[，。]?计算公式如下[：:]?$/, '').trim();
   const icon = item.title === '性能调优' ? 'gauge' : item.title === 'HCCL 通信类' ? 'network' : item.icon;
-  return {...item, icon, desc, context, breadcrumb: folders.join(' › '), chapters, signature, children};
+  return {...item, icon, desc, context, breadcrumb: folders.join(' › '), summaries};
 }
 
 let ready, lastQuery, results, lastCategories;
