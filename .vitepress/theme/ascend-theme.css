@@ -2,7 +2,7 @@
    Ascend Community VitePress Theme
    Based on hiascend.com OpenDesign system — Light mode only
    Color rules:
-     Nav bar text and underline = #3b3e55, active icons use the CANN red artwork
+     Nav labels = #3b3e55, current/hover and active underline = #252b3a
      Text links            = #002fa7 (brand-6 蓝)
      Buttons solid         = #000000 black capsule, white text
      Buttons outline       = transparent, black border & text
@@ -108,8 +108,11 @@
     --nav-icon-gap: 8px;
   }
 }
-.VPNav {
+.VPNav, .asc-more-panel {
   --nav-ink: #3b3e55;
+  --nav-ink-strong: #252b3a;
+}
+.VPNav {
   --nav-font: "HarmonyOS Sans SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
   border: none !important;
   box-shadow: none;
@@ -226,15 +229,11 @@ html:not(.ascend-nav-scrolled) .VPNavBar.home:not(.screen-open) { background: tr
 html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
 .VPNavBar:not(.home).screen-open { z-index: 1; }
 .VPNav:has(.VPNavBar:not(.home)) a[data-nav] {
-  color: #50586a;
   font-weight: 400;
 }
 .VPNav:has(.VPNavBar:not(.home)) a[data-nav]::before { content: none; }
 .VPNavBar:not(.home) .VPNavBarMenu a[data-nav] {
   padding-inline-start: calc(var(--nav-icon-size) + var(--nav-icon-gap));
-}
-.VPNav:has(.VPNavBar:not(.home)) a[data-nav]:is(:hover, :focus-visible, [aria-expanded="true"], [aria-current]) {
-  color: #222939;
 }
 .VPNav:has(.VPNavBar:not(.home)) a[aria-current] { font-weight: 600; }
 /* 英文、数字等字符加粗后可能变宽。按选中态预留字宽，避免相邻栏目偏移。 */
@@ -252,9 +251,14 @@ html.ascend-nav-scrolled .VPNavBar.home { box-shadow: 0 1px 0 #e0e3ea; }
   height: var(--vp-nav-height);
   padding-inline-start: calc(var(--nav-icon-size) + var(--nav-icon-gap));
   font: 400 14px/22px var(--nav-font);
-  color: #50586a;
+  color: var(--nav-ink);
 }
-.VPNav .asc-nav-more:is(:hover, :focus-visible, [aria-expanded="true"], [aria-current]) { color: #222939; }
+.VPNav :is(a[data-nav], .asc-nav-more):is([aria-current], [aria-expanded="true"]) {
+  color: var(--nav-ink-strong);
+}
+@media (hover: hover) {
+  .VPNav :is(a[data-nav], .asc-nav-more):hover { color: var(--nav-ink-strong); }
+}
 .VPNav .asc-nav-more[aria-current] > span {
   display: flex;
   align-items: center;
@@ -1380,14 +1384,18 @@ html.ascend-sb-animating #ascend-sb-tab {
   overscroll-behavior: contain;
 }
 .asc-more-panel .asc-dd-item {
+  color: var(--nav-ink);
   font-size: 14px;
   padding: 9px 12px;
   white-space: normal;
   overflow-wrap: anywhere;
 }
+@media (hover: hover) {
+  .asc-more-panel .asc-dd-item:hover { color: var(--nav-ink-strong); }
+}
 .asc-more-panel .asc-dd-item[aria-current] {
   background: #f0f5ff;
-  color: #222939;
+  color: var(--nav-ink-strong);
   font-weight: 600;
 }
 .asc-more-panel .asc-dd-item[aria-current]::after {
