@@ -84,7 +84,7 @@ dialog.cann-search::backdrop { background: rgb(15 22 43 / 28%); backdrop-filter:
   display: grid; place-items: center; flex: none; width: 19px; height: 19px;
   color: var(--cs-muted);
 }
-.cs-row[aria-selected=true] .cs-icon { color: var(--cs-blue); }
+.cs-row[aria-selected=true] :is(.cs-icon, .cs-arrow) { color: #0877ff; }
 .cs-icon svg { width: 19px; height: 19px; }
 .cs-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .cs-title { font-size: 15px; line-height: 23px; font-weight: 500; overflow-wrap: anywhere; }
@@ -93,7 +93,7 @@ dialog.cann-search::backdrop { background: rgb(15 22 43 / 28%); backdrop-filter:
 .cs-type { font-size: 12px; max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cs-arrow { display: flex; color: var(--cs-muted); }
 .cs-arrow svg { width: 16px; height: 16px; }
-.cs-row[aria-selected=true] .cs-arrow, .cs-row mark { background: transparent; color: var(--cs-blue); }
+.cs-row mark { background: transparent; color: var(--cs-blue); }
 .cs-empty { padding: 24px 10px 32px; text-align: center; }
 .cann-search :is(.cs-more, .cs-retry) { display: block; margin: 10px auto; padding: 6px 10px; color: var(--cs-blue); }
 @media (min-width: 1920px) {
