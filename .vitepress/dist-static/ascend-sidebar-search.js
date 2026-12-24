@@ -610,7 +610,9 @@
     el.addEventListener('pointerdown', function (e) {
       if (collapsed || e.button !== 0 || !e.isPrimary) return;
       var sidebar = document.querySelector('.VPSidebar');
-      var start = sidebar.clientWidth - parseFloat(getComputedStyle(sidebar).paddingLeft);
+      // clientWidth 不含滚动条，直接使用分隔线所在的外边界计算拖动距离。
+      var inset = parseFloat(getComputedStyle(sidebar).paddingLeft) + 1;
+      var start = sidebar.getBoundingClientRect().width - inset;
       var key = currentKey;
       el.setPointerCapture(e.pointerId);
       document.body.style.cursor = 'col-resize';
@@ -631,7 +633,7 @@
         applyWidth(0);
         var extra = width - sidebar.getBoundingClientRect().width;
         if (extra > 1) {
-          var px = Math.round(width - parseFloat(getComputedStyle(sidebar).paddingLeft) - 1);
+          var px = Math.round(width - inset);
           localStorage.setItem(key, String(px));
           applyWidth(px);
         } else localStorage.removeItem(key);
