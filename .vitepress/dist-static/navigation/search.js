@@ -184,8 +184,10 @@
         if (/^h[1-6]$/.test(tag) && id) n.dataset.anchor = id;
         if (tag === 'img') {
           // Some exported figures live only in the full reference.
-          if (src && /^data:image\/(?:png|jpeg|gif|webp);base64,/i.test(src)) {
-            n.src = src;
+          const image = src && (/^data:image\/(?:png|jpeg|gif|webp);base64,/i.test(src)
+            ? src : options.articleImage?.(item, src));
+          if (image) {
+            n.src = image;
             n.alt = alt || '';
           } else n.replaceWith(articleLink(alt || '在原文中查看插图', item.href));
         }

@@ -1,6 +1,6 @@
 // VitePress indexes sections. Show the strongest matching section of each page once.
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/ascend\s*c\b/g, 'ascendc').replace(/\s+/g, ' ').trim();
-let records, terms, previews, directories;
+let records, terms, previews, directories, figures;
 async function load() {
   const response = await fetch('search-data.json' + location.search);
   if (!response.ok) throw new Error('Missing search metadata');
@@ -10,6 +10,7 @@ async function load() {
   if (index.fieldIds.text !== 2) throw new Error('Unsupported VitePress search format');
   previews = data.previews;
   directories = data.directories || {};
+  figures = data.figures || {};
   terms = index.index;
   records = Object.entries(index.documentIds).map(([id, href]) => {
     const {title, titles} = index.storedFields[id];
@@ -105,7 +106,7 @@ function preview(item) {
   }
   const desc = item.desc.replace(/[，。]?计算公式如下[：:]?$/, '').trim();
   const icon = item.title === '性能调优' ? 'gauge' : item.title === 'HCCL 通信类' ? 'network' : item.icon;
-  return {...item, icon, desc, context, breadcrumb: folders.join(' › '), summaries};
+  return {...item, icon, desc, context, breadcrumb: folders.join(' › '), summaries, figures: figures[path]};
 }
 
 let ready, lastQuery, results, lastCategories;

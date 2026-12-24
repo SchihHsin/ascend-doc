@@ -410,7 +410,9 @@
     const file = pathToFile(item.href.split('#')[0]);
     if (!file) throw new Error('Missing document module');
     const page = await import(file);
-    const root = document.createElement('div');
+    // An inert document keeps Vue from requesting stale /assets image URLs
+    // before the preview resolves them to the original files.
+    const root = document.implementation.createHTMLDocument().createElement('div');
     const app = createApp(page.default);
     app.mount(root);
     try {
@@ -435,6 +437,10 @@
     },
     search: searchDocs,
     loadArticle,
+    articleImage(item, src) {
+      const file = item.figures?.[src.split('/').pop()];
+      return file && BASE + '/api/figures/' + encodeURIComponent(file);
+    },
     beforeOpen: function () {
       closeNavDropdown();
       var toggle = document.querySelector('.VPNavBarHamburger.active');
