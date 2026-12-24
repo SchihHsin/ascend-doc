@@ -70,18 +70,31 @@
       '<span class="cs-keys" aria-hidden="true">' + keyHints + '</span></div>' +
       '<div id="cs-options" role="listbox" aria-labelledby="cs-status"></div>' +
       '<button type="button" class="cs-more" hidden>显示更多结果</button></div>' +
-      '<aside class="cs-preview" aria-label="内容预览" hidden></aside></div>' +
+      '<aside class="cs-preview" aria-label="内容预览" hidden></aside>' +
+      '<div class="cs-loading" aria-hidden="true" hidden>' +
+      '<div class="cs-loading-list"><div class="cs-loading-stage">' +
+      '<span class="cs-loading-trail"><i></i><i></i><i></i></span>' +
+      '<span class="cs-loading-magnifier">' + lens + '</span>' +
+      '<span class="cs-loading-spark cs-loading-spark-one">✦</span>' +
+      '<span class="cs-loading-spark cs-loading-spark-two">✦</span></div>' +
+      Array.from({length: 4}, () => '<div class="cs-loading-row"><span class="cs-skeleton cs-loading-icon"></span>' +
+        '<div class="cs-loading-lines"><span class="cs-skeleton cs-loading-title"></span>' +
+        '<span class="cs-skeleton cs-loading-description"></span></div></div>').join('') + '</div>' +
+      '<div class="cs-loading-preview"><span class="cs-skeleton cs-loading-heading"></span>' +
+      '<span class="cs-skeleton cs-loading-path"></span><div class="cs-loading-paragraph">' +
+      '<span class="cs-skeleton"></span><span class="cs-skeleton"></span>' +
+      '<span class="cs-skeleton"></span><span class="cs-skeleton"></span></div></div></div></div>' +
       '<div class="cs-footer" hidden></div>';
     document.body.append(dialog);
     const $ = selector => dialog.querySelector(selector);
     const input = $('input'), scroll = $('.cs-scroll'), suggestions = $('.cs-suggestions');
     const list = $('#cs-options'), status = $('#cs-status'), more = $('.cs-more'), clear = $('.cs-clear');
     const heading = $('.cs-heading'), hints = $('.cs-keys'), filters = $('.cs-filters');
-    const footer = $('.cs-footer'), panel = $('.cs-preview');
+    const footer = $('.cs-footer'), panel = $('.cs-preview'), loading = $('.cs-loading');
     const split = matchMedia('(min-width: 960px) and (min-height: 560px)');
     input.placeholder = options.placeholder;
     input.setAttribute('aria-label', options.placeholder);
-    let selected = -1, request = 0, timer, pending = false, composing = false;
+    let selected = -1, request = 0, timer, loadingTimer, pending = false, composing = false;
     let filter = '', saved, shownQuery = '';
     const rows = [], results = [];
 
@@ -433,11 +446,26 @@
       if (query) ranked.sort((a,b) => a.group - b.group);
       return {items:ranked.slice(offset, offset + limit), total:ranked.length, hasOther:items.length > 0};
     }
+    function hideLoading() {
+      clearTimeout(loadingTimer);
+      loading.hidden = true;
+    }
+    function scheduleLoading(id) {
+      clearTimeout(loadingTimer);
+      if (!loading.hidden) return;
+      // Fast searches should not flash a skeleton between keystrokes.
+      loadingTimer = setTimeout(() => {
+        if (id !== request || !dialog.open || !pending) return;
+        loading.hidden = false;
+        label('正在搜索…', false);
+      }, 180);
+    }
     async function render(query, offset, id, restoreState) {
       const limit = restoreState ? Math.max(pageSize, Math.min(5000, Number(restoreState.count) || 0)) : pageSize;
       pending = true;
       dialog.setAttribute('aria-busy', 'true');
       more.disabled = true;
+      if (offset) more.textContent = '加载中…';
       try {
         const found = query ? await options.search(query, offset, limit, filter) : options.shortcuts();
         if (id !== request) return;
@@ -480,14 +508,18 @@
       } finally {
         if (id === request) {
           pending = false;
+          hideLoading();
           dialog.removeAttribute('aria-busy');
           more.disabled = false;
+          more.textContent = '显示更多结果';
         }
       }
     }
     function refresh(restoreState) {
       const id = ++request, query = input.value.trim();
       clearTimeout(timer);
+      clearTimeout(loadingTimer);
+      if (!query) hideLoading();
       clear.hidden = !input.value;
       more.hidden = true;
       filters.hidden = !query;
@@ -498,9 +530,12 @@
       if (query) { filters.append(status); footer.append(hints); }
       else { heading.append(status, hints); filter = ''; }
       for (const tab of filters.querySelectorAll('button')) tab.setAttribute('aria-pressed', String(tab.dataset.filter === filter));
-      if (query && options.delay) {
+      if (query) {
         pending = true;
         dialog.setAttribute('aria-busy', 'true');
+        scheduleLoading(id);
+      }
+      if (query && options.delay) {
         timer = setTimeout(() => {
           label('正在搜索…', false);
           render(query, 0, id, restoreState);
@@ -556,6 +591,7 @@
       remember(navigating === true);
       ++request;
       clearTimeout(timer);
+      hideLoading();
       composing = false;
       dialog.close();
     }

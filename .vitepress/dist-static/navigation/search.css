@@ -115,7 +115,7 @@ dialog.cann-search::backdrop { background: rgb(15 22 43 / 28%); backdrop-filter:
   .cs-text, .cs-type { grid-column: 2; max-width: 100%; }
 }
 /* Reserve a stable results area while the index loads and queries change. */
-.cann-search .cs-body { display: flex; min-height: 0; flex: 1; }
+.cann-search .cs-body { position: relative; display: flex; min-height: 0; flex: 1; }
 .cann-search .cs-scroll { flex: 1; min-width: 0; }
 dialog.cann-search.cs-query { height: min(616px, var(--cs-height) - var(--cs-offset) - 18px); }
 .cs-query .cs-scroll { padding-block: 6px 10px; }
@@ -129,7 +129,56 @@ dialog.cann-search.cs-query { height: min(616px, var(--cs-height) - var(--cs-off
 .cs-filters .cs-filter[aria-pressed=true] { color: var(--cs-ink); font-weight: 600; box-shadow: inset 0 -2px currentColor; }
 .cs-filters #cs-status { margin-left: auto; white-space: nowrap; }
 .cs-footer { height: 42px; border-top: 1px solid var(--cs-line); justify-content: flex-end; }
-.cann-search[aria-busy=true] .cs-body { opacity: .6; pointer-events: none; }
+.cann-search[aria-busy=true] .cs-body { pointer-events: none; }
+.cann-search[aria-busy=true] :is(.cs-scroll, .cs-preview) { opacity: .6; }
+/* A short delay keeps quick searches from flashing. The overlay never affects layout. */
+.cs-loading { position: absolute; z-index: 1; inset: 0; display: flex; background: var(--cs-bg); overflow: hidden; }
+.cs-loading-list { flex: 1; min-width: 0; padding: 20px 24px; }
+.cs-loading-preview { display: none; min-width: 0; border-left: 1px solid var(--cs-line); padding: 24px; }
+.cs-skeleton {
+  display: block; height: 11px; border-radius: 5px;
+  background: linear-gradient(100deg, var(--cs-soft) 20%, var(--cs-line) 50%, var(--cs-soft) 80%);
+  background-size: 220% 100%; animation: cs-skeleton 1.6s ease-in-out infinite;
+}
+.cs-loading-stage { position: relative; width: 124px; height: 68px; margin: -4px auto 16px; }
+.cs-loading-magnifier {
+  position: absolute; left: 40px; top: 4px; display: grid; place-items: center;
+  width: 44px; height: 44px; color: var(--cs-blue); border-radius: 15px; background: var(--cs-hover);
+  animation: cs-search-look 2.2s ease-in-out infinite;
+}
+.cs-loading-magnifier svg { width: 27px; height: 27px; stroke-width: 1.9; }
+.cs-loading-trail { position: absolute; inset: auto 0 4px; display: flex; justify-content: center; gap: 8px; }
+.cs-loading-trail i { width: 4px; height: 4px; border-radius: 50%; background: var(--cs-muted); opacity: .25; animation: cs-search-dot 1.2s ease-in-out infinite; }
+.cs-loading-trail i:nth-child(2) { animation-delay: .15s; }
+.cs-loading-trail i:nth-child(3) { animation-delay: .3s; }
+.cs-loading-spark { position: absolute; line-height: 1; animation: cs-search-spark 2.2s ease-in-out infinite; }
+.cs-loading-spark-one { left: 22px; top: 7px; font-size: 12px; color: #9276db; }
+.cs-loading-spark-two { right: 19px; top: 20px; font-size: 10px; color: #d69a50; animation-delay: .45s; }
+.cs-loading-row { display: flex; align-items: center; gap: 13px; margin: 0 0 25px; }
+.cs-loading-icon { flex: none; width: 18px; height: 18px; border-radius: 5px; }
+.cs-loading-lines { flex: 1; min-width: 0; display: grid; gap: 10px; }
+.cs-loading-title { width: 46%; height: 13px; }
+.cs-loading-description { width: 77%; }
+.cs-loading-row:nth-child(3) .cs-loading-title { width: 62%; }
+.cs-loading-row:nth-child(4) .cs-loading-description { width: 62%; }
+.cs-loading-row:nth-child(5) .cs-loading-title { width: 38%; }
+.cs-loading-heading { width: 43%; height: 17px; }
+.cs-loading-path { width: 68%; height: 10px; margin-top: 12px; }
+.cs-loading-paragraph { display: grid; gap: 12px; margin-top: 40px; }
+.cs-loading-paragraph .cs-skeleton:nth-child(2) { width: 90%; }
+.cs-loading-paragraph .cs-skeleton:nth-child(3) { width: 95%; }
+.cs-loading-paragraph .cs-skeleton:nth-child(4) { width: 58%; }
+@keyframes cs-skeleton { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes cs-search-look {
+  0%, 100% { transform: translate(-14px, 2px) rotate(-12deg); }
+  42% { transform: translate(13px, -2px) rotate(11deg); }
+  62% { transform: translate(15px, 1px) rotate(5deg); }
+}
+@keyframes cs-search-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: .7; transform: translateY(-3px); } }
+@keyframes cs-search-spark { 0%, 100% { opacity: .25; transform: scale(.65) rotate(-15deg); } 50% { opacity: 1; transform: scale(1) rotate(15deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cs-skeleton, .cs-loading-magnifier, .cs-loading-trail i, .cs-loading-spark { animation: none; }
+}
 .cs-group { margin: 10px 12px 4px; color: var(--cs-muted); font-size: 12px; line-height: 20px; }
 .cs-context { margin-left: 5px; font-size: 13px; font-weight: 400; color: var(--cs-muted); }
 .cann-search .cs-preview:not([hidden]) {
@@ -196,6 +245,7 @@ dialog.cann-search.cs-query { height: min(616px, var(--cs-height) - var(--cs-off
 .cs-query .cs-empty { padding-top: 58px; }
 @media (min-width: 960px) and (min-height: 560px) {
   dialog.cann-search.cs-wide { width: 990px; max-width: calc(100vw - 64px); }
+  .cs-wide .cs-loading-preview { display: block; flex: 0 0 52%; }
   .cs-wide .cs-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 }
 @media (max-width: 660px), (max-height: 500px) {
@@ -204,5 +254,6 @@ dialog.cann-search.cs-query { height: min(616px, var(--cs-height) - var(--cs-off
   .cs-filters .cs-filter { font-size: 12px; }
   .cs-filters #cs-status { overflow: hidden; text-overflow: ellipsis; }
   .cs-group { margin-inline: 8px; }
+  .cs-loading-list { padding-inline: 16px; }
   .cs-query .cs-empty { padding-block: 20px; }
 }
